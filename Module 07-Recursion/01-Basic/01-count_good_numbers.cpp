@@ -54,7 +54,6 @@ long long power(long long base, long long exp) {
   while (exp > 0) {
     if (exp % 2 == 1) {  // this bit of the exponent is set
       ans = (ans * base) % modV;
-      exp--;
     }
 
     base = (base * base) % modV;  // base^1 -> base^2 -> base^4 ...

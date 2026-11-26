@@ -2,7 +2,7 @@
 
 Welcome to the **DSA Repository**! This repository contains a comprehensive collection of Data Structures and Algorithms (DSA) resources, including code implementations, categorized modules, and related notes. The goal is to help you learn and practice DSA concepts effectively.
 
-Every solved problem follows the same format, described in [Problem File Format](#problem-file-format) below. Where a module covers recurring techniques across multiple problems (currently Arrays, Binary Search, Linked List, Recursion, Bit Manipulation, and Sliding Window & Two Pointers), a `notes/` folder inside it collects the theory in one place.
+Every solved problem follows the same format, described in [Problem File Format](#problem-file-format) below. Where a module covers recurring techniques across multiple problems (currently Arrays, Binary Search, Strings, Linked List, Recursion, Bit Manipulation, and Sliding Window & Two Pointers), a `notes/` folder inside it collects the theory in one place.
 
 ### Repository Structure
 
@@ -13,7 +13,7 @@ Every solved problem follows the same format, described in [Problem File Format]
 | [Module 02 - Sorting Algorithms](Module%2002-Sorting%20Algorithms/) | Bubble, insertion, selection, merge, quick sort       | 5                                    | [SORTING_ALGORITHMS.md](Module%2002-Sorting%20Algorithms/SORTING_ALGORITHMS.md)                                           |
 | [Module 03 - Arrays](Module%2003-Arrays/)                           | Easy / Medium / Hard array problems                   | 37                                   | [notes/](Module%2003-Arrays/notes/) — subarrays, prefix sum, Kadane's, two pointers, Boyer–Moore |
 | [Module 04 - Binary Search](Module%2004-Binary%20Search/)           | Binary search on 1D / 2D arrays and on answers        | 33                                   | [notes/](Module%2004-Binary%20Search/notes/) — fundamentals, bounds / floor / ceil, rotated arrays, implicit conditions, search on answers, 2D & two-array partitions |
-| [Module 05 - Strings](Module%2005-Strings/)                         | Basic / Medium string problems                        | 14                                   | —                                                                                                                         |
+| [Module 05 - Strings](Module%2005-Strings/)                         | Basic / Medium string problems                        | 14                                   | [01-KMP-and-LPS.md](Module%2005-Strings/notes/01-KMP-and-LPS.md) — KMP, the LPS array, periods, shortest palindrome        |
 | [Module 06 - Linked List](Module%2006-Linked%20List/)               | Singly / Doubly / Medium linked list problems        | 8 _(in progress)_                    | [notes/](Module%2006-Linked%20List/notes/) — traversal shapes, insert/delete, dummy node, doubly linked rewiring, sentinels, tortoise & hare |
 | [Module 07 - Recursion](Module%2007-Recursion/)                     | Basic recursion, subsequence / backtracking patterns  | 13                                   | [notes/](Module%2007-Recursion/notes/) — fundamentals, backtracking, subsequence patterns, duplicates & pruning, constrained generation |
 | [Module 08 - Bit Manipulation](Module%2008-Bit%20Manipulation/)     | Easy / Medium / Advanced Math                         | 18                                   | [notes/](Module%2008-Bit%20Manipulation/notes/) — operators, masking, set-bit counting, XOR, advanced tricks, sieves      |
@@ -112,4 +112,4 @@ The **dry run** is the part that makes these files worth re-reading: it walks a 
    ```bash
    g++ -std=c++17 -O2 path/to/file.cpp -o solution && ./solution
    ```
-4. For modules with a `notes/` folder (Arrays, Binary Search, Linked List, Recursion, Bit Manipulation, Sliding Window & Two Pointers), start with its `README.md` for a technique-selection guide before diving into individual problems.
+4. For modules with a `notes/` folder (Arrays, Binary Search, Strings, Linked List, Recursion, Bit Manipulation, Sliding Window & Two Pointers), start with its `README.md` (or, for Strings, the single note) for a technique-selection guide before diving into individual problems.

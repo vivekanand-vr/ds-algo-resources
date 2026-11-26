@@ -32,9 +32,12 @@ const vector<int> arr = {1, 2, 3, 4, 5, 6, 7, 8, 9};
       sum is not n is not stopped here (size == k is not > k), so it still
       tries to add one more number and only returns one level deeper. A cleaner
       check is "if size == k: save if sum == n, then return".
-    - curr is passed by value in this solution, so each call already has its own
-      copy; the pop_back() only makes the choose / explore / undo pattern
-      explicit. Passing curr by reference would avoid the copies.
+    - curr is passed by value in this solution, so a call's pushes never leak
+      back into its caller. The pop_back() is still required: the for loop
+      pushes onto the same local curr on every iteration, so without it curr
+      would keep growing across iterations. Only the pop after the last
+      iteration is redundant. Passing curr by reference would avoid the
+      copies and make every undo mandatory.
     - Alternative pruning: since the numbers are increasing, stop the loop when
       sum + arr[i] > n (every later number is larger).
     - There are only 9 numbers, so there are at most 2^9 = 512 subsets to look

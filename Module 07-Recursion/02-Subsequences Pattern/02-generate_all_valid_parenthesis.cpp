@@ -26,10 +26,12 @@ using namespace std;
       two rules guarantee it is valid - add it to the answer.
     - Backtracking: after the recursive call returns, the character just added
       is removed (pop_back) so the other choice starts from the same string.
-      Here curr is passed BY VALUE, so every call already works on its own
-      copy and the pop_back is not strictly needed for correctness; it is kept
-      to make the choose / explore / undo pattern explicit. Passing curr by
-      reference instead would avoid the string copies and make the undo
+      Here curr is passed BY VALUE, so a call's pushes never leak back into
+      its caller. The pop_back is still required, though: both choices in the
+      same call push onto the same local curr, so without the first pop_back
+      the ')' would be appended after the '(' instead of replacing it. Only
+      the pop after the LAST choice in a call is redundant. Passing curr by
+      reference instead would avoid the string copies and make every undo
       mandatory.
     - The answer count is the nth Catalan number: 1, 2, 5, 14, 42, ...
 

@@ -2,7 +2,7 @@
 
 Welcome to the **DSA Repository**! This repository contains a comprehensive collection of Data Structures and Algorithms (DSA) resources, including code implementations, categorized modules, and related notes. The goal is to help you learn and practice DSA concepts effectively.
 
-Every solved problem follows the same format, described in [Problem File Format](#problem-file-format) below. Where a module covers recurring techniques across multiple problems (currently Arrays, Linked List, Bit Manipulation, and Sliding Window & Two Pointers), a `notes/` folder inside it collects the theory in one place.
+Every solved problem follows the same format, described in [Problem File Format](#problem-file-format) below. Where a module covers recurring techniques across multiple problems (currently Arrays, Linked List, Recursion, Bit Manipulation, and Sliding Window & Two Pointers), a `notes/` folder inside it collects the theory in one place.
 
 ### Repository Structure
 
@@ -15,11 +15,12 @@ Every solved problem follows the same format, described in [Problem File Format]
 | [Module 04 - Binary Search](Module%2004-Binary%20Search/)           | Binary search on 1D arrays                            | 4 _(in progress)_                    | —                                                                                                                         |
 | [Module 05 - Strings](Module%2005-Strings/)                         | Basic / Medium string problems                        | 14                                   | —                                                                                                                         |
 | [Module 06 - Linked List](Module%2006-Linked%20List/)               | Singly / Doubly / Medium linked list problems        | 8 _(in progress)_                    | [notes/](Module%2006-Linked%20List/notes/) — traversal shapes, insert/delete, dummy node, doubly linked rewiring, sentinels, tortoise & hare |
+| [Module 07 - Recursion](Module%2007-Recursion/)                     | Basic recursion, subsequence / backtracking patterns  | 13                                   | [notes/](Module%2007-Recursion/notes/) — fundamentals, backtracking, subsequence patterns, duplicates & pruning, constrained generation |
 | [Module 08 - Bit Manipulation](Module%2008-Bit%20Manipulation/)     | Easy / Medium / Advanced Math                         | 18                                   | [notes/](Module%2008-Bit%20Manipulation/notes/) — operators, masking, set-bit counting, XOR, advanced tricks, sieves      |
 | [Module 10 - Sliding Window & Two Pointers](Module%2010-Sliding%20Window%20%26%20Two%20Pointers/) | Medium / Hard window and pointer problems | 3 _(in progress)_ | [notes/](Module%2010-Sliding%20Window%20%26%20Two%20Pointers/notes/) — window templates, measuring vs counting, distinct-count windows, exactly-K reduction, pointer shapes |
 | [C++ Data Structures](C%2B%2B%20Data%20Structures/)                 | Language-level container references (not module-based) | 3-part reference                     | `std::vector`, `std::string`, `std::map`/`unordered_map`/`set` — member functions, STL algorithms, complexities, pitfalls |
 
-> Module numbers 07 and 09 are reserved for upcoming topics (likely Stacks/Queues and Recursion/Backtracking) and are not yet populated.
+> Module number 09 is reserved for an upcoming topic (likely Stacks/Queues) and is not yet populated.
 
 ### Problem File Format
 
@@ -111,4 +112,4 @@ The **dry run** is the part that makes these files worth re-reading: it walks a 
    ```bash
    g++ -std=c++17 -O2 path/to/file.cpp -o solution && ./solution
    ```
-4. For modules with a `notes/` folder (Arrays, Linked List, Bit Manipulation, Sliding Window & Two Pointers), start with its `README.md` for a technique-selection guide before diving into individual problems.
+4. For modules with a `notes/` folder (Arrays, Linked List, Recursion, Bit Manipulation, Sliding Window & Two Pointers), start with its `README.md` for a technique-selection guide before diving into individual problems.

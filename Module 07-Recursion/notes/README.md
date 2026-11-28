@@ -85,3 +85,13 @@ Fill in the three design questions from [02 §4](02-Backtracking.md#4-the-three-
 | [08 Subsets II](../02-Subsequences%20Pattern/08-subsets_2.cpp) | Save at every node, duplicate skip — [Backtracking](02-Backtracking.md) §7.2, [Pruning](04-Duplicates-and-Pruning.md) §5 |
 | [09 Combination sum III](../02-Subsequences%20Pattern/09-combination_sum_3.cpp) | Loop over `1..9`, size + sum, tighter base case — [Pruning](04-Duplicates-and-Pruning.md) §9 |
 | [10 Letter combinations of a phone number](../02-Subsequences%20Pattern/10-letter_combinations_of_phone.cpp) | One letter per digit — [Constrained](05-Constrained-Generation.md) §4 |
+
+### 03-Try All Combos
+
+| Problem | Technique |
+| --- | --- |
+| [01 Palindrome partitioning](../03-Try%20All%20Combos/01-palindrome_partitioning.cpp) | Try every prefix, recurse on the rest — [Backtracking](02-Backtracking.md) §4 |
+| [02 Word search](../03-Try%20All%20Combos/02-word_search.cpp) | Grid DFS, mark the cell on the path, restore on return — [Backtracking](02-Backtracking.md) §9 |
+| [03 N-Queens](../03-Try%20All%20Combos/03-n_queens.cpp) | One queen per row, `isSafe` before the call — [Backtracking](02-Backtracking.md) §4 |
+| [04 Rat in a maze](../03-Try%20All%20Combos/04-rat_in_a_maze.cpp) | Four-direction DFS, temporary visited mark, undo — [Backtracking](02-Backtracking.md) §4 |
+| [05 Word break (backtracking)](../03-Try%20All%20Combos/05-word_break_backtracking.cpp) | Try every prefix, existence with early `return true`; memoise to get DP — [Backtracking](02-Backtracking.md) §9, §10 |

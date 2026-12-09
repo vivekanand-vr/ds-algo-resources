@@ -19,7 +19,7 @@ Every solved problem follows the same format, described in [Problem File Format]
 | [Module 08 - Bit Manipulation](Module%2008-Bit%20Manipulation/)     | Easy / Medium / Advanced Math                         | 18                                   | [notes/](Module%2008-Bit%20Manipulation/notes/) — operators, masking, set-bit counting, XOR, advanced tricks, sieves      |
 | [Module 09 - Stacks & Queues](Module%2009-Stacks%20%26%20Queues/)         | Stack implementation basics                           | 1 _(in progress)_                    | —                                                                                                                         |
 | [Module 10 - Sliding Window & Two Pointers](Module%2010-Sliding%20Window%20%26%20Two%20Pointers/) | Medium / Hard window and pointer problems | 3 _(in progress)_ | [notes/](Module%2010-Sliding%20Window%20%26%20Two%20Pointers/notes/) — window templates, measuring vs counting, distinct-count windows, exactly-K reduction, pointer shapes |
-| [C++ Data Structures](C%2B%2B%20Data%20Structures/)                 | Language-level container references (not module-based) | 3-part reference                     | `std::vector`, `std::string`, `std::map`/`unordered_map`/`set` — member functions, STL algorithms, complexities, pitfalls |
+| [C++ Data Structures](C%2B%2B%20Data%20Structures/)                 | Language-level container references (not module-based) | 7-part reference                     | `std::vector`, `std::string`, `std::map`/`unordered_map`/`set`, `std::pair`, `std::stack`, `std::queue`/`priority_queue`, `std::deque` — member functions, STL algorithms, complexities, pitfalls |
 
 ### Problem File Format
 

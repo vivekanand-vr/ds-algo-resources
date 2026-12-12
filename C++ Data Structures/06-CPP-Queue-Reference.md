@@ -464,6 +464,7 @@ BFS: O(V + E). Dijkstra with binary heap: O((V + E) log V). Top-K with size-K he
 
 - [05-CPP-Stack-Reference.md](05-CPP-Stack-Reference.md) — `stack`, the LIFO counterpart
 - [07-CPP-Deque-Reference.md](07-CPP-Deque-Reference.md) — `deque`: the default container under `queue`; monotonic deque and 0-1 BFS
+- [08-CPP-Priority-Queue-Reference.md](08-CPP-Priority-Queue-Reference.md) — full `priority_queue` deep dive: heap internals, from-scratch heap, top-K / K-way merge / two-heap / lazy-deletion patterns
 - [03-CPP-Map-Reference.md](03-CPP-Map-Reference.md) — `set`/`multiset` when you need an ordered "heap" with erase
 - [04-CPP-Pair-Reference.md](04-CPP-Pair-Reference.md) — why `priority_queue<pair<int,int>>` orders by `.first` then `.second`
 - [Module 09 — Stacks & Queues](../Module%2009-Stacks%20%26%20Queues/) — implementing a queue from scratch with an array

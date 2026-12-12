@@ -266,5 +266,6 @@ Monotonic deque: O(n) for the whole array. 0-1 BFS: O(V + E).
 
 - [06-CPP-Queue-Reference.md](06-CPP-Queue-Reference.md) — `queue` and `priority_queue` (both default to / build on deque-like behaviour)
 - [05-CPP-Stack-Reference.md](05-CPP-Stack-Reference.md) — `stack`, whose default underlying container is `deque`
+- [08-CPP-Priority-Queue-Reference.md](08-CPP-Priority-Queue-Reference.md) — heaps; Dijkstra is the general version of 0-1 BFS
 - [01-CPP-Vector-Reference.md](01-CPP-Vector-Reference.md) — the contiguous alternative, and why `erase(begin())` on it is O(n)
 - [Module 10 — Sliding Window & Two Pointers](../Module%2010-Sliding%20Window%20%26%20Two%20Pointers/) — where the monotonic deque gets used

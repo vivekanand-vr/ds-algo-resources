@@ -367,4 +367,5 @@ int getOrDefault(const unordered_map<int,int>& m, int key, int def) {
 
 - [01-CPP-Vector-Reference.md](01-CPP-Vector-Reference.md) — `std::vector` reference
 - [02-CPP-String-Reference.md](02-CPP-String-Reference.md) — `std::string` reference
+- [09-CPP-Set-Reference.md](09-CPP-Set-Reference.md) — `set` / `multiset` / `unordered_set` in depth: floor / ceil, set algebra, comparators
 - [../Module%2003-Arrays/notes/02-Prefix-Sum.md](../Module%2003-Arrays/notes/02-Prefix-Sum.md) — the prefix-sum + hash-map pattern that leans on `unordered_map` heavily

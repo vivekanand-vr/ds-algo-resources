@@ -112,3 +112,13 @@ The **dry run** is the part that makes these files worth re-reading: it walks a 
    g++ -std=c++17 -O2 path/to/file.cpp -o solution && ./solution
    ```
 4. For modules with a `notes/` folder (Arrays, Binary Search, Strings, Linked List, Recursion, Bit Manipulation, Stacks & Queues, Sliding Window & Two Pointers), start with its `README.md` (or, for Strings, the single note) for a technique-selection guide before diving into individual problems.
+
+### Interactive site
+
+[`platform/`](platform/) turns this repository into an interactive learning site: concept notes, every problem with hints, a step-by-step dry-run player, a C++ editor that saves your solutions, 18 algorithm visualizers, a spaced-repetition review deck, a Big-O quiz game, XP, streaks and achievements. It is a static site that reads the `.cpp` and `.md` files directly, so the files here stay the single source of truth. All progress is stored in your browser.
+
+```bash
+cd platform && npm install && npm run dev
+```
+
+See [platform/README.md](platform/README.md) for details.

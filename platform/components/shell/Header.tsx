@@ -34,15 +34,15 @@ export function Header() {
   const dark = state.settings.theme === "dark";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-xl">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-70" />
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4">
-        <Link href="/" className="group flex items-center gap-2 font-extrabold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-brand text-sm text-white shadow-lg shadow-accent/25 transition group-hover:rotate-6">
-            {"</>"}
+        <Link href="/" className="group flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+          <span className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-md border border-accent/60 bg-bg glow">
+            <span className="synth-sun absolute -bottom-3 h-9 w-9" />
+            <span className="absolute inset-x-0 bottom-0 h-2 bg-[linear-gradient(var(--grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--grid-line)_1px,transparent_1px)] bg-[length:6px_6px]" />
           </span>
-          <span className="hidden text-lg sm:inline">
-            Algo<span className="text-gradient">Quest</span>
-          </span>
+          <span className="animate-flicker hidden font-logo text-[1.3rem] leading-none tracking-[0.06em] text-chrome sm:inline">{SITE.name}</span>
         </Link>
 
         <nav className="ml-4 hidden items-center gap-0.5 lg:flex">
@@ -52,12 +52,12 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition ${
-                  active ? "text-fg" : "text-muted hover:bg-card-hover hover:text-fg"
+                className={`relative px-3 py-1.5 font-display text-[11px] uppercase tracking-[0.16em] transition ${
+                  active ? "neon" : "text-muted hover:text-accent-2"
                 }`}
               >
                 {item.label}
-                {active && <span className="absolute inset-x-3 -bottom-[11px] h-0.5 rounded-full bg-gradient-brand" />}
+                {active && <span className="absolute inset-x-3 -bottom-[11px] h-0.5 bg-accent shadow-[0_0_10px_var(--accent)]" />}
               </Link>
             );
           })}
@@ -79,7 +79,7 @@ export function Header() {
             title={hydrated ? `${streak}-day streak${activeToday ? "" : " — do something today to keep it!"}` : "Streak"}
             className={`flex h-9 items-center gap-1 rounded-xl border px-2.5 text-sm font-bold transition ${
               hydrated && streak > 0 && activeToday
-                ? "border-orange-400/40 bg-orange-400/10 text-orange-500"
+                ? "border-[var(--accent-3)]/40 bg-[var(--accent-3)]/10 text-[var(--accent-3)]"
                 : "border-line bg-card text-subtle"
             }`}
           >
@@ -92,13 +92,13 @@ export function Header() {
             className="group hidden h-9 items-center gap-2 rounded-xl border border-line bg-card pl-1.5 pr-3 transition hover:border-accent/50 sm:flex"
             title={`${level.title}: ${level.intoLevel}/${level.levelSize} XP to the next level`}
           >
-            <span className="grid h-6 min-w-6 place-items-center rounded-lg bg-gradient-brand px-1 text-[11px] font-black text-white">
+            <span className="grid h-6 min-w-6 place-items-center rounded bg-gradient-brand px-1 font-display text-[10px] text-white">
               {hydrated ? level.level : 1}
             </span>
             <span className="flex flex-col">
-              <span className="text-[11px] font-semibold leading-none">{hydrated ? level.xp : 0} XP</span>
+              <span className="font-mono text-[10px] leading-none text-accent-3">{String(hydrated ? level.xp : 0).padStart(6, "0")} XP</span>
               <span className="mt-1 h-1 w-16 overflow-hidden rounded-full bg-line">
-                <span className="block h-full rounded-full bg-gradient-brand transition-all" style={{ width: `${hydrated ? level.progress * 100 : 0}%` }} />
+                <span className="block h-full bg-gradient-brand shadow-[0_0_8px_var(--accent)] transition-all" style={{ width: `${hydrated ? level.progress * 100 : 0}%` }} />
               </span>
             </span>
           </Link>

@@ -28,7 +28,7 @@ function BitRow({
         const base = on
           ? tone === "accent"
             ? "bg-gradient-brand text-white border-transparent shadow shadow-accent/30"
-            : "bg-sky-500 text-white border-sky-400"
+            : "bg-[var(--tone-window)] text-white border-[var(--tone-window)]"
           : "bg-card-hover text-subtle border-line";
         const Tag = onToggle ? "button" : "div";
         return (
@@ -37,7 +37,7 @@ function BitRow({
             onClick={onToggle ? () => onToggle(position) : undefined}
             title={`bit ${position} (2^${position} = ${2 ** position})`}
             className={`grid h-8 w-7 shrink-0 place-items-center rounded-md border-2 font-mono text-sm font-bold transition ${base} ${
-              lit ? "ring-2 ring-amber-400 ring-offset-1 ring-offset-[var(--card)]" : ""
+              lit ? "ring-2 ring-[var(--tone-compare)] ring-offset-1 ring-offset-[var(--card)]" : ""
             } ${onToggle ? "cursor-pointer hover:scale-110 active:scale-95" : ""} ${position % 4 === 0 && position !== 0 ? "mr-1.5" : ""}`}
           >
             {bit}
@@ -192,7 +192,7 @@ export default function BitPlaygroundViz() {
               <div className="mt-3 overflow-x-auto">
                 <BitRow value={trick.value ?? a} width={width} tone={trick.value === null ? "accent" : "result"} highlight={trick.highlight} />
               </div>
-              <div className="mt-2 font-mono text-sm font-bold text-emerald-500">
+              <div className="mt-2 font-mono text-sm font-bold text-[var(--tone-done)]">
                 {trick.value !== null ? `= ${trick.value}` : trick.verdict}
               </div>
               <p className="mt-1 text-xs leading-relaxed text-muted">{trick.explain}</p>

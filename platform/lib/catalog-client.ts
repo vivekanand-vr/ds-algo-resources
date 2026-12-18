@@ -40,7 +40,7 @@ function createResource<T>(url: string, onLoad?: (data: T) => void) {
 
 export const useCatalog = createResource<Catalog>("/catalog.json", (catalog) => {
   setCatalog({
-    modules: Object.fromEntries(catalog.modules.map((m) => [m.slug, { title: m.title, emoji: m.emoji, problems: m.problems }])),
+    modules: Object.fromEntries(catalog.modules.map((m) => [m.slug, { title: m.title, problems: m.problems }])),
     vizCount: catalog.viz.length,
     noteCount: catalog.notes.length,
   });

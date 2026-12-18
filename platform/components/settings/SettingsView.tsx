@@ -44,7 +44,7 @@ export function SettingsView() {
     const blob = new Blob([exportData()], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `algoquest-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `on-lab-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   }
@@ -52,9 +52,9 @@ export function SettingsView() {
   async function upload(file: File) {
     try {
       importData(await file.text());
-      emit({ type: "toast", message: "Backup restored", emoji: "✅" });
+      emit({ type: "toast", message: "Backup restored", icon: "circle-check" });
     } catch (error) {
-      emit({ type: "toast", message: error instanceof Error ? error.message : "Import failed", emoji: "⚠️" });
+      emit({ type: "toast", message: error instanceof Error ? error.message : "Import failed", icon: "warning" });
     }
   }
 
@@ -69,9 +69,9 @@ export function SettingsView() {
               <button
                 key={t}
                 onClick={() => actions.updateSettings({ theme: t })}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${s.theme === t ? "bg-accent text-white dark:text-black" : "text-muted"}`}
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${s.theme === t ? "bg-accent text-white" : "text-muted"}`}
               >
-                {t === "dark" ? <Moon size={14} /> : <Sun size={14} />} {t}
+                {t === "dark" ? <Moon size={14} /> : <Sun size={14} />} {t === "dark" ? "Midnight" : "Daylight"}
               </button>
             ))}
           </div>
@@ -92,15 +92,18 @@ export function SettingsView() {
         <Row title="Confetti" description="Celebrate solved problems and achievements.">
           <Toggle checked={s.confetti} onChange={(v) => actions.updateSettings({ confetti: v })} label="Confetti" />
         </Row>
-        <Row title="Reduce motion" description="Turn off animations and transitions.">
+        <Row title="Reduce motion" description="Turn off animations, smooth scrolling and the moving grid.">
           <Toggle checked={s.reduceMotion} onChange={(v) => actions.updateSettings({ reduceMotion: v })} label="Reduce motion" />
+        </Row>
+        <Row title="CRT scanlines" description="The faint horizontal lines of an old monitor over the whole screen.">
+          <Toggle checked={s.scanlines} onChange={(v) => actions.updateSettings({ scanlines: v })} label="CRT scanlines" />
         </Row>
       </section>
 
       <section className="card divide-y divide-line overflow-hidden">
         <div className="flex items-center gap-2 px-5 py-4">
           <HardDrive size={18} className="text-accent" />
-          <h2 className="font-bold">Your data</h2>
+          <h2 className="font-display text-sm uppercase tracking-wider">Memory card</h2>
           <span className="ml-auto text-xs text-subtle">{kb} KB in this browser</span>
         </div>
         <Row title="Export backup" description="Progress, streaks, achievements, saved code and notes as one JSON file.">
@@ -119,29 +122,29 @@ export function SettingsView() {
             onClick={async () => setPersisted((await navigator.storage?.persist?.()) ?? false)}
             className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold"
           >
-            <ShieldCheck size={15} className={persisted ? "text-emerald-500" : ""} />
+            <ShieldCheck size={15} className={persisted ? "text-[var(--tone-done)]" : ""} />
             {persisted === null ? "Request" : persisted ? "Protected" : "Not granted"}
           </button>
         </Row>
       </section>
 
-      <section className="card overflow-hidden border-rose-500/40">
+      <section className="card overflow-hidden border-[var(--tone-bad)]/40">
         <Row title="Reset everything" description='Deletes all progress, code and notes on this device. Type "reset" to confirm.'>
           <div className="flex gap-2">
             <input
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
               placeholder="reset"
-              className="w-24 rounded-xl border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-rose-500"
+              className="w-24 rounded-xl border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-[var(--tone-bad)]"
             />
             <button
               disabled={confirmText !== "reset"}
               onClick={() => {
                 actions.resetAll();
                 setConfirmText("");
-                emit({ type: "toast", message: "All data cleared", emoji: "🧹" });
+                emit({ type: "toast", message: "All data cleared", icon: "eraser" });
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-rose-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--tone-bad)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
             >
               <Trash2 size={15} /> Reset
             </button>
@@ -150,7 +153,7 @@ export function SettingsView() {
       </section>
 
       <section className="card p-5 text-sm text-muted">
-        <h2 className="mb-2 font-bold text-fg">Keyboard shortcuts</h2>
+        <h2 className="mb-3 font-display text-sm uppercase tracking-wider text-fg">Controls</h2>
         <div className="grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
           {[
             ["Ctrl K or /", "Search everything"],

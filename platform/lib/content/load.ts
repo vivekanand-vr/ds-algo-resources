@@ -17,7 +17,7 @@ export interface ProblemSummary {
   title: string;
   module: string;
   moduleTitle: string;
-  moduleEmoji: string;
+  moduleIcon: string;
   section: string;
   sectionTitle: string;
   difficulty: Difficulty;
@@ -60,7 +60,7 @@ export interface Collection {
   slug: string;
   title: string;
   folder: string;
-  emoji: string;
+  icon: string;
   gradient: string;
   color: string;
   blurb: string;
@@ -198,7 +198,7 @@ function discover(): Content {
       slug: style.slug,
       title,
       folder: name,
-      emoji: style.emoji,
+      icon: style.icon,
       gradient: style.gradient,
       color: style.color,
       blurb: style.blurb,
@@ -241,7 +241,7 @@ function discover(): Content {
       slug: ref.slug,
       title: ref.title,
       folder: ref.folder,
-      emoji: ref.emoji,
+      icon: ref.icon,
       gradient: ref.gradient,
       color: ref.color,
       blurb: ref.blurb,
@@ -274,7 +274,7 @@ function discover(): Content {
       title: titleCase(stripOrder(raw.name.replace(/\.cpp$/, ""))),
       module: raw.module.slug,
       moduleTitle: raw.module.title,
-      moduleEmoji: raw.module.emoji,
+      moduleIcon: raw.module.icon,
       section: raw.section.slug,
       sectionTitle: raw.section.title,
       difficulty: kind === "lesson" ? "easy" : raw.section.difficulty,
@@ -336,7 +336,7 @@ function summarize(p: Problem): ProblemSummary {
     title: p.title,
     module: p.module,
     moduleTitle: p.moduleTitle,
-    moduleEmoji: p.moduleEmoji,
+    moduleIcon: p.moduleIcon,
     section: p.section,
     sectionTitle: p.sectionTitle,
     difficulty: p.difficulty,

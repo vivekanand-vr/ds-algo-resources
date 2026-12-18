@@ -77,7 +77,7 @@ export default function GraphTraversalViz() {
               setError(null);
             }}
           >
-            <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-subtle">
+            <label className="flex items-center gap-1.5 label-retro text-subtle">
               start
               <input
                 value={startText}

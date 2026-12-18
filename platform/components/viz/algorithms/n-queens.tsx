@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Crown, Undo2 } from "lucide-react";
 import { N_QUEENS_CODE, type QueensState, nQueensFrames } from "@/lib/viz/algorithms/n-queens";
 import { VizShell, usePlayer } from "../player";
 import { ModeToggle } from "../structures";
@@ -11,7 +12,7 @@ function Board({ state }: { state: QueensState }) {
   const size = state.n <= 4 ? 64 : state.n === 5 ? 56 : 50;
   return (
     <div
-      className={`inline-grid overflow-hidden rounded-xl border-2 transition-colors ${state.justSolved ? "border-emerald-400 shadow-lg shadow-emerald-500/30" : "border-line-strong"}`}
+      className={`inline-grid overflow-hidden rounded-xl border-2 transition-colors ${state.justSolved ? "border-[var(--tone-done)] shadow-lg shadow-[var(--tone-done)]/30" : "border-line-strong"}`}
       style={{ gridTemplateColumns: `repeat(${state.n}, ${size}px)` }}
     >
       {Array.from({ length: state.n }, (_, r) =>
@@ -23,15 +24,15 @@ function Board({ state }: { state: QueensState }) {
           const onLine = state.attackLine.some(([lr, lc]) => lr === r && lc === c);
           const removed = same(state.removed, r, c);
           let cls = dark ? "bg-line-strong/60" : "bg-card-hover";
-          if (onLine) cls = "bg-rose-500/30";
-          if (trying) cls = state.attacker ? "bg-rose-500/70" : "bg-emerald-400/70";
-          if (attacker) cls = "bg-rose-500";
-          if (hasQueen && state.justSolved) cls = "bg-emerald-400";
+          if (onLine) cls = "bg-[var(--tone-bad)]/30";
+          if (trying) cls = state.attacker ? "bg-[var(--tone-bad)]/70" : "bg-[var(--tone-done)]/70";
+          if (attacker) cls = "bg-[var(--tone-bad)]";
+          if (hasQueen && state.justSolved) cls = "bg-[var(--tone-done)]";
           return (
             <div key={`${r}-${c}`} style={{ width: size, height: size }} className={`grid place-items-center text-3xl transition-colors duration-300 ${cls}`}>
-              {hasQueen && <span className="animate-pop drop-shadow">♛</span>}
-              {!hasQueen && trying && <span className={`animate-pop opacity-70 ${state.attacker ? "animate-wiggle" : ""}`}>♛</span>}
-              {removed && <span className="text-xl opacity-40">↩</span>}
+              {hasQueen && <Crown className="animate-pop h-[55%] w-[55%] drop-shadow-[0_0_6px_currentColor]" />}
+              {!hasQueen && trying && <Crown className={`animate-pop h-[55%] w-[55%] opacity-70 ${state.attacker ? "animate-wiggle" : ""}`} />}
+              {removed && <Undo2 className="h-[45%] w-[45%] opacity-40" />}
             </div>
           );
         }),
@@ -66,7 +67,7 @@ export default function NQueensViz() {
       code={N_QUEENS_CODE}
       input={
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-subtle">Board</span>
+          <span className="label-retro text-subtle">Board</span>
           <ModeToggle<string>
             value={String(n)}
             onChange={(v) => setN(Number(v))}
@@ -91,7 +92,7 @@ export default function NQueensViz() {
       ]}
       aside={
         <div className="card p-4">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-subtle">Solutions found: {s.solutions.length}</div>
+          <div className="mb-2 label-retro text-subtle">Solutions found: {s.solutions.length}</div>
           <div className="flex flex-wrap gap-2">
             {s.solutions.length === 0 && <span className="font-mono text-xs text-subtle">none yet</span>}
             {s.solutions.map((sol, i) => (

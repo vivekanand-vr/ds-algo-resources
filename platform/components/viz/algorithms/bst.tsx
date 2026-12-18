@@ -59,7 +59,7 @@ export default function BstViz() {
                 { value: "search", label: "Search" },
               ]}
             />
-            <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-subtle">
+            <label className="flex items-center gap-2 label-retro text-subtle">
               key
               <input
                 value={keyText}
@@ -76,7 +76,7 @@ export default function BstViz() {
                   setKeys(next);
                   setKeysText(next.join(", "));
                 }}
-                className="flex items-center gap-1 rounded-lg border border-emerald-400/60 px-2.5 py-1 text-xs font-semibold text-emerald-500 hover:bg-emerald-500/10"
+                className="flex items-center gap-1 rounded-lg border border-[var(--tone-done)]/60 px-2.5 py-1 text-xs font-semibold text-[var(--tone-done)] hover:bg-[var(--tone-done)]/10"
               >
                 <Plus size={13} /> Keep {key} in the tree
               </button>
@@ -109,10 +109,10 @@ export default function BstViz() {
       ]}
       aside={
         <div className="card p-4 text-sm">
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-subtle">Path</div>
+          <div className="mb-1 label-retro text-subtle">Path</div>
           <p className="font-mono">{s.path.map((id) => s.tree.nodes[id].value).join(" → ") || "—"}</p>
           {s.result && (
-            <p className={`mt-2 font-semibold ${s.result === "missing" || s.result === "duplicate" ? "text-rose-500" : "text-emerald-500"}`}>
+            <p className={`mt-2 font-semibold ${s.result === "missing" || s.result === "duplicate" ? "text-[var(--tone-bad)]" : "text-[var(--tone-done)]"}`}>
               {s.result === "found" && `Found ${key}`}
               {s.result === "missing" && `${key} is not in the tree`}
               {s.result === "inserted" && `Inserted ${key}`}

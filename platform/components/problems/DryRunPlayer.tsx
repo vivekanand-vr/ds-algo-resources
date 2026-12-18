@@ -132,7 +132,7 @@ export function DryRunPlayer({ dryRuns, active }: { dryRuns: DryRun[]; active: b
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-subtle">Tracing</p>
+          <p className="label-retro text-subtle">Tracing</p>
           <p className="font-mono text-sm font-semibold">{run.title}</p>
         </div>
         <button

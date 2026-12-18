@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Bookmark, Check, CheckCircle2 } from "lucide-react";
 import { actions, useAppState, useHydrated } from "@/lib/store";
 import { ProgressBar, ProgressRing, StatusIcon } from "@/components/ui/badges";
+import { Icon } from "@/components/ui/Icon";
 
 export function useSolvedCount(slugs: string[]) {
   const state = useAppState();
@@ -22,13 +23,13 @@ export function SolvedCount({ slugs, className = "" }: { slugs: string[]; classN
   );
 }
 
-export function ModuleRing({ slugs, color, size = 52, emoji }: { slugs: string[]; color: string; size?: number; emoji?: string }) {
+export function ModuleRing({ slugs, color, size = 52, icon }: { slugs: string[]; color: string; size?: number; icon?: string }) {
   const solved = useSolvedCount(slugs);
   const hydrated = useHydrated();
   const value = slugs.length && hydrated ? solved / slugs.length : 0;
   return (
     <ProgressRing value={value} size={size} stroke={size > 60 ? 6 : 4} color={color}>
-      {emoji ? <span className="text-xl">{emoji}</span> : `${Math.round(value * 100)}%`}
+      {icon ? <Icon name={icon} size={Math.round(size * 0.4)} style={{ color, filter: `drop-shadow(0 0 4px ${color})` }} /> : <span className="font-mono">{Math.round(value * 100)}%</span>}
     </ProgressRing>
   );
 }
@@ -51,7 +52,7 @@ export function ProblemStatus({ slug, size }: { slug: string; size?: number }) {
   return (
     <span className="inline-flex items-center gap-1">
       <StatusIcon status={record?.status} size={size} />
-      {record?.bookmarked && <Bookmark size={12} className="fill-amber-400 text-amber-400" />}
+      {record?.bookmarked && <Bookmark size={12} className="fill-[var(--tone-compare)] text-[var(--tone-compare)]" />}
     </span>
   );
 }
@@ -59,7 +60,7 @@ export function ProblemStatus({ slug, size }: { slug: string; size?: number }) {
 export function NoteReadMark({ id }: { id: string }) {
   const state = useAppState();
   if (!state.notes[id]) return null;
-  return <CheckCircle2 size={16} className="shrink-0 text-emerald-500" aria-label="Read" />;
+  return <CheckCircle2 size={16} className="shrink-0 text-[var(--tone-done)]" aria-label="Read" />;
 }
 
 export function NotesReadCount({ ids }: { ids: string[] }) {
@@ -75,7 +76,7 @@ export function VizDoneMark({ slug }: { slug: string }) {
   const state = useAppState();
   if (!state.viz[slug]) return null;
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-500">
+    <span className="label-retro inline-flex items-center gap-1 rounded border border-[var(--tone-done)]/50 bg-[var(--tone-done)]/10 px-2 py-0.5 text-[var(--tone-done)]">
       <Check size={11} /> watched
     </span>
   );
@@ -102,7 +103,7 @@ export function ReadingProgress() {
   }, []);
   return (
     <div className="fixed inset-x-0 top-14 z-30 h-0.5">
-      <div className="h-full bg-gradient-brand transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
+      <div className="h-full bg-gradient-brand shadow-[0_0_10px_var(--accent)] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
     </div>
   );
 }

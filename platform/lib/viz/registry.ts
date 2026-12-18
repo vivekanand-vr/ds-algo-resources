@@ -8,7 +8,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "sorting",
     title: "Sorting Race",
-    emoji: "🔀",
+    icon: "chart-column",
     module: "sorting",
     description: "Watch bubble, selection, insertion, merge and quick sort compare and swap, one step at a time.",
     tags: ["bubble", "selection", "insertion", "merge", "quick"],
@@ -18,7 +18,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "binary-search",
     title: "Binary Search",
-    emoji: "🎯",
+    icon: "crosshair",
     module: "binary-search",
     description: "Halve the search space with low, mid and high until the target is found (or proven missing).",
     tags: ["divide", "sorted", "lower bound"],
@@ -29,7 +29,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "two-pointers",
     title: "Two Pointers",
-    emoji: "👉",
+    icon: "move-horizontal",
     module: "arrays",
     description: "Find a pair with a target sum in a sorted array by squeezing pointers from both ends.",
     tags: ["opposite ends", "sorted", "pair sum"],
@@ -40,7 +40,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "sliding-window",
     title: "Sliding Window",
-    emoji: "🪟",
+    icon: "scan",
     module: "sliding-window",
     description: "Grow the window on the right, shrink it on the left: the longest substring without repeating characters.",
     tags: ["variable window", "hash set", "strings"],
@@ -51,7 +51,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "kadane",
     title: "Kadane's Algorithm",
-    emoji: "📈",
+    icon: "trending-up",
     module: "arrays",
     description: "Extend or restart: the running sum that finds the maximum subarray in one pass.",
     tags: ["dp", "max subarray", "running sum"],
@@ -62,7 +62,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "dutch-flag",
     title: "Dutch National Flag",
-    emoji: "🚦",
+    icon: "flag",
     module: "arrays",
     description: "Sort 0s, 1s and 2s in a single pass with three pointers: low, mid and high.",
     tags: ["three pointers", "partition", "in-place"],
@@ -73,7 +73,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "monotonic-stack",
     title: "Monotonic Stack",
-    emoji: "🥞",
+    icon: "layers",
     module: "stacks-queues",
     description: "Next greater element: pop everything smaller, the survivor on top is the answer.",
     tags: ["stack", "next greater", "monotonic"],
@@ -84,7 +84,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "balanced-parentheses",
     title: "Balanced Brackets",
-    emoji: "🧮",
+    icon: "parentheses",
     module: "stacks-queues",
     description: "Push openers, pop on closers: watch a stack check whether brackets match.",
     tags: ["stack", "matching"],
@@ -95,7 +95,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "heap",
     title: "Heap Playground",
-    emoji: "⛰️",
+    icon: "triangle",
     module: "heaps",
     description: "Push and pop on a min-heap and watch values bubble up and sift down, as a tree and as an array.",
     tags: ["priority queue", "heapify", "sift"],
@@ -105,7 +105,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "bit-playground",
     title: "Bit Playground",
-    emoji: "💡",
+    icon: "binary",
     module: "bit-manipulation",
     description: "Flip bits by hand and see AND, OR, XOR, shifts and classic tricks like n & (n - 1) light up.",
     tags: ["and", "or", "xor", "shift", "masks"],
@@ -116,7 +116,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "linked-list-reverse",
     title: "Reverse a Linked List",
-    emoji: "🔗",
+    icon: "link",
     module: "linked-list",
     description: "prev, curr, next: rewire one arrow at a time until the whole list points backwards.",
     tags: ["pointers", "in-place", "iterative"],
@@ -127,7 +127,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "tortoise-hare",
     title: "Tortoise & Hare",
-    emoji: "🐢",
+    icon: "turtle",
     module: "linked-list",
     description: "Floyd's cycle detection: slow moves one, fast moves two. If there is a loop, they meet.",
     tags: ["cycle", "fast & slow", "floyd"],
@@ -138,7 +138,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "recursion-tree",
     title: "Recursion Tree",
-    emoji: "🌀",
+    icon: "git-fork",
     module: "recursion",
     description: "See the call tree of Fibonacci or subset generation grow and unwind, frame by frame.",
     tags: ["call stack", "subsets", "fibonacci"],
@@ -149,7 +149,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "n-queens",
     title: "N-Queens Backtracking",
-    emoji: "👑",
+    icon: "crown",
     module: "recursion",
     description: "Place a queen, check for attacks, backtrack on a dead end: the classic backtracking search.",
     tags: ["backtracking", "pruning", "board"],
@@ -160,7 +160,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "tree-traversals",
     title: "Tree Traversals",
-    emoji: "🌳",
+    icon: "network",
     module: "binary-trees",
     description: "Preorder, inorder, postorder and level order on a tree you type in, with the visit order building up.",
     tags: ["dfs", "bfs", "preorder", "inorder", "postorder"],
@@ -170,7 +170,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "bst",
     title: "BST Insert & Search",
-    emoji: "🌲",
+    icon: "git-branch",
     module: "bst",
     description: "Go left if smaller, right if bigger: insert keys and search a binary search tree.",
     tags: ["bst", "insert", "search"],
@@ -180,7 +180,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "graph-traversal",
     title: "Graph BFS & DFS",
-    emoji: "🕸️",
+    icon: "waypoints",
     module: "graphs",
     description: "Explore a graph level by level with a queue, or deep first with a stack, and compare the orders.",
     tags: ["bfs", "dfs", "queue", "visited"],
@@ -190,7 +190,7 @@ export const VISUALIZERS: VizMeta[] = [
   {
     slug: "grid-bfs",
     title: "Rotting Oranges",
-    emoji: "🍊",
+    icon: "grid",
     module: "graphs",
     description: "Multi-source BFS on a grid: rot spreads one minute per layer. Click cells to design your own grid.",
     tags: ["multi-source bfs", "grid", "flood fill"],

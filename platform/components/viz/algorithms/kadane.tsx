@@ -49,7 +49,7 @@ export default function KadaneViz() {
               <div
                 key={i}
                 className={`grid h-8 w-12 place-items-center rounded-lg border font-mono text-xs transition ${
-                  value === null ? "border-dashed border-line text-subtle" : "border-violet-400/60 bg-violet-500/10 font-bold"
+                  value === null ? "border-dashed border-line text-subtle" : "border-[var(--tone-active)]/60 bg-[var(--tone-active)]/10 font-bold"
                 }`}
               >
                 {value ?? "·"}

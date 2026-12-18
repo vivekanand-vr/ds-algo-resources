@@ -7,12 +7,12 @@ import { HEAP_CODE, heapFrames, type HeapOperation, type HeapState } from "@/lib
 import type { Tone } from "@/lib/viz/types";
 
 const TONE_FILL: Partial<Record<Tone, string>> = {
-  active: "fill-violet-500 stroke-violet-300",
-  compare: "fill-amber-400 stroke-amber-200",
-  swap: "fill-pink-500 stroke-pink-300",
-  done: "fill-emerald-500 stroke-emerald-300",
-  found: "fill-emerald-400 stroke-emerald-200",
-  bad: "fill-rose-500 stroke-rose-300",
+  active: "fill-[var(--tone-active)] stroke-[var(--tone-active)]",
+  compare: "fill-[var(--tone-compare)] stroke-[var(--tone-compare)]",
+  swap: "fill-[var(--tone-swap)] stroke-[var(--tone-swap)]",
+  done: "fill-[var(--tone-done)] stroke-[var(--tone-done)]",
+  found: "fill-[var(--tone-done)] stroke-[var(--tone-done)]",
+  bad: "fill-[var(--tone-bad)] stroke-[var(--tone-bad)]",
 };
 
 function HeapTree({ state }: { state: HeapState }) {
@@ -89,7 +89,7 @@ export default function HeapViz() {
               aria-label="Value to push"
             />
             <button
-              className={`${btn} bg-accent text-white dark:text-black`}
+              className={`${btn} bg-accent text-white`}
               onClick={() => {
                 const value = Number(valueText);
                 if (!Number.isFinite(value)) return setError("Push needs a number.");
@@ -125,7 +125,7 @@ export default function HeapViz() {
               <Layers size={15} /> Heapify array
             </button>
           </div>
-          {error && <p className="text-xs text-rose-500">{error}</p>}
+          {error && <p className="text-xs text-[var(--tone-bad)]">{error}</p>}
         </div>
       }
       stage={
@@ -143,14 +143,14 @@ export default function HeapViz() {
       ]}
       aside={
         <div className="card p-4 text-sm text-muted">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-subtle">Array ↔ tree</div>
+          <div className="mb-2 label-retro text-subtle">Array ↔ tree</div>
           <p>
             Node <span className="font-mono">i</span> has children <span className="font-mono">2i+1</span> and{" "}
             <span className="font-mono">2i+2</span>, and parent <span className="font-mono">(i-1)/2</span>. No pointers needed.
           </p>
           {state.popped !== null && (
             <p className="mt-3">
-              Last popped: <span className="font-mono font-bold text-emerald-500">{state.popped}</span>
+              Last popped: <span className="font-mono font-bold text-[var(--tone-done)]">{state.popped}</span>
             </p>
           )}
         </div>

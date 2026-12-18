@@ -14,19 +14,19 @@ import { edgeKey } from "@/lib/viz/structures";
 export function toneSvg(tone: Tone | undefined): { fill: string; stroke: string; text: string; opacity?: number } {
   switch (tone) {
     case "active":
-      return { fill: "#8b5cf6", stroke: "#a78bfa", text: "#ffffff" };
+      return { fill: "var(--tone-active)", stroke: "var(--tone-active)", text: "#ffffff" };
     case "compare":
-      return { fill: "#fbbf24", stroke: "#f59e0b", text: "#1c1917" };
+      return { fill: "var(--tone-compare)", stroke: "var(--tone-compare)", text: "#1a0533" };
     case "swap":
-      return { fill: "#ec4899", stroke: "#f472b6", text: "#ffffff" };
+      return { fill: "var(--tone-swap)", stroke: "var(--tone-swap)", text: "#ffffff" };
     case "done":
-      return { fill: "#10b981", stroke: "#34d399", text: "#ffffff" };
+      return { fill: "var(--tone-done)", stroke: "var(--tone-found)", text: "#ffffff" };
     case "found":
-      return { fill: "#34d399", stroke: "#059669", text: "#052e16" };
+      return { fill: "var(--tone-found)", stroke: "var(--tone-done)", text: "#04261b" };
     case "window":
-      return { fill: "rgba(56,189,248,0.22)", stroke: "#38bdf8", text: "var(--fg)" };
+      return { fill: "color-mix(in oklab, var(--tone-window) 22%, transparent)", stroke: "var(--tone-window)", text: "var(--fg)" };
     case "bad":
-      return { fill: "#f43f5e", stroke: "#fb7185", text: "#ffffff" };
+      return { fill: "var(--tone-bad)", stroke: "var(--tone-bad)", text: "#ffffff" };
     case "dim":
       return { fill: "var(--card)", stroke: "var(--line)", text: "var(--fg-subtle)", opacity: 0.45 };
     default:
@@ -37,18 +37,18 @@ export function toneSvg(tone: Tone | undefined): { fill: string; stroke: string;
 export function edgeColor(tone: Tone | undefined) {
   switch (tone) {
     case "active":
-      return "#8b5cf6";
+      return "var(--tone-active)";
     case "compare":
-      return "#f59e0b";
+      return "var(--tone-compare)";
     case "swap":
-      return "#ec4899";
+      return "var(--tone-swap)";
     case "done":
     case "found":
-      return "#10b981";
+      return "var(--tone-done)";
     case "window":
-      return "#38bdf8";
+      return "var(--tone-window)";
     case "bad":
-      return "#f43f5e";
+      return "var(--tone-bad)";
     case "dim":
       return "var(--line)";
     default:
@@ -420,7 +420,7 @@ export function StackPanel({
   const shown = kind === "stack" ? [...items].reverse() : items;
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2 text-xs font-semibold uppercase tracking-wider text-subtle">
+      <div className="flex items-center justify-between border-b border-line px-4 py-2 label-retro text-subtle">
         <span>{title}</span>
         <span className="font-mono normal-case">{kind === "stack" ? "top ↑" : "front →"}</span>
       </div>
@@ -444,7 +444,7 @@ export function StackPanel({
 export function ChipStrip({ title, items, empty = "nothing yet" }: { title: string; items: (string | number)[]; empty?: string }) {
   return (
     <div className="card overflow-hidden">
-      <div className="border-b border-line px-4 py-2 text-xs font-semibold uppercase tracking-wider text-subtle">{title}</div>
+      <div className="border-b border-line px-4 py-2 label-retro text-subtle">{title}</div>
       <div className="flex flex-wrap gap-1.5 p-3">
         {items.length === 0 && <span className="font-mono text-xs text-subtle">{empty}</span>}
         {items.map((item, i) => (
@@ -474,7 +474,7 @@ export function ModeToggle<T extends string>({
           type="button"
           onClick={() => onChange(option.value)}
           className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
-            value === option.value ? "bg-accent text-white dark:text-black" : "text-muted hover:text-fg"
+            value === option.value ? "bg-accent text-white" : "text-muted hover:text-fg"
           }`}
         >
           {option.label}

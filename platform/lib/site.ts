@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "AlgoQuest",
+  name: "O(n) Lab",
   tagline: "Learn data structures & algorithms by playing with them.",
   repoUrl: "https://github.com/vivekanand-vr/ds-algo-resources",
   repoBranch: "master",

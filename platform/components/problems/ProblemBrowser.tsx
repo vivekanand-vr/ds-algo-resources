@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bookmark, BookOpen, Dices, Search, X } from "lucide-react";
+import { Bookmark, BookOpen, Dices, Search, SearchX, X } from "lucide-react";
 import type { ProblemSummary } from "@/lib/content/load";
 import type { Difficulty, ProblemStatus } from "@/lib/game";
 import { useAppState, useHydrated } from "@/lib/store";
@@ -12,7 +12,7 @@ import { DifficultyBadge, StatusIcon } from "@/components/ui/badges";
 interface ModuleOption {
   slug: string;
   title: string;
-  emoji: string;
+  icon: string;
   color: string;
 }
 
@@ -64,14 +64,14 @@ export function ProblemBrowser({ problems, modules }: { problems: ProblemSummary
   }
 
   const chip = (active: boolean) =>
-    `rounded-full border px-3 py-1 text-xs font-semibold transition ${active ? "border-accent bg-accent text-white dark:text-black" : "border-line bg-card text-muted hover:text-fg"}`;
+    `rounded border px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition ${active ? "border-accent bg-accent text-white shadow-[0_0_14px_-2px_var(--accent)]" : "border-line bg-card text-muted hover:border-accent-2 hover:text-accent-2"}`;
 
   return (
     <div className="mt-8">
       {/* Stats */}
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="card flex items-center gap-4 p-4">
-          <div className="text-3xl font-black text-gradient">{hydrated ? judged.filter((p) => state.problems[p.slug]?.status === "solved").length : 0}</div>
+          <div className="font-display text-4xl text-gradient drop-shadow-[0_0_14px_color-mix(in_oklab,var(--accent)_50%,transparent)]">{hydrated ? judged.filter((p) => state.problems[p.slug]?.status === "solved").length : 0}</div>
           <div className="text-xs text-muted">
             of {judged.length}
             <br />
@@ -88,7 +88,7 @@ export function ProblemBrowser({ problems, modules }: { problems: ProblemSummary
             </div>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line">
               <div
-                className={`h-full rounded-full ${d === "easy" ? "bg-emerald-500" : d === "medium" ? "bg-amber-500" : "bg-rose-500"}`}
+                className={`h-full rounded-full ${d === "easy" ? "bg-[var(--tone-done)]" : d === "medium" ? "bg-[var(--tone-compare)]" : "bg-[var(--tone-bad)]"}`}
                 style={{ width: `${hydrated ? (solvedBy(d) / Math.max(1, totalBy(d))) * 100 : 0}%` }}
               />
             </div>
@@ -121,7 +121,7 @@ export function ProblemBrowser({ problems, modules }: { problems: ProblemSummary
             <option value="all">All modules</option>
             {modules.map((m) => (
               <option key={m.slug} value={m.slug}>
-                {m.emoji} {m.title}
+                {m.title}
               </option>
             ))}
           </select>
@@ -130,14 +130,14 @@ export function ProblemBrowser({ problems, modules }: { problems: ProblemSummary
             <option value="difficulty">Difficulty</option>
             <option value="title">A → Z</option>
           </select>
-          <button onClick={surprise} className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-brand px-4 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:scale-[1.02]">
+          <button onClick={surprise} className="btn-neon h-10 px-4 text-xs">
             <Dices size={16} /> Surprise me
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {(["all", "todo", "attempted", "solved", "revisit", "bookmarked"] as StatusFilter[]).map((s) => (
             <button key={s} onClick={() => setStatus(s)} className={chip(status === s)}>
-              {s === "all" ? "Any status" : s === "todo" ? "Not started" : s === "bookmarked" ? "★ Bookmarked" : s[0].toUpperCase() + s.slice(1)}
+              {s === "all" ? "Any status" : s === "todo" ? "Not started" : s === "bookmarked" ? "Bookmarked" : s[0].toUpperCase() + s.slice(1)}
             </button>
           ))}
           <span className="mx-1 h-5 w-px bg-line" />
@@ -151,7 +151,7 @@ export function ProblemBrowser({ problems, modules }: { problems: ProblemSummary
 
       {/* Table */}
       <div className="card mt-4 overflow-hidden">
-        <div className="hidden grid-cols-[32px_minmax(0,1fr)_160px_110px_90px] gap-3 border-b border-line bg-card-hover/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-subtle md:grid">
+        <div className="label-retro hidden grid-cols-[32px_minmax(0,1fr)_160px_110px_90px] gap-3 border-b border-line bg-card-hover/50 px-4 py-2.5 text-accent-2 md:grid">
           <span />
           <span>Problem</span>
           <span>Module</span>
@@ -160,7 +160,7 @@ export function ProblemBrowser({ problems, modules }: { problems: ProblemSummary
         </div>
         {filtered.length === 0 && (
           <div className="px-4 py-16 text-center">
-            <p className="text-4xl">🔍</p>
+            <SearchX size={40} className="mx-auto text-accent" />
             <p className="mt-2 font-semibold">No problems match these filters.</p>
           </div>
         )}
@@ -179,16 +179,16 @@ export function ProblemBrowser({ problems, modules }: { problems: ProblemSummary
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 font-medium group-hover:text-accent">
                     <span className="truncate">{p.title}</span>
-                    {rec?.bookmarked && <Bookmark size={12} className="shrink-0 fill-amber-400 text-amber-400" />}
-                    {p.kind === "design" && <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-500">DESIGN</span>}
+                    {rec?.bookmarked && <Bookmark size={12} className="shrink-0 fill-[var(--tone-compare)] text-[var(--tone-compare)]" />}
+                    {p.kind === "design" && <span className="rounded bg-[var(--tone-window)]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--tone-window)]">DESIGN</span>}
                     {p.kind === "lesson" && <span className="rounded bg-slate-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-muted">LESSON</span>}
                   </span>
                   <span className="block truncate text-xs text-subtle">{p.technique ?? p.approach ?? p.sectionTitle}</span>
                 </span>
                 <span className="hidden truncate text-sm text-muted md:block">
-                  {p.moduleEmoji} {p.moduleTitle}
+                  {p.moduleTitle}
                 </span>
-                <span className="hidden md:block">{p.time && <span className="rounded-md bg-card-hover px-2 py-0.5 font-mono text-[11px] text-muted">{p.time}</span>}</span>
+                <span className="hidden md:block">{p.time && <span className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-accent-3">{p.time}</span>}</span>
                 <span>{p.kind !== "lesson" && <DifficultyBadge difficulty={p.difficulty} />}</span>
               </Link>
             );

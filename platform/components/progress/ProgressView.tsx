@@ -7,20 +7,28 @@ import { listSavedCode, useAppState, useHydrated } from "@/lib/store";
 import { ACHIEVEMENTS, XP, currentStreak, levelInfo, longestStreak, totalXp, xpForLevel } from "@/lib/game";
 import { ProgressBar } from "@/components/ui/badges";
 import { Heatmap } from "@/components/dashboard/Heatmap";
+import { Icon, IconTile } from "@/components/ui/Icon";
 
 interface ModuleLite {
   slug: string;
   title: string;
-  emoji: string;
+  icon: string;
   color: string;
   problems: string[];
 }
 
+const TIER_COLOR = {
+  bronze: "#ff901f",
+  silver: "#05d9e8",
+  gold: "#ffd319",
+  legendary: "#ff3df5",
+};
+
 const TIER_STYLE = {
-  bronze: "from-amber-700/25 to-orange-400/10 border-amber-600/40",
-  silver: "from-slate-300/25 to-slate-500/10 border-slate-400/40",
-  gold: "from-yellow-300/30 to-amber-500/10 border-yellow-400/50",
-  legendary: "from-fuchsia-500/30 via-violet-500/20 to-sky-400/20 border-fuchsia-400/60",
+  bronze: "from-[#ff901f]/20 to-transparent border-[#ff901f]/50",
+  silver: "from-[#05d9e8]/20 to-transparent border-[#05d9e8]/50",
+  gold: "from-[#ffd319]/20 to-transparent border-[#ffd319]/60",
+  legendary: "from-[#ff3df5]/25 via-[#b967ff]/15 to-transparent border-[#ff3df5]/70 shadow-[0_0_24px_-8px_#ff3df5]",
 };
 
 export function ProgressView({ modules, titles }: { modules: ModuleLite[]; titles: Record<string, string> }) {
@@ -42,11 +50,11 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
       <section className="card relative overflow-hidden p-6 sm:p-8">
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gradient-brand opacity-15 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-6">
-          <span className="grid h-24 w-24 place-items-center rounded-3xl bg-gradient-brand text-4xl font-black text-white shadow-2xl shadow-accent/30">{level.level}</span>
+          <span className="flex h-24 w-24 flex-col items-center justify-center rounded-md border-2 border-accent bg-bg/70 glow"><span className="label-retro text-[10px] text-subtle">LV</span><span className="font-display text-4xl neon">{level.level}</span></span>
           <div className="min-w-0 flex-1">
             <p className="text-sm text-muted">Level {level.level}</p>
-            <h1 className="text-3xl font-black tracking-tight">
-              {level.emoji} {level.title}
+            <h1 className="flex items-center gap-3 text-3xl drop-shadow-[0_0_16px_color-mix(in_oklab,var(--accent)_50%,transparent)]">
+              <IconTile name={level.icon} color="var(--accent-3)" size={40} /> {level.title}
             </h1>
             <div className="mt-3 max-w-lg">
               <ProgressBar value={level.progress} />
@@ -57,17 +65,17 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
           </div>
           <div className="grid grid-cols-3 gap-6 text-center">
             <div>
-              <p className="flex items-center justify-center gap-1 text-3xl font-black">
-                <Flame className="text-orange-500" /> {currentStreak(state.activity)}
+              <p className="flex items-center justify-center gap-1 text-3xl">
+                <Flame className="text-[var(--accent-3)]" /> {currentStreak(state.activity)}
               </p>
               <p className="text-xs text-subtle">day streak</p>
             </div>
             <div>
-              <p className="text-3xl font-black">{longestStreak(state.activity)}</p>
+              <p className="text-3xl">{longestStreak(state.activity)}</p>
               <p className="text-xs text-subtle">best streak</p>
             </div>
             <div>
-              <p className="text-3xl font-black">{solved.length}</p>
+              <p className="text-3xl">{solved.length}</p>
               <p className="text-xs text-subtle">solved</p>
             </div>
           </div>
@@ -88,15 +96,15 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
       </section>
 
       <section className="card p-6">
-        <h2 className="mb-4 font-bold">Activity</h2>
+        <h2 className="mb-4 font-display text-sm uppercase tracking-wider">Activity log</h2>
         <Heatmap activity={state.activity} weeks={26} />
       </section>
 
       {/* Achievements */}
       <section>
         <div className="flex items-baseline justify-between">
-          <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight">
-            <Trophy size={20} className="text-amber-500" /> Achievements
+          <h2 className="flex items-center gap-2 text-xl">
+            <Trophy size={20} className="text-[var(--tone-compare)]" /> Achievements
           </h2>
           <span className="text-sm text-subtle">
             {unlockedCount}/{ACHIEVEMENTS.length} unlocked
@@ -110,7 +118,13 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
                 key={a.id}
                 className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border p-4 ${at ? `bg-gradient-to-br ${TIER_STYLE[a.tier]}` : "border-line bg-card"}`}
               >
-                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl ${at ? "bg-bg/40" : "bg-card-hover opacity-40 grayscale"}`}>{a.emoji}</span>
+                {at ? (
+                  <IconTile name={a.icon} color={TIER_COLOR[a.tier]} size={48} />
+                ) : (
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md border border-line text-subtle opacity-40">
+                    <Icon name={a.icon} size={22} />
+                  </span>
+                )}
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2 font-bold">
                     {a.title}
@@ -130,7 +144,7 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
 
       {/* Modules */}
       <section className="card p-6">
-        <h2 className="font-bold">By module</h2>
+        <h2 className="font-display text-sm uppercase tracking-wider">By stage</h2>
         <div className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">
           {modules
             .filter((m) => m.problems.length)
@@ -140,7 +154,8 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
                 <Link key={m.slug} href={`/learn/${m.slug}/`} className="group">
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-medium group-hover:text-accent">
-                      {m.emoji} {m.title}
+                      <Icon name={m.icon} size={14} className="mr-1.5 inline" style={{ color: m.color }} />
+                      {m.title}
                     </span>
                     <span className="font-mono text-xs text-subtle">
                       {done}/{m.problems.length}
@@ -155,7 +170,7 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-6">
-          <h2 className="flex items-center gap-2 font-bold">
+          <h2 className="flex items-center gap-2 font-display text-sm uppercase tracking-wider">
             <Code2 size={18} className="text-accent" /> Saved solutions ({saved.length})
           </h2>
           {saved.length === 0 ? (
@@ -173,8 +188,8 @@ export function ProgressView({ modules, titles }: { modules: ModuleLite[]; title
           )}
         </section>
         <section className="card p-6">
-          <h2 className="flex items-center gap-2 font-bold">
-            <Bookmark size={18} className="text-amber-500" /> Bookmarks ({bookmarks.length})
+          <h2 className="flex items-center gap-2 font-display text-sm uppercase tracking-wider">
+            <Bookmark size={18} className="text-[var(--tone-compare)]" /> Bookmarks ({bookmarks.length})
           </h2>
           {bookmarks.length === 0 ? (
             <p className="mt-3 text-sm text-muted">Bookmark problems from their page to keep them handy.</p>

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Gamepad2, Heart, Timer, Trophy, Zap } from "lucide-react";
+import { AlarmClock, Gamepad2, Heart, Timer, Trophy, Zap } from "lucide-react";
+import { IconTile } from "@/components/ui/Icon";
 import type { Card } from "@/lib/content/catalog";
 import { useCards, useCatalog } from "@/lib/catalog-client";
 import { buildQuiz, normalizeBigO } from "@/lib/content/quiz";
@@ -156,13 +157,13 @@ export function Arcade() {
   if (phase === "menu" || phase === "over") {
     return (
       <div className="card relative overflow-hidden p-8 text-center sm:p-12">
-        <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-sky-500 opacity-15 blur-3xl" />
-        <div className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-fuchsia-500 opacity-15 blur-3xl" />
+        <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[var(--tone-window)] opacity-15 blur-3xl" />
+        <div className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[var(--tone-active)] opacity-15 blur-3xl" />
         <div className="relative">
           {phase === "over" ? (
             <>
-              <p className="text-6xl">{newBest ? "🏆" : score >= 5 ? "🔥" : "💥"}</p>
-              <h1 className="mt-4 text-4xl font-black">{newBest ? "New high score!" : "Game over"}</h1>
+              <IconTile name={newBest ? "trophy" : score >= 5 ? "flame" : "zap"} color={newBest ? "var(--accent-3)" : "var(--accent)"} size={88} className="mx-auto" />
+              <h1 className="mt-4 text-4xl">{newBest ? "New high score!" : "Game over"}</h1>
               <p className="mt-2 text-muted">
                 You scored <b className="text-fg">{score}</b>. Best: <b className="text-fg">{state.arcade.quizBest}</b>
               </p>
@@ -170,7 +171,7 @@ export function Arcade() {
           ) : (
             <>
               <Gamepad2 size={56} className="mx-auto text-accent" />
-              <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">
+              <h1 className="mt-4 text-4xl sm:text-5xl">
                 Complexity <span className="text-gradient">Arcade</span>
               </h1>
               <p className="mx-auto mt-3 max-w-md text-muted">
@@ -182,8 +183,8 @@ export function Arcade() {
           <div className="mx-auto mt-8 inline-flex rounded-2xl border border-line bg-bg p-1">
             {(
               [
-                ["bigo", "⏱️ Guess the Big-O"],
-                ["technique", "🧩 Name the technique"],
+                ["bigo", "Guess the Big-O"],
+                ["technique", "Name the technique"],
               ] as [GameMode, string][]
             ).map(([id, label]) => (
               <button
@@ -196,13 +197,13 @@ export function Arcade() {
             ))}
           </div>
           <div className="mt-6">
-            <button onClick={startGame} className="rounded-2xl bg-gradient-brand px-10 py-4 text-lg font-black text-white shadow-xl shadow-accent/30 transition hover:scale-105">
+            <button onClick={startGame} className="rounded-2xl bg-gradient-brand px-10 py-4 text-lg text-white shadow-xl shadow-accent/30 transition hover:scale-105">
               {phase === "over" ? "Play again" : "Start"}
             </button>
           </div>
           <div className="mt-8 flex justify-center gap-8 text-sm text-muted">
             <span className="flex items-center gap-1.5">
-              <Trophy size={15} className="text-amber-500" /> Best {state.arcade.quizBest}
+              <Trophy size={15} className="text-[var(--tone-compare)]" /> Best {state.arcade.quizBest}
             </span>
             <span className="flex items-center gap-1.5">
               <Gamepad2 size={15} /> {state.arcade.quizGames} games
@@ -223,33 +224,33 @@ export function Arcade() {
       <div className="flex items-center gap-4">
         <div className="flex gap-1">
           {Array.from({ length: LIVES }, (_, i) => (
-            <Heart key={i} size={22} className={i < lives ? "fill-rose-500 text-rose-500" : "text-line-strong"} />
+            <Heart key={i} size={22} className={i < lives ? "fill-[var(--tone-bad)] text-[var(--tone-bad)]" : "text-line-strong"} />
           ))}
         </div>
         <div className="ml-auto flex items-center gap-4">
           {combo >= 2 && (
-            <span key={combo} className="animate-pop rounded-full bg-gradient-to-r from-orange-400 to-pink-500 px-3 py-1 text-sm font-black text-white">
-              {combo}× combo 🔥
+            <span key={combo} className="animate-pop rounded-full bg-gradient-to-r from-[var(--accent-3)] to-[var(--tone-swap)] px-3 py-1 text-sm text-white">
+              {combo}× combo
             </span>
           )}
-          <span className="text-2xl font-black">{score}</span>
+          <span className="text-2xl">{score}</span>
         </div>
       </div>
 
       <div className="mt-3 flex items-center gap-2">
-        <Timer size={16} className={urgent ? "text-rose-500" : "text-subtle"} />
+        <Timer size={16} className={urgent ? "text-[var(--tone-bad)]" : "text-subtle"} />
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-line">
           <div
-            className={`h-full rounded-full transition-[width] duration-100 ${urgent ? "bg-rose-500" : "bg-gradient-brand"}`}
+            className={`h-full rounded-full transition-[width] duration-100 ${urgent ? "bg-[var(--tone-bad)]" : "bg-gradient-brand"}`}
             style={{ width: `${(timeLeft / ROUND_SECONDS) * 100}%` }}
           />
         </div>
-        <span className={`w-8 text-right font-mono text-sm ${urgent ? "text-rose-500" : "text-subtle"}`}>{Math.ceil(timeLeft)}</span>
+        <span className={`w-8 text-right font-mono text-sm ${urgent ? "text-[var(--tone-bad)]" : "text-subtle"}`}>{Math.ceil(timeLeft)}</span>
       </div>
 
       <div key={question.card.slug} className="card animate-fade-up mt-6 p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-2xl font-black tracking-tight">{question.card.title}</h2>
+          <h2 className="text-2xl">{question.card.title}</h2>
           <DifficultyBadge difficulty={question.card.difficulty} />
         </div>
         <p className="mt-3 line-clamp-5 text-sm leading-relaxed text-muted">{question.card.statement}</p>
@@ -265,9 +266,9 @@ export function Arcade() {
                 disabled={reveal}
                 className={`flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-left font-semibold transition ${
                   reveal && isAnswer
-                    ? "animate-pop border-emerald-500 bg-emerald-500/15"
+                    ? "animate-pop border-[var(--tone-done)] bg-[var(--tone-done)]/15"
                     : reveal && o === picked
-                      ? "animate-wiggle border-rose-500 bg-rose-500/15"
+                      ? "animate-wiggle border-[var(--tone-bad)] bg-[var(--tone-bad)]/15"
                       : "border-line hover:-translate-y-0.5 hover:border-accent"
                 } ${mode === "bigo" ? "font-mono" : "text-sm"}`}
               >
@@ -279,7 +280,7 @@ export function Arcade() {
         </div>
         {picked !== null && (
           <p className="mt-4 text-sm text-muted">
-            {picked === "__timeout__" ? "⏰ Time's up! " : ""}
+            {picked === "__timeout__" ? <><AlarmClock size={14} className="mr-1 inline text-accent" />Time&apos;s up! </> : ""}
             Answer: <b className="text-fg">{question.answer}</b> ·{" "}
             <Link href={`/problems/${question.card.slug}/`} target="_blank" className="text-accent underline">
               see why

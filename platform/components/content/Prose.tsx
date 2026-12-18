@@ -57,7 +57,7 @@ export function Prose({ items, numbered = false, className = "" }: { items: Pros
         {isNumber ? (
           <span
             className={`mt-0.5 grid h-6 min-w-6 shrink-0 place-items-center rounded-full px-1.5 font-mono text-[11px] font-bold ${
-              item.depth === 0 ? "bg-accent text-white dark:text-black" : "bg-accent-soft text-accent"
+              item.depth === 0 ? "bg-accent text-white" : "bg-accent-soft text-accent"
             }`}
           >
             {item.depth === 0 ? stepNo : item.marker?.replace(/[.)]$/, "")}

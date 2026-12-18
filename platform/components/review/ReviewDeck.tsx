@@ -8,14 +8,15 @@ import { useCards } from "@/lib/catalog-client";
 import { actions, useAppState, useHydrated } from "@/lib/store";
 import { type Recall, isDue, schedule } from "@/lib/game";
 import { DifficultyBadge } from "@/components/ui/badges";
+import { IconTile } from "@/components/ui/Icon";
 
 type Mode = { kind: "due" } | { kind: "cram"; slugs: string[] };
 
 const RECALL: { id: Recall; label: string; hint: string; className: string }[] = [
-  { id: "again", label: "Forgot", hint: "Again", className: "border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20" },
-  { id: "hard", label: "Hard", hint: "Struggled", className: "border-amber-500/40 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20" },
-  { id: "good", label: "Good", hint: "Recalled", className: "border-sky-500/40 bg-sky-500/10 text-sky-500 hover:bg-sky-500/20" },
-  { id: "easy", label: "Easy", hint: "Instant", className: "border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20" },
+  { id: "again", label: "Forgot", hint: "Again", className: "border-[var(--tone-bad)]/40 bg-[var(--tone-bad)]/10 text-[var(--tone-bad)] hover:bg-[var(--tone-bad)]/20" },
+  { id: "hard", label: "Hard", hint: "Struggled", className: "border-[var(--tone-compare)]/40 bg-[var(--tone-compare)]/10 text-[var(--tone-compare)] hover:bg-[var(--tone-compare)]/20" },
+  { id: "good", label: "Good", hint: "Recalled", className: "border-[var(--tone-window)]/40 bg-[var(--tone-window)]/10 text-[var(--tone-window)] hover:bg-[var(--tone-window)]/20" },
+  { id: "easy", label: "Easy", hint: "Instant", className: "border-[var(--tone-done)]/40 bg-[var(--tone-done)]/10 text-[var(--tone-done)] hover:bg-[var(--tone-done)]/20" },
 ];
 
 function shuffle<T>(list: T[]) {
@@ -78,8 +79,8 @@ export function ReviewDeck() {
       const total = Object.values(done).reduce((a, b) => a + b, 0);
       return (
         <div className="card animate-pop mt-8 p-10 text-center">
-          <p className="text-6xl">🎉</p>
-          <h2 className="mt-4 text-2xl font-black">Session complete</h2>
+          <IconTile name="trophy" color="var(--accent-3)" size={88} className="mx-auto" />
+          <h2 className="mt-4 text-2xl">Session complete</h2>
           <p className="mt-2 text-muted">
             {total} card{total === 1 ? "" : "s"} reviewed: {done.easy} easy, {done.good} good, {done.hard} hard, {done.again} forgotten.
           </p>
@@ -137,18 +138,18 @@ export function ReviewDeck() {
     <div className="mt-8 space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card p-5">
-          <Brain className="text-pink-500" />
-          <p className="mt-3 text-4xl font-black">{dueSlugs.length}</p>
+          <Brain className="text-[var(--tone-swap)]" />
+          <p className="mt-3 text-4xl">{dueSlugs.length}</p>
           <p className="text-sm text-muted">due now</p>
         </div>
         <div className="card p-5">
-          <CalendarClock className="text-sky-500" />
-          <p className="mt-3 text-4xl font-black">{solvedCount}</p>
+          <CalendarClock className="text-[var(--tone-window)]" />
+          <p className="mt-3 text-4xl">{solvedCount}</p>
           <p className="text-sm text-muted">cards in your deck</p>
         </div>
         <div className="card p-5">
-          <RotateCw className="text-emerald-500" />
-          <p className="mt-3 text-4xl font-black">{Object.values(state.problems).reduce((n, r) => n + (r.reviews ?? 0), 0)}</p>
+          <RotateCw className="text-[var(--tone-done)]" />
+          <p className="mt-3 text-4xl">{Object.values(state.problems).reduce((n, r) => n + (r.reviews ?? 0), 0)}</p>
           <p className="text-sm text-muted">reviews done</p>
         </div>
       </div>
@@ -211,7 +212,7 @@ function Flashcard({ card, flipped, onFlip }: { card: Card; flipped: boolean; on
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-brand" />
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-2xl font-black tracking-tight">{card.title}</h2>
+          <h2 className="text-2xl">{card.title}</h2>
           <DifficultyBadge difficulty={card.difficulty} />
           <Link href={`/problems/${card.slug}/`} target="_blank" className="ml-auto text-subtle hover:text-fg" title="Open problem">
             <ExternalLink size={16} />
@@ -226,7 +227,7 @@ function Flashcard({ card, flipped, onFlip }: { card: Card; flipped: boolean; on
         </button>
       ) : (
         <div className="animate-fade-up border-t border-line bg-bg/50 p-6 sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">Approach</p>
+          <p className="label-retro text-accent">Approach</p>
           <h3 className="mt-1 text-lg font-bold">{card.approach}</h3>
           {card.insight.length > 0 && (
             <ul className="mt-3 space-y-2 text-sm">
@@ -250,7 +251,7 @@ function Flashcard({ card, flipped, onFlip }: { card: Card; flipped: boolean; on
           )}
           <div className="mt-4 flex flex-wrap gap-2">
             {card.time && <span className="rounded-lg bg-accent-soft px-2.5 py-1 font-mono text-xs font-bold text-accent">Time {card.time}</span>}
-            {card.space && <span className="rounded-lg bg-pink-500/10 px-2.5 py-1 font-mono text-xs font-bold text-pink-500">Space {card.space}</span>}
+            {card.space && <span className="rounded-lg bg-[var(--tone-swap)]/10 px-2.5 py-1 font-mono text-xs font-bold text-[var(--tone-swap)]">Space {card.space}</span>}
           </div>
         </div>
       )}

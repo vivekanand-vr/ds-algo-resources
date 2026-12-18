@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Shuffle } from "lucide-react";
+import { Biohazard, Citrus, MapPin, Shuffle, Timer } from "lucide-react";
 import {
   EMPTY,
   FLOOD_CODE,
@@ -33,10 +33,10 @@ const DEFAULT_COLORS = [
 ];
 
 const PALETTE = [
-  "bg-sky-400/80 border-sky-300",
-  "bg-amber-300/90 border-amber-200",
-  "bg-emerald-400/80 border-emerald-300",
-  "bg-fuchsia-500/80 border-fuchsia-400",
+  "bg-[var(--tone-window)]/80 border-[var(--tone-window)]",
+  "bg-[var(--tone-compare)]/90 border-[var(--tone-compare)]",
+  "bg-[var(--tone-done)]/80 border-[var(--tone-done)]",
+  "bg-[var(--tone-active)]/80 border-[var(--tone-active)]",
 ];
 
 const SIZES: [number, number][] = [
@@ -93,9 +93,9 @@ export default function GridBfsViz() {
     <div className="flex flex-col items-center gap-4">
       {mode === "rotting" && (
         <div className="flex items-center gap-3 font-mono text-sm">
-          <span className="rounded-full bg-accent-soft px-3 py-1 font-bold">⏱ minute {s.minutes}</span>
+          <span className="inline-flex items-center gap-1.5 rounded border border-accent/50 bg-accent-soft px-3 py-1 font-mono font-bold"><Timer size={14} /> minute {s.minutes}</span>
           {s.answer !== null && (
-            <span className={`animate-pop rounded-full px-3 py-1 font-bold ${s.answer === -1 ? "bg-rose-500 text-white" : "bg-emerald-400 text-black"}`}>
+            <span className={`animate-pop rounded-full px-3 py-1 font-bold ${s.answer === -1 ? "bg-[var(--tone-bad)] text-white" : "bg-[var(--tone-done)] text-black"}`}>
               answer = {s.answer}
             </span>
           )}
@@ -108,16 +108,16 @@ export default function GridBfsViz() {
           const active = same(s.active, r, c);
           const changed = inList(s.changed, r, c);
           const queued = inList(s.queued, r, c);
-          const ring = active ? "ring-4 ring-violet-500/70 scale-110 z-10" : changed ? "ring-4 ring-pink-500/60" : queued ? "ring-2 ring-sky-400/70" : "";
+          const ring = active ? "ring-4 ring-[var(--tone-active)]/70 scale-110 z-10" : changed ? "ring-4 ring-[var(--tone-swap)]/60" : queued ? "ring-2 ring-[var(--tone-window)]/70" : "";
           if (mode === "rotting") {
             const minute = s.rotMinute[`${r},${c}`];
             if (value === EMPTY) return { className: `border-line bg-bg ${ring}`, content: null, title: "empty" };
-            if (value === FRESH) return { className: `border-amber-300/70 bg-amber-300/25 ${ring}`, content: "🍊", title: "fresh" };
+            if (value === FRESH) return { className: `border-[var(--tone-compare)]/70 bg-[var(--tone-compare)]/25 ${ring}`, content: <Citrus size={18} className="text-[var(--tone-compare)] drop-shadow-[0_0_4px_var(--tone-compare)]" />, title: "fresh" };
             return {
-              className: `border-lime-700/60 bg-lime-900/40 ${ring}`,
+              className: `border-[var(--tone-done)]/50 bg-[var(--tone-done)]/15 ${ring}`,
               content: (
                 <span className="relative">
-                  🤢
+                  <Biohazard size={18} className="text-[var(--tone-done)] drop-shadow-[0_0_4px_var(--tone-done)]" />
                   {minute !== undefined && (
                     <span className="absolute -right-3 -top-2 rounded-full bg-fg px-1 font-mono text-[9px] font-bold text-bg">{minute}</span>
                   )}
@@ -129,7 +129,7 @@ export default function GridBfsViz() {
           const isStart = r === safeStart[0] && c === safeStart[1];
           return {
             className: `${PALETTE[value % PALETTE.length]} ${ring}`,
-            content: isStart ? <span className="text-base">📍</span> : null,
+            content: isStart ? <MapPin size={18} className="text-white drop-shadow-[0_0_3px_#000]" /> : null,
             title: `colour ${value}`,
           };
         }}
@@ -150,11 +150,11 @@ export default function GridBfsViz() {
               value={mode}
               onChange={setMode}
               options={[
-                { value: "rotting", label: "🍊 Rotting oranges" },
-                { value: "flood", label: "🎨 Flood fill" },
+                { value: "rotting", label: "Rotting oranges" },
+                { value: "flood", label: "Flood fill" },
               ]}
             />
-            <span className="text-xs font-semibold uppercase tracking-wider text-subtle">Size</span>
+            <span className="label-retro text-subtle">Size</span>
             {SIZES.map(([rows, cols]) => (
               <button key={`${rows}x${cols}`} type="button" className={btn} onClick={() => randomize(rows, cols)}>
                 {rows}×{cols}
@@ -165,19 +165,19 @@ export default function GridBfsViz() {
             </button>
           </div>
           {mode === "rotting" ? (
-            <p className="text-xs text-subtle">Click a cell to cycle it: empty → 🍊 fresh → 🤢 rotten. The animation restarts with your grid.</p>
+            <p className="text-xs text-subtle">Click a cell to cycle it: empty → fresh → rotten. The animation restarts with your grid.</p>
           ) : (
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-subtle">Click to</span>
+              <span className="label-retro text-subtle">Click to</span>
               <ModeToggle<ClickMode>
                 value={clickMode}
                 onChange={setClickMode}
                 options={[
-                  { value: "start", label: "📍 set start" },
-                  { value: "paint", label: "🖌 change colour" },
+                  { value: "start", label: "Set start" },
+                  { value: "paint", label: "Change colour" },
                 ]}
               />
-              <span className="text-xs font-semibold uppercase tracking-wider text-subtle">New colour</span>
+              <span className="label-retro text-subtle">New colour</span>
               <div className="flex gap-1.5">
                 {PALETTE.map((cls, i) => (
                   <button
@@ -201,7 +201,7 @@ export default function GridBfsViz() {
       ]}
       aside={
         <div className="card p-4 text-sm">
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-subtle">Why BFS?</div>
+          <div className="mb-1 label-retro text-subtle">Why BFS?</div>
           <p className="text-muted">
             {mode === "rotting"
               ? "All rotten oranges start in the queue together, so the queue holds one ring of cells per minute. The number of layers is the answer."

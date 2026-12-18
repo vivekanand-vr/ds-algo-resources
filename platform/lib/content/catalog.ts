@@ -28,7 +28,7 @@ export interface CatalogModule {
   slug: string;
   number: number | null;
   title: string;
-  emoji: string;
+  icon: string;
   color: string;
   gradient: string;
   problems: string[];
@@ -39,7 +39,7 @@ export interface Catalog {
   problems: CatalogProblem[];
   notes: CatalogNote[];
   modules: CatalogModule[];
-  viz: { slug: string; title: string; emoji: string; module: string; description: string }[];
+  viz: { slug: string; title: string; icon: string; module: string; description: string }[];
 }
 
 export function buildCatalog(): Catalog {
@@ -58,13 +58,13 @@ export function buildCatalog(): Catalog {
       slug: m.slug,
       number: m.number,
       title: m.title,
-      emoji: m.emoji,
+      icon: m.icon,
       color: m.color,
       gradient: m.gradient,
       problems: m.sections.flatMap((s) => s.problems.filter((p) => p.kind !== "lesson").map((p) => p.slug)),
       notes: m.notes.length,
     })),
-    viz: VISUALIZERS.map((v) => ({ slug: v.slug, title: v.title, emoji: v.emoji, module: v.module, description: v.description })),
+    viz: VISUALIZERS.map((v) => ({ slug: v.slug, title: v.title, icon: v.icon, module: v.module, description: v.description })),
   };
 }
 

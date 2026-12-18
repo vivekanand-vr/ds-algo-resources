@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { onAppEvent, getState, applySettingsToDocument } from "@/lib/store";
 import { useCatalog } from "@/lib/catalog-client";
+import { IconTile } from "@/components/ui/Icon";
 
 interface Toast {
   id: number;
   kind: "xp" | "achievement" | "info";
   title: string;
   body?: string;
-  emoji?: string;
+  icon?: string;
 }
 
 /** Toasts, confetti, settings bootstrap and catalog warm-up. */
@@ -27,12 +28,12 @@ export function Effects() {
       window.setTimeout(() => setToasts((list) => list.filter((x) => x.id !== t.id)), ms);
     };
     return onAppEvent((event) => {
-      if (event.type === "xp") push({ kind: "xp", title: `+${event.amount} XP`, body: event.reason, emoji: "⚡" });
+      if (event.type === "xp") push({ kind: "xp", title: `+${event.amount} XP`, body: event.reason, icon: "zap" });
       else if (event.type === "achievement") {
-        push({ kind: "achievement", title: event.achievement.title, body: event.achievement.description, emoji: event.achievement.emoji }, 5500);
+        push({ kind: "achievement", title: event.achievement.title, body: event.achievement.description, icon: event.achievement.icon }, 5500);
         burst(canvasRef.current);
       } else if (event.type === "confetti") burst(canvasRef.current);
-      else if (event.type === "toast") push({ kind: "info", title: event.message, emoji: event.emoji });
+      else if (event.type === "toast") push({ kind: "info", title: event.message, icon: event.icon ?? "circle-check" });
     });
   }, []);
 
@@ -43,16 +44,14 @@ export function Effects() {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`animate-pop pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-xl backdrop-blur-xl ${
-              t.kind === "achievement" ? "border-amber-400/50 bg-gradient-to-r from-amber-400/20 to-pink-500/20" : "border-line bg-elevated/95"
+            className={`animate-pop pointer-events-auto flex items-center gap-3 rounded-lg border px-4 py-3 shadow-xl backdrop-blur-xl ${
+              t.kind === "achievement" ? "border-accent-3/70 bg-elevated/95 shadow-[0_0_30px_-6px_var(--accent-3)]" : "border-accent/40 bg-elevated/95 shadow-[0_0_24px_-8px_var(--accent)]"
             }`}
           >
-            <span className={`grid shrink-0 place-items-center rounded-xl ${t.kind === "achievement" ? "h-11 w-11 bg-amber-400/25 text-2xl" : "h-9 w-9 bg-accent-soft text-lg"}`}>
-              {t.emoji}
-            </span>
+            <IconTile name={t.icon ?? "zap"} color={t.kind === "achievement" ? "var(--accent-3)" : t.kind === "xp" ? "var(--accent)" : "var(--accent-2)"} size={t.kind === "achievement" ? 44 : 36} />
             <div className="min-w-0">
-              {t.kind === "achievement" && <div className="text-[10px] font-bold uppercase tracking-widest text-amber-500">Achievement unlocked</div>}
-              <div className={`truncate font-bold ${t.kind === "xp" ? "text-gradient" : ""}`}>{t.title}</div>
+              {t.kind === "achievement" && <div className="label-retro text-accent-3">Achievement unlocked</div>}
+              <div className={`truncate font-display text-sm ${t.kind === "xp" ? "text-gradient" : ""}`}>{t.title}</div>
               {t.body && <div className="truncate text-xs text-muted">{t.body}</div>}
             </div>
           </div>
@@ -66,7 +65,7 @@ export function Effects() {
 // Confetti: a tiny canvas particle burst (no dependency)
 // ---------------------------------------------------------------------------
 
-const COLORS = ["#a78bfa", "#f472b6", "#fbbf24", "#34d399", "#60a5fa", "#fb7185"];
+const COLORS = ["#ff2a6d", "#05d9e8", "#ffd319", "#b967ff", "#ff901f", "#2de2a6"];
 
 function burst(canvas: HTMLCanvasElement | null) {
   const { settings } = getState();

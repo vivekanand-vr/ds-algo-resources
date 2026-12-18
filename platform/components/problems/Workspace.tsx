@@ -25,6 +25,7 @@ import {
   Plus,
   RotateCcw,
   Sparkles,
+  Target,
   Trophy,
 } from "lucide-react";
 import type { DryRun } from "@/lib/content/parse-cpp";
@@ -35,6 +36,7 @@ import { actions, deleteCode, getState, loadCode, loadMemo, saveCode, saveMemo, 
 import { dailyProblem, useCatalog } from "@/lib/catalog-client";
 import { DifficultyBadge } from "@/components/ui/badges";
 import { DryRunPlayer } from "./DryRunPlayer";
+import { Icon, IconTile } from "@/components/ui/Icon";
 
 const CppEditor = dynamic(() => import("./CppEditor"), {
   ssr: false,
@@ -47,7 +49,7 @@ export interface WorkspaceProblem {
   difficulty: Difficulty;
   module: string;
   moduleTitle: string;
-  moduleEmoji: string;
+  moduleIcon: string;
   sectionTitle: string;
   kind: "problem" | "design" | "lesson";
   source: string | null;
@@ -143,27 +145,27 @@ export function Workspace(props: WorkspaceProps) {
       {/* Title bar */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-bg/60 px-4 py-2.5 backdrop-blur">
         <Link href={`/learn/${problem.module}/`} className="flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-          <span>{problem.moduleEmoji}</span>
+          <Icon name={problem.moduleIcon} size={15} className="text-accent" />
           <span className="hidden sm:inline">{problem.moduleTitle}</span>
           <span className="text-subtle">/</span>
           <span className="hidden text-subtle md:inline">{problem.sectionTitle}</span>
         </Link>
-        <h1 className="flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight">
+        <h1 className="flex min-w-0 items-center gap-2 text-lg font-bold">
           <span className="truncate">{problem.title}</span>
-          {hydrated && record?.status === "solved" && <Check size={18} className="shrink-0 text-emerald-500" />}
+          {hydrated && record?.status === "solved" && <Check size={18} className="shrink-0 text-[var(--tone-done)]" />}
         </h1>
         {!isLesson && <DifficultyBadge difficulty={problem.difficulty} />}
-        {problem.kind === "design" && <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-500">Design</span>}
+        {problem.kind === "design" && <span className="rounded-full bg-[var(--tone-window)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--tone-window)]">Design</span>}
         {problem.source && <span className="text-xs text-subtle">{problem.source}</span>}
         {isDaily && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-orange-400 to-pink-500 px-2.5 py-0.5 text-xs font-bold text-white">
-            🔥 Daily challenge {state.daily[today] ? "✓" : "+25 XP"}
+          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[var(--accent-3)] to-[var(--tone-swap)] px-2.5 py-0.5 text-xs font-bold text-white">
+            <Target size={12} /> Daily challenge {state.daily[today] ? "cleared" : "+25 XP"}
           </span>
         )}
         <div className="ml-auto flex items-center gap-1.5">
           <button
             onClick={() => actions.toggleBookmark(problem.slug, meta)}
-            className={`grid h-8 w-8 place-items-center rounded-lg border transition ${record?.bookmarked ? "border-amber-400/50 bg-amber-400/10 text-amber-500" : "border-line text-muted hover:text-fg"}`}
+            className={`grid h-8 w-8 place-items-center rounded-lg border transition ${record?.bookmarked ? "border-[var(--tone-compare)]/50 bg-[var(--tone-compare)]/10 text-[var(--tone-compare)]" : "border-line text-muted hover:text-fg"}`}
             title="Bookmark"
           >
             <Bookmark size={15} className={record?.bookmarked ? "fill-current" : ""} />
@@ -260,14 +262,14 @@ function Hints({ hints, slug }: { hints: { label: string; node: ReactNode }[]; s
         const open = i < revealed;
         const next = i === revealed;
         return (
-          <div key={i} className={`card overflow-hidden transition ${open ? "border-amber-400/40" : ""}`}>
+          <div key={i} className={`card overflow-hidden transition ${open ? "border-[var(--tone-compare)]/40" : ""}`}>
             <button
               disabled={!next && !open}
               onClick={() => next && setRevealed(i + 1)}
               className={`flex w-full items-center gap-3 px-4 py-3 text-left ${!next && !open ? "opacity-50" : ""}`}
             >
-              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm ${open ? "bg-amber-400 text-black" : "bg-card-hover text-subtle"}`}>
-                {open ? "💡" : i + 1}
+              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm ${open ? "bg-[var(--tone-compare)] text-black" : "bg-card-hover text-subtle"}`}>
+                {open ? <Lightbulb size={14} /> : i + 1}
               </span>
               <span className="flex-1 font-semibold">{hint.label}</span>
               {!open && (next ? <span className="text-xs font-semibold text-accent">Reveal</span> : <Lock size={14} className="text-subtle" />)}
@@ -306,7 +308,7 @@ function SolutionGate({
       </div>
       <div className="absolute inset-0 grid place-items-center">
         <div className="card mx-4 max-w-sm p-6 text-center shadow-2xl">
-          <span className="text-4xl">🙈</span>
+          <IconTile name="eye-off" color="var(--accent-2)" size={56} className="mx-auto" />
           <h3 className="mt-2 text-lg font-bold">Try it yourself first?</h3>
           <p className="mt-1 text-sm text-muted">
             The full explanation and code are here when you need them. Solving without peeking counts toward the <b>No Peeking</b> badge.
@@ -439,7 +441,7 @@ function EditorPanel({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-1 border-b border-line px-3 py-1.5">
         <span className="mr-2 rounded-md bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-accent">C++17</span>
-        <span className="text-xs text-subtle">{saveState === "saving" ? "Saving…" : saveState === "saved" ? "✓ Saved locally" : isLesson ? "Sandbox" : "Your solution"}</span>
+        <span className="label-retro inline-flex items-center gap-1 text-subtle">{saveState === "saving" ? "Saving…" : saveState === "saved" ? <><Check size={11} className="text-[var(--tone-done)]" /> Saved locally</> : isLesson ? "Sandbox" : "Your solution"}</span>
         <div className="ml-auto flex items-center">
           <button className={tool} title="Smaller font" onClick={() => actions.updateSettings({ editorFontSize: Math.max(11, fontSize - 1) })}>
             <Minus size={14} />
@@ -521,7 +523,7 @@ function EditorPanel({
           {checkOpen && (
             <div className="grid gap-4 px-4 pb-4 md:grid-cols-2">
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-subtle">Status</p>
+                <p className="mb-2 label-retro text-subtle">Status</p>
                 <div className="flex flex-wrap gap-1.5">
                   {(
                     [
@@ -545,7 +547,7 @@ function EditorPanel({
                   onClick={() => setStatus(record?.status === "solved" ? "attempted" : "solved")}
                   className={`mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
                     hydrated && record?.status === "solved"
-                      ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-500"
+                      ? "border border-[var(--tone-done)]/40 bg-[var(--tone-done)]/10 text-[var(--tone-done)]"
                       : "bg-gradient-brand text-white shadow-lg shadow-accent/25 hover:scale-[1.01]"
                   }`}
                 >
@@ -583,7 +585,7 @@ function ComplexityQuiz({ quiz, problem }: { quiz: Quiz; problem: WorkspaceProbl
 
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-subtle">Complexity quiz {alreadyCorrect && "✓"}</p>
+      <p className="label-retro mb-2 flex items-center gap-1 text-accent-2">Complexity quiz {alreadyCorrect && <Check size={11} className="text-[var(--tone-done)]" />}</p>
       <p className="mb-2 text-sm">
         Time complexity of the <b>{problem.approachTitle ?? "reference"}</b> approach?
       </p>
@@ -601,9 +603,9 @@ function ComplexityQuiz({ quiz, problem }: { quiz: Quiz; problem: WorkspaceProbl
               }}
               className={`rounded-lg border px-2 py-1.5 font-mono text-xs font-semibold transition ${
                 show && isAnswer
-                  ? "animate-pop border-emerald-500 bg-emerald-500/15 text-emerald-500"
+                  ? "animate-pop border-[var(--tone-done)] bg-[var(--tone-done)]/15 text-[var(--tone-done)]"
                   : show
-                    ? "animate-wiggle border-rose-500 bg-rose-500/15 text-rose-500"
+                    ? "animate-wiggle border-[var(--tone-bad)] bg-[var(--tone-bad)]/15 text-[var(--tone-bad)]"
                     : "border-line hover:border-accent hover:text-fg disabled:opacity-50"
               }`}
             >
@@ -613,7 +615,7 @@ function ComplexityQuiz({ quiz, problem }: { quiz: Quiz; problem: WorkspaceProbl
         })}
       </div>
       {picked && picked !== quiz.answer && <p className="mt-2 text-xs text-muted">Not quite. Check the Solution tab to see why it is {quiz.answer}.</p>}
-      {picked === quiz.answer && <p className="mt-2 text-xs text-emerald-500">Correct! +5 XP</p>}
+      {picked === quiz.answer && <p className="mt-2 text-xs text-[var(--tone-done)]">Correct! +5 XP</p>}
     </div>
   );
 }

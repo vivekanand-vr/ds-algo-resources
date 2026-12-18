@@ -27,7 +27,8 @@ export interface Pointer {
 export interface VizMeta {
   slug: string;
   title: string;
-  emoji: string;
+  /** lucide icon name, see components/ui/Icon.tsx */
+  icon: string;
   /** module slug from lib/content/modules.ts */
   module: string;
   description: string;

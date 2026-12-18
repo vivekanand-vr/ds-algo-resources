@@ -31,8 +31,8 @@ export default function TortoiseHareViz() {
   if (s.fast !== null && s.phase === 1) tones[s.fast] = s.fast === s.slow ? "swap" : "compare";
   if (s.entry !== null) tones[s.entry] = s.entry === s.slow ? "swap" : "compare";
   if (typeof s.answer === "number") tones[s.answer] = "found";
-  add(s.slow, "🐢 slow");
-  if (s.phase === 1) add(s.fast, "🐇 fast");
+  add(s.slow, "slow");
+  if (s.phase === 1) add(s.fast, "fast");
   if (s.phase === 2) add(s.entry, "entry");
 
   const lastIndex = s.values.length - 1;
@@ -70,7 +70,7 @@ export default function TortoiseHareViz() {
             setError(null);
           }}
         >
-          <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-subtle">
+          <label className="flex items-center gap-1.5 label-retro text-subtle">
             pos
             <input
               value={posText}
@@ -90,11 +90,11 @@ export default function TortoiseHareViz() {
       ]}
       aside={
         <div className="card p-4 text-sm">
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-subtle">Result</div>
+          <div className="mb-1 label-retro text-subtle">Result</div>
           {s.answer === null && <p className="text-muted">Phase {s.phase}: {s.phase === 1 ? "is there a loop?" : "where does it start?"}</p>}
-          {s.answer === "none" && <p className="font-semibold text-emerald-500">No cycle. The list ends in null.</p>}
+          {s.answer === "none" && <p className="font-semibold text-[var(--tone-done)]">No cycle. The list ends in null.</p>}
           {typeof s.answer === "number" && (
-            <p className="font-semibold text-emerald-500">
+            <p className="font-semibold text-[var(--tone-done)]">
               Cycle starts at index {s.answer} (value {s.values[s.answer]}).
             </p>
           )}

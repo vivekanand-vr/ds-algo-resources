@@ -8,6 +8,7 @@ import { vizForModule, vizForNote } from "@/lib/viz/registry";
 import { githubBlobUrl } from "@/lib/site";
 import { NoteReadMark, ReadingProgress, TrackVisit } from "@/components/content/ClientBits";
 import { MarkReadButton, Toc } from "@/components/content/NoteClient";
+import { Icon, IconTile } from "@/components/ui/Icon";
 import { ProblemRows } from "@/components/content/ProblemRows";
 
 export const dynamicParams = false;
@@ -44,9 +45,9 @@ export default async function NotePage({ params }: PageProps<"/learn/[collection
       <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_240px]">
         {/* Left: notes in this collection */}
         <aside className="hidden lg:block">
-          <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-6">
+          <div data-lenis-prevent className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-6">
             <Link href={`/learn/${collection.slug}/`} className="flex items-center gap-2 text-sm font-semibold text-muted hover:text-fg">
-              <span className="text-xl">{collection.emoji}</span> {collection.title}
+              <IconTile name={collection.icon} color={collection.color} size={30} /> <span className="font-display text-xs uppercase tracking-wider">{collection.title}</span>
             </Link>
             <ul className="mt-4 space-y-0.5">
               {collection.notes.map((n) => (
@@ -54,7 +55,7 @@ export default async function NotePage({ params }: PageProps<"/learn/[collection
                   <Link
                     href={noteHref(n)}
                     className={`flex items-start gap-2 rounded-lg px-3 py-2 text-sm leading-snug transition ${
-                      n.id === note.id ? "bg-accent-soft font-semibold text-fg" : "text-muted hover:bg-card-hover hover:text-fg"
+                      n.id === note.id ? "border-l-2 border-accent bg-accent-soft font-semibold text-fg shadow-[inset_8px_0_14px_-10px_var(--accent)]" : "border-l-2 border-transparent text-muted hover:bg-card-hover hover:text-fg"
                     }`}
                   >
                     <span className="flex-1">{n.isOverview ? "Overview" : n.title}</span>
@@ -68,7 +69,7 @@ export default async function NotePage({ params }: PageProps<"/learn/[collection
 
         {/* Article */}
         <article className="min-w-0 max-w-3xl">
-          <nav className="flex items-center gap-1 text-sm text-subtle">
+          <nav className="label-retro flex items-center gap-1.5 text-subtle">
             <Link href="/learn/" className="hover:text-fg">
               Learn
             </Link>
@@ -77,7 +78,7 @@ export default async function NotePage({ params }: PageProps<"/learn/[collection
               {collection.title}
             </Link>
           </nav>
-          <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{note.title}</h1>
+          <h1 className="mt-3 text-3xl leading-tight sm:text-4xl" style={{ textShadow: `0 0 24px ${collection.color}55` }}>{note.title}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-subtle">
             <span className="inline-flex items-center gap-1">
               <Clock size={14} /> {note.minutes} min read
@@ -94,10 +95,10 @@ export default async function NotePage({ params }: PageProps<"/learn/[collection
                 <Link
                   key={v.slug}
                   href={`/visualize/${v.slug}/`}
-                  className="group inline-flex items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-sm font-semibold transition hover:border-accent"
+                  className="group inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent-soft px-3 py-2 text-sm font-semibold transition hover:border-accent hover:shadow-[0_0_18px_-4px_var(--accent)]"
                 >
                   <Sparkles size={14} className="text-accent" />
-                  See it animated: {v.emoji} {v.title}
+                  See it animated: <Icon name={v.icon} size={14} /> {v.title}
                   <ArrowRight size={14} className="transition group-hover:translate-x-0.5" />
                 </Link>
               ))}
@@ -111,7 +112,7 @@ export default async function NotePage({ params }: PageProps<"/learn/[collection
 
             {related.length > 0 && (
               <section>
-                <h2 className="text-xl font-bold tracking-tight">Practice what you just read</h2>
+                <h2 className="text-xl">Practice what you just read</h2>
                 <p className="mt-1 text-sm text-muted">Problems this note links to or uses as examples.</p>
                 <div className="mt-4">
                   <ProblemRows problems={related} showModule={related.some((p) => p.module !== collection.slug)} />
@@ -144,7 +145,7 @@ export default async function NotePage({ params }: PageProps<"/learn/[collection
 
         {/* Right: table of contents */}
         <aside className="hidden xl:block">
-          <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-6">
+          <div data-lenis-prevent className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-6">
             <Toc items={toc} />
           </div>
         </aside>

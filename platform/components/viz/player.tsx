@@ -140,7 +140,7 @@ export function VizShell({ player, stage, code, input, legend, aside }: VizShell
           className="card animate-fade-up flex items-start gap-3 border-accent/30 bg-accent-soft/40 px-4 py-3"
           aria-live="polite"
         >
-          <span className="mt-0.5 rounded-md bg-accent px-1.5 py-0.5 font-mono text-[11px] font-bold text-white dark:text-black">
+          <span className="mt-0.5 rounded-md bg-accent px-1.5 py-0.5 font-mono text-[11px] font-bold text-white">
             {player.index + 1}/{player.total}
           </span>
           <p className="text-sm leading-relaxed">{frame?.message}</p>
@@ -194,7 +194,7 @@ export function Controls({ player }: { player: PlayerApi }) {
           <button
             key={s}
             onClick={() => player.setSpeed(s)}
-            className={`rounded-md px-2 py-1 font-mono text-xs transition ${player.speed === s ? "bg-accent text-white dark:text-black" : "text-muted hover:text-fg"}`}
+            className={`rounded-md px-2 py-1 font-mono text-xs transition ${player.speed === s ? "bg-accent text-white" : "text-muted hover:text-fg"}`}
           >
             {s}×
           </button>
@@ -211,8 +211,8 @@ export function CodePanel({ lines, active, title = "Code" }: { lines: string[]; 
   }, [active]);
   return (
     <div className="card overflow-hidden">
-      <div className="border-b border-line px-4 py-2 text-xs font-semibold uppercase tracking-wider text-subtle">{title}</div>
-      <div className="max-h-[420px] overflow-auto py-2 font-mono text-[12.5px] leading-6">
+      <div className="border-b border-line px-4 py-2 label-retro text-subtle">{title}</div>
+      <div data-lenis-prevent className="max-h-[420px] overflow-auto py-2 font-mono text-[12.5px] leading-6">
         {lines.map((line, i) => (
           <div
             key={i}
@@ -232,7 +232,7 @@ export function CodePanel({ lines, active, title = "Code" }: { lines: string[]; 
 export function VarsPanel({ vars }: { vars: Record<string, string | number | boolean | null> }) {
   return (
     <div className="card overflow-hidden">
-      <div className="border-b border-line px-4 py-2 text-xs font-semibold uppercase tracking-wider text-subtle">Variables</div>
+      <div className="border-b border-line px-4 py-2 label-retro text-subtle">Variables</div>
       <div className="grid grid-cols-2 gap-px bg-line">
         {Object.entries(vars).map(([key, value]) => (
           <div key={key} className="bg-card px-3 py-2">
@@ -252,19 +252,19 @@ export function VarsPanel({ vars }: { vars: Record<string, string | number | boo
 export function toneClass(tone: Tone | undefined) {
   switch (tone) {
     case "active":
-      return "bg-violet-500 text-white border-violet-400";
+      return "bg-[var(--tone-active)] text-white border-[var(--tone-active)] shadow-[0_0_16px_-2px_var(--tone-active)]";
     case "compare":
-      return "bg-amber-400 text-black border-amber-300";
+      return "bg-[var(--tone-compare)] text-[#1a0533] border-[var(--tone-compare)] shadow-[0_0_16px_-2px_var(--tone-compare)]";
     case "swap":
-      return "bg-pink-500 text-white border-pink-400";
+      return "bg-[var(--tone-swap)] text-white border-[var(--tone-swap)] shadow-[0_0_18px_-2px_var(--tone-swap)]";
     case "done":
-      return "bg-emerald-500/80 text-white border-emerald-400";
+      return "bg-[var(--tone-done)]/80 text-[#04261b] border-[var(--tone-done)] shadow-[0_0_12px_-4px_var(--tone-done)]";
     case "found":
-      return "bg-emerald-400 text-black border-emerald-300 ring-4 ring-emerald-400/30";
+      return "bg-[var(--tone-found)] text-[#04261b] border-[var(--tone-found)] ring-4 ring-[var(--tone-found)]/30 shadow-[0_0_22px_var(--tone-found)]";
     case "window":
-      return "bg-sky-500/25 text-fg border-sky-400";
+      return "bg-[var(--tone-window)]/20 text-fg border-[var(--tone-window)] shadow-[0_0_12px_-4px_var(--tone-window)]";
     case "bad":
-      return "bg-rose-500 text-white border-rose-400";
+      return "bg-[var(--tone-bad)] text-white border-[var(--tone-bad)] shadow-[0_0_16px_-2px_var(--tone-bad)]";
     case "dim":
       return "bg-card text-subtle border-line opacity-40";
     default:
@@ -275,18 +275,18 @@ export function toneClass(tone: Tone | undefined) {
 export function toneText(tone: Tone | undefined) {
   switch (tone) {
     case "active":
-      return "text-violet-500";
+      return "text-[var(--tone-active)]";
     case "compare":
-      return "text-amber-500";
+      return "text-[var(--tone-compare)]";
     case "swap":
-      return "text-pink-500";
+      return "text-[var(--tone-swap)]";
     case "done":
     case "found":
-      return "text-emerald-500";
+      return "text-[var(--tone-done)]";
     case "window":
-      return "text-sky-500";
+      return "text-[var(--tone-window)]";
     case "bad":
-      return "text-rose-500";
+      return "text-[var(--tone-bad)]";
     default:
       return "text-muted";
   }
@@ -316,7 +316,7 @@ export function ArrayCells({ values, tones = {}, pointers = [], range, showIndex
       <div className="relative flex gap-1.5">
         {range && range[0] <= range[1] && (
           <div
-            className="pointer-events-none absolute -inset-y-1.5 rounded-xl border-2 border-dashed border-sky-400/70 bg-sky-400/10 transition-all duration-300"
+            className="pointer-events-none absolute -inset-y-1.5 rounded-md border-2 border-dashed border-[var(--tone-window)] bg-[var(--tone-window)]/10 shadow-[0_0_16px_-4px_var(--tone-window)] transition-all duration-300"
             style={{ left: range[0] * (cellSize + 6) - 4, width: (range[1] - range[0] + 1) * (cellSize + 6) + 2 }}
           />
         )}
@@ -415,7 +415,7 @@ export function InputBar({ label, value, onChange, onApply, onRandom, error, hin
         onApply();
       }}
     >
-      <label className="text-xs font-semibold uppercase tracking-wider text-subtle">{label}</label>
+      <label className="label-retro text-subtle">{label}</label>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -423,7 +423,7 @@ export function InputBar({ label, value, onChange, onApply, onRandom, error, hin
         spellCheck={false}
       />
       {children}
-      <button type="submit" className="rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-white dark:text-black">
+      <button type="submit" className="rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-white">
         Visualize
       </button>
       {onRandom && (
@@ -431,7 +431,7 @@ export function InputBar({ label, value, onChange, onApply, onRandom, error, hin
           <Shuffle size={14} /> Random
         </button>
       )}
-      {(error || hint) && <p className={`w-full text-xs ${error ? "text-rose-500" : "text-subtle"}`}>{error ?? hint}</p>}
+      {(error || hint) && <p className={`w-full text-xs ${error ? "text-[var(--tone-bad)]" : "text-subtle"}`}>{error ?? hint}</p>}
     </form>
   );
 }

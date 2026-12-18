@@ -35,7 +35,7 @@ export function CodeFrame({ code, lang, title, numbered = false, collapseAfter, 
     <div className={`code-frame group relative overflow-hidden rounded-xl border border-line ${numbered ? "numbered" : ""}`}>
       {label && (
         <div className="flex items-center justify-between border-b border-line bg-card-hover/60 px-4 py-1.5">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-subtle">{label}</span>
+          <span className="font-mono label-retro text-subtle">{label}</span>
         </div>
       )}
       <button
@@ -43,7 +43,7 @@ export function CodeFrame({ code, lang, title, numbered = false, collapseAfter, 
         className={`absolute right-2 ${label ? "top-1" : "top-2"} z-10 flex items-center gap-1 rounded-md border border-line bg-card/90 px-2 py-1 text-[11px] text-muted opacity-0 backdrop-blur transition group-hover:opacity-100 focus:opacity-100`}
         aria-label="Copy code"
       >
-        {copied ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
+        {copied ? <Check size={12} className="text-[var(--tone-done)]" /> : <Copy size={12} />}
         {copied ? "Copied" : "Copy"}
       </button>
       <div className={expanded ? "" : "relative max-h-[22rem] overflow-hidden"}>

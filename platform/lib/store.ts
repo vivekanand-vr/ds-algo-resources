@@ -23,6 +23,8 @@ import {
   totalXp,
 } from "./game";
 
+// Storage keys keep the original "algoquest" prefix so existing progress
+// and backups survive the rename to O(n) Lab.
 const PREFIX = "algoquest:v1:";
 const STATE_KEY = `${PREFIX}state`;
 const CODE_PREFIX = `${PREFIX}code:`;
@@ -43,7 +45,7 @@ export type AppEvent =
   | { type: "xp"; amount: number; reason: string }
   | { type: "achievement"; achievement: Achievement }
   | { type: "confetti" }
-  | { type: "toast"; message: string; emoji?: string };
+  | { type: "toast"; message: string; icon?: string };
 
 const eventListeners = new Set<(event: AppEvent) => void>();
 
@@ -99,7 +101,7 @@ function persist() {
   try {
     window.localStorage.setItem(STATE_KEY, JSON.stringify(state));
   } catch {
-    emit({ type: "toast", message: "Could not save progress: browser storage is full or blocked.", emoji: "⚠️" });
+    emit({ type: "toast", message: "Could not save progress: browser storage is full or blocked.", icon: "warning" });
   }
 }
 
@@ -336,6 +338,8 @@ export function applySettingsToDocument(settings: Settings) {
   const root = document.documentElement;
   root.classList.toggle("dark", settings.theme === "dark");
   root.classList.toggle("reduce-motion", settings.reduceMotion);
+  root.classList.toggle("no-scanlines", !settings.scanlines);
+  window.dispatchEvent(new Event("algoquest:settings"));
 }
 
 // ---------------------------------------------------------------------------
@@ -361,7 +365,7 @@ export function saveCode(slug: string, code: string) {
     window.localStorage.setItem(CODE_PREFIX + slug, JSON.stringify({ code, updatedAt: Date.now() }));
     return true;
   } catch {
-    emit({ type: "toast", message: "Could not save code: browser storage is full.", emoji: "⚠️" });
+    emit({ type: "toast", message: "Could not save code: browser storage is full.", icon: "warning" });
     return false;
   }
 }
@@ -407,7 +411,7 @@ export function exportData() {
 
 export function importData(json: string) {
   const parsed = JSON.parse(json) as { app?: string; data?: Record<string, string> };
-  if (parsed.app !== "algoquest" || !parsed.data) throw new Error("This file is not an AlgoQuest backup.");
+  if (parsed.app !== "algoquest" || !parsed.data) throw new Error("This file is not an O(n) Lab backup.");
   for (const [key, value] of Object.entries(parsed.data)) {
     if (key.startsWith(PREFIX) && typeof value === "string") window.localStorage.setItem(key, value);
   }

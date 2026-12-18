@@ -51,11 +51,11 @@ export default function SlidingWindowViz() {
       ]}
       aside={
         <div className="card p-4">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-subtle">Set: chars in window</div>
+          <div className="mb-2 label-retro text-subtle">Set: chars in window</div>
           <div className="flex min-h-9 flex-wrap gap-1.5">
             {state.inWindow.length === 0 && <span className="text-sm text-subtle">empty</span>}
             {state.inWindow.map((c) => (
-              <span key={c} className="animate-pop grid h-8 w-8 place-items-center rounded-lg border border-sky-400 bg-sky-500/15 font-mono font-bold">
+              <span key={c} className="animate-pop grid h-8 w-8 place-items-center rounded-lg border border-[var(--tone-window)] bg-[var(--tone-window)]/15 font-mono font-bold">
                 {c}
               </span>
             ))}
@@ -63,7 +63,7 @@ export default function SlidingWindowViz() {
           {state.best && (
             <div className="mt-3 text-sm text-muted">
               Best so far:{" "}
-              <span className="font-mono font-bold text-emerald-500">&quot;{state.chars.slice(state.best[0], state.best[1] + 1).join("")}&quot;</span>
+              <span className="font-mono font-bold text-[var(--tone-done)]">&quot;{state.chars.slice(state.best[0], state.best[1] + 1).join("")}&quot;</span>
             </div>
           )}
         </div>

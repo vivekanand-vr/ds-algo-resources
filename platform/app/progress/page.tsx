@@ -8,7 +8,7 @@ export default function ProgressPage() {
   const modules = getModules().map((m) => ({
     slug: m.slug,
     title: m.title,
-    emoji: m.emoji,
+    icon: m.icon,
     color: m.color,
     problems: m.sections.flatMap((s) => s.problems.filter((p) => p.kind !== "lesson").map((p) => p.slug)),
   }));

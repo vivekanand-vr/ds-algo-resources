@@ -1,4 +1,4 @@
-# AlgoQuest: the learning site
+# O(n) Lab: the learning site
 
 An interactive site built from this repository's problems and notes. It is a fully static Next.js export: no server, no database, no account. Progress, streaks, achievements, saved code and personal notes are stored in the browser's `localStorage`.
 
@@ -46,8 +46,14 @@ The parser (`lib/content/parse-cpp.ts`) splits each file into:
 - **Review deck**: solved problems become flashcards on a spaced-repetition schedule.
 - **Complexity Arcade**: a timed quiz with lives and combos: guess the Big-O, or name the technique.
 - **Progress**: XP and levels, daily streak, an activity heatmap, 29 achievements, a daily challenge, saved solutions and bookmarks.
-- **Settings**: dark or light theme, editor font size, confetti, reduced motion, export and import a JSON backup, reset.
+- **Settings**: Midnight (dark) or Daylight (light) theme, editor font size, confetti, CRT scanlines, reduced motion, export and import a JSON backup, reset.
 - **Search** with `Ctrl K` or `/` from anywhere.
+
+## Look and feel
+
+An 80s synthwave theme: a starfield sky with a scrolling neon perspective grid, a striped retro sun on the home page, neon glow, and faint CRT scanlines. Fonts: Audiowide (logo and headings), Monoton (the 404 page), Chakra Petch (body) and Space Mono (code and labels), all loaded through `next/font`. Every icon comes from `lucide-react` via `components/ui/Icon.tsx`; the site uses no emoji. Scrolling is smoothed with Lenis, and cards fade in as they scroll into view. "Reduce motion" in Settings (or the OS setting) turns all of that off.
+
+Colours are CSS variables in `app/globals.css`, including the `--tone-*` palette the visualizers use, so both themes stay consistent.
 
 There is no code runner yet. See `../PLATFORM_PLAN.md` §3 for the in-browser C++ (Clang/WASM) plan.
 

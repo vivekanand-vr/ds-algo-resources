@@ -54,7 +54,7 @@ export default function TwoPointersViz() {
           error={error}
           hint="Values are sorted for you: the trick only works on sorted input."
         >
-          <label className="text-xs font-semibold uppercase tracking-wider text-subtle">Target</label>
+          <label className="label-retro text-subtle">Target</label>
           <input
             value={targetText}
             onChange={(e) => setTargetText(e.target.value)}

@@ -15,10 +15,10 @@ export function Heatmap({ activity, weeks = 20 }: { activity: Record<string, num
   const level = (n: number) => (n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4);
   const fills = [
     "bg-line/60",
-    "bg-violet-500/30",
-    "bg-violet-500/55",
-    "bg-fuchsia-500/75",
-    "bg-gradient-to-br from-fuchsia-500 to-amber-400",
+    "bg-[var(--tone-active)]/30",
+    "bg-[var(--tone-active)]/55",
+    "bg-[var(--tone-active)]/75",
+    "bg-gradient-to-br from-[var(--tone-active)] to-[var(--tone-compare)]",
   ];
   const months: { label: string; col: number }[] = [];
   columns.forEach((col, i) => {

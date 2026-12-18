@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, Clock, ExternalLink, HardDrive, Sparkles } from "lucide-react";
+import { BookOpen, Clock, ExternalLink, HardDrive } from "lucide-react";
 import { getAllProblems, getProblem, problemNeighbours } from "@/lib/content/load";
 import type { Approach } from "@/lib/content/parse-cpp";
 import { buildQuiz } from "@/lib/content/quiz";
@@ -12,6 +12,7 @@ import { Code } from "@/components/code/Code";
 import { InlineText, Prose } from "@/components/content/Prose";
 import { TrackVisit } from "@/components/content/ClientBits";
 import { Workspace } from "@/components/problems/Workspace";
+import { Icon } from "@/components/ui/Icon";
 
 export const dynamicParams = false;
 
@@ -41,7 +42,7 @@ function ComplexityChips({ approach }: { approach: Approach }) {
     <div className="grid gap-2 sm:grid-cols-2">
       {approach.time && (
         <div className="rounded-xl border border-line bg-bg/60 p-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-subtle">
+          <div className="flex items-center gap-1.5 label-retro text-subtle">
             <Clock size={12} /> Time
           </div>
           <div className="mt-1 font-mono text-base font-bold text-accent">{approach.time.bigO}</div>
@@ -50,7 +51,7 @@ function ComplexityChips({ approach }: { approach: Approach }) {
       )}
       {approach.space && (
         <div className="rounded-xl border border-line bg-bg/60 p-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-subtle">
+          <div className="flex items-center gap-1.5 label-retro text-subtle">
             <HardDrive size={12} /> Space
           </div>
           <div className="mt-1 font-mono text-base font-bold text-accent-2">{approach.space.bigO}</div>
@@ -65,15 +66,15 @@ function ApproachCard({ approach, index, total }: { approach: Approach; index: n
   return (
     <section className="space-y-5">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
+        <p className="label-retro text-accent">
           {total > 1 ? `${approach.label} · ${index + 1} of ${total}` : approach.label}
         </p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight">{approach.title}</h2>
+        <h2 className="mt-1 text-xl font-bold">{approach.title}</h2>
       </div>
       {approach.intuition.length > 0 && <Prose items={approach.intuition} />}
       {approach.steps.length > 0 && (
         <div>
-          <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-subtle">Algorithm steps</h3>
+          <h3 className="mb-3 label-retro text-accent-2">Algorithm steps</h3>
           <Prose items={approach.steps} numbered />
         </div>
       )}
@@ -105,7 +106,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[slug
           </p>
           {parsed.functions.length > 0 && (
             <div>
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-subtle">Functions in this lesson</h3>
+              <h3 className="mb-2 label-retro text-accent-2">Functions in this lesson</h3>
               <div className="flex flex-wrap gap-1.5">
                 {parsed.functions.map((f, i) => (
                   <span key={`${f}-${i}`} className="rounded-lg border border-line bg-bg px-2 py-1 font-mono text-xs">
@@ -131,12 +132,12 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[slug
           </div>
           {parsed.examples && (
             <div>
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-subtle">Examples</h3>
+              <h3 className="mb-2 label-retro text-accent-2">Examples</h3>
               <pre className="overflow-x-auto rounded-xl border border-line bg-code p-4 font-mono text-[13px] leading-relaxed">{parsed.examples}</pre>
             </div>
           )}
           {p.kind === "design" && (
-            <p className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-sm">
+            <p className="rounded-xl border border-[var(--tone-window)]/30 bg-[var(--tone-window)]/10 p-3 text-sm">
               <b>Design problem:</b> implement the class. The starter code has every public method stubbed out for you.
             </p>
           )}
@@ -147,17 +148,17 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[slug
         <div className="space-y-3 border-t border-line pt-5">
           {viz.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-subtle">See it move</span>
+              <span className="label-retro text-subtle">See it move</span>
               {viz.map((v) => (
                 <Link key={v.slug} href={`/visualize/${v.slug}/`} className="inline-flex items-center gap-1.5 rounded-lg border border-accent/30 bg-accent-soft px-2.5 py-1 text-xs font-semibold hover:border-accent">
-                  <Sparkles size={12} className="text-accent" /> {v.emoji} {v.title}
+                  <Icon name={v.icon} size={12} className="text-accent" /> {v.title}
                 </Link>
               ))}
             </div>
           )}
           {p.relatedNotes.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-subtle">Learn the technique</span>
+              <span className="label-retro text-subtle">Learn the technique</span>
               {p.relatedNotes.map((n) => (
                 <Link key={n.id} href={n.href} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-xs font-semibold hover:border-line-strong">
                   <BookOpen size={12} /> {n.title}
@@ -219,7 +220,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[slug
       ))}
       {parsed.mainCode && (
         <div>
-          <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-subtle">Driver: main()</h3>
+          <h3 className="mb-2 label-retro text-accent-2">Driver: main()</h3>
           <Code code={parsed.mainCode} numbered collapseAfter={14} />
         </div>
       )}
@@ -237,7 +238,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[slug
           difficulty: p.difficulty,
           module: p.module,
           moduleTitle: p.moduleTitle,
-          moduleEmoji: p.moduleEmoji,
+          moduleIcon: p.moduleIcon,
           sectionTitle: p.sectionTitle,
           kind: p.kind,
           source: p.source,

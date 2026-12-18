@@ -5,7 +5,7 @@ import { InputBar, VizShell, randomInts, toneText, usePlayer } from "../player";
 import { DUTCH_FLAG_CODE, dutchFlagFrames, type DutchFlagState } from "@/lib/viz/algorithms/dutch-flag";
 
 const DEFAULT = [2, 0, 2, 1, 1, 0, 1, 2, 0];
-const COLORS = ["bg-rose-500 border-rose-400 text-white", "bg-slate-100 border-slate-300 text-slate-900", "bg-sky-600 border-sky-400 text-white"];
+const COLORS = ["bg-[var(--tone-bad)] border-[var(--tone-bad)] text-white", "bg-slate-100 border-slate-300 text-slate-900", "bg-[var(--tone-window)] border-[var(--tone-window)] text-white"];
 const CELL = 48;
 
 function Stage({ state }: { state: DutchFlagState }) {
@@ -27,7 +27,7 @@ function Stage({ state }: { state: DutchFlagState }) {
               key={i}
               style={{ width: CELL, height: CELL }}
               className={`grid place-items-center rounded-xl border-2 font-mono text-base font-bold transition-all duration-300 ${COLORS[value] ?? COLORS[1]} ${
-                state.swapping.includes(i) ? "-translate-y-2 ring-4 ring-amber-400/60" : ""
+                state.swapping.includes(i) ? "-translate-y-2 ring-4 ring-[var(--tone-compare)]/60" : ""
               } ${unknown ? "opacity-60" : ""}`}
             >
               {value}
@@ -101,7 +101,7 @@ export default function DutchFlagViz() {
       code={DUTCH_FLAG_CODE}
       aside={
         <div className="card space-y-2 p-4 text-sm">
-          <div className="text-xs font-semibold uppercase tracking-wider text-subtle">Zones</div>
+          <div className="label-retro text-subtle">Zones</div>
           {[
             ["0", "[0 .. low-1] all 0s", COLORS[0]],
             ["1", "[low .. mid-1] all 1s", COLORS[1]],

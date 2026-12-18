@@ -7,6 +7,7 @@ import { getAllProblems, getCollection, getNote, noteHref } from "@/lib/content/
 import { VizLoader } from "@/components/viz/VizLoader";
 import { TrackVisit, VizDoneMark } from "@/components/content/ClientBits";
 import { ProblemRows } from "@/components/content/ProblemRows";
+import { Icon, IconTile } from "@/components/ui/Icon";
 
 export const dynamicParams = false;
 
@@ -43,34 +44,34 @@ export default async function VizPage({ params }: PageProps<"/visualize/[slug]">
         <Link href="/visualize/" className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
           <ArrowLeft size={14} /> Visualizers
         </Link>
-        <span className="hidden items-center gap-1.5 text-xs text-subtle sm:inline-flex">
+        <span className="label-retro hidden items-center gap-1.5 text-subtle sm:inline-flex">
           <Keyboard size={13} /> Space play/pause · ← → step · Home/End
         </span>
         <div className="ml-auto flex gap-2">
           {prev && (
-            <Link href={`/visualize/${prev.slug}/`} className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-muted hover:text-fg">
-              ← {prev.emoji} {prev.title}
+            <Link href={`/visualize/${prev.slug}/`} className="btn-ghost px-3 py-1.5 text-xs font-semibold">
+              ← {prev.title}
             </Link>
           )}
           {next && (
-            <Link href={`/visualize/${next.slug}/`} className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-muted hover:text-fg">
-              {next.emoji} {next.title} →
+            <Link href={`/visualize/${next.slug}/`} className="btn-ghost px-3 py-1.5 text-xs font-semibold">
+              {next.title} →
             </Link>
           )}
         </div>
       </div>
 
       <header className="mt-4 flex flex-wrap items-center gap-4">
-        <span className="animate-float text-5xl">{viz.emoji}</span>
+        <IconTile name={viz.icon} color={mod?.color} size={64} className="animate-float" />
         <div className="min-w-0 flex-1">
-          <h1 className="flex flex-wrap items-center gap-3 text-3xl font-black tracking-tight">
+          <h1 className="flex flex-wrap items-center gap-3 text-3xl drop-shadow-[0_0_18px_color-mix(in_oklab,var(--accent)_45%,transparent)]">
             {viz.title} <VizDoneMark slug={viz.slug} />
           </h1>
           <p className="mt-1 max-w-3xl text-muted">{viz.description}</p>
         </div>
         {mod && (
-          <Link href={`/learn/${mod.slug}/`} className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-sm font-semibold hover:border-line-strong">
-            {mod.emoji} {mod.title}
+          <Link href={`/learn/${mod.slug}/`} className="btn-ghost px-3 py-2 text-sm font-semibold">
+            <Icon name={mod.icon} size={15} style={{ color: mod.color }} /> {mod.title}
           </Link>
         )}
       </header>
@@ -83,7 +84,7 @@ export default async function VizPage({ params }: PageProps<"/visualize/[slug]">
         <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           {related.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold tracking-tight">Now try it yourself</h2>
+              <h2 className="text-xl">Now try it yourself</h2>
               <p className="mt-1 text-sm text-muted">Problems that use exactly this idea.</p>
               <div className="mt-4">
                 <ProblemRows problems={related} />
@@ -92,10 +93,10 @@ export default async function VizPage({ params }: PageProps<"/visualize/[slug]">
           )}
           {notes.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold tracking-tight">Read the theory</h2>
+              <h2 className="text-xl">Read the theory</h2>
               <div className="mt-4 space-y-2">
                 {notes.map((n) => (
-                  <Link key={n.id} href={noteHref(n)} className="card group flex items-center gap-3 p-4 transition hover:border-line-strong">
+                  <Link key={n.id} href={noteHref(n)} className="card card-hover group flex items-center gap-3 p-4">
                     <BookOpen size={18} className="text-accent" />
                     <span className="flex-1 font-semibold">{n.title}</span>
                     <ArrowRight size={16} className="text-subtle transition group-hover:translate-x-1" />

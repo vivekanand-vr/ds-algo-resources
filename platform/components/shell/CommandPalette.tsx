@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BookOpen, CornerDownLeft, FileCode2, Layers, Search, Sparkles, Zap } from "lucide-react";
+import { BookOpen, Check, CornerDownLeft, FileCode2, Layers, Search, Sparkles, Zap } from "lucide-react";
 import { useCatalog } from "@/lib/catalog-client";
 import { useAppState } from "@/lib/store";
 import { DifficultyDot } from "@/components/ui/badges";
+import { Icon } from "@/components/ui/Icon";
 
 const OPEN_EVENT = "algoquest:palette";
 
@@ -20,19 +21,19 @@ interface Item {
   subtitle?: string;
   href: string;
   difficulty?: "easy" | "medium" | "hard";
-  emoji?: string;
+  icon?: string;
   solved?: boolean;
 }
 
 const PAGES: Item[] = [
-  { id: "p-home", group: "Pages", title: "Dashboard", href: "/", emoji: "🏠" },
-  { id: "p-learn", group: "Pages", title: "Learn: all modules", href: "/learn/", emoji: "📚" },
-  { id: "p-problems", group: "Pages", title: "Problem set", href: "/problems/", emoji: "⚔️" },
-  { id: "p-viz", group: "Pages", title: "Visualizers", href: "/visualize/", emoji: "✨" },
-  { id: "p-arcade", group: "Pages", title: "Complexity Arcade", href: "/arcade/", emoji: "🕹️" },
-  { id: "p-review", group: "Pages", title: "Review deck (spaced repetition)", href: "/review/", emoji: "🧠" },
-  { id: "p-progress", group: "Pages", title: "Progress & achievements", href: "/progress/", emoji: "🏆" },
-  { id: "p-settings", group: "Pages", title: "Settings, export & import", href: "/settings/", emoji: "⚙️" },
+  { id: "p-home", group: "Pages", title: "Dashboard", href: "/", icon: "home" },
+  { id: "p-learn", group: "Pages", title: "Learn: all modules", href: "/learn/", icon: "book-open" },
+  { id: "p-problems", group: "Pages", title: "Problem set", href: "/problems/", icon: "swords" },
+  { id: "p-viz", group: "Pages", title: "Visualizers", href: "/visualize/", icon: "sparkles" },
+  { id: "p-arcade", group: "Pages", title: "Complexity Arcade", href: "/arcade/", icon: "gamepad" },
+  { id: "p-review", group: "Pages", title: "Review deck (spaced repetition)", href: "/review/", icon: "brain" },
+  { id: "p-progress", group: "Pages", title: "Progress & achievements", href: "/progress/", icon: "trophy" },
+  { id: "p-settings", group: "Pages", title: "Settings, export & import", href: "/settings/", icon: "settings" },
 ];
 
 /** Higher is better; 0 = no match. Substring > word-prefix > subsequence. */
@@ -98,9 +99,9 @@ export function CommandPalette() {
     if (!catalog) return PAGES;
     const items: Item[] = [...PAGES];
     for (const m of catalog.modules) {
-      items.push({ id: `m-${m.slug}`, group: "Modules", title: m.title, subtitle: `${m.problems.length} problems · ${m.notes} notes`, href: `/learn/${m.slug}/`, emoji: m.emoji });
+      items.push({ id: `m-${m.slug}`, group: "Modules", title: m.title, subtitle: `${m.problems.length} problems · ${m.notes} notes`, href: `/learn/${m.slug}/`, icon: m.icon });
     }
-    for (const v of catalog.viz) items.push({ id: `v-${v.slug}`, group: "Visualizers", title: v.title, subtitle: v.description, href: `/visualize/${v.slug}/`, emoji: v.emoji });
+    for (const v of catalog.viz) items.push({ id: `v-${v.slug}`, group: "Visualizers", title: v.title, subtitle: v.description, href: `/visualize/${v.slug}/`, icon: v.icon });
     for (const n of catalog.notes) items.push({ id: `n-${n.id}`, group: "Notes", title: n.t, subtitle: `${n.n} min read`, href: n.h });
     for (const p of catalog.problems) {
       items.push({
@@ -110,7 +111,7 @@ export function CommandPalette() {
         subtitle: [catalog.modules.find((m) => m.slug === p.m)?.title, p.x].filter(Boolean).join(" · "),
         href: `/problems/${p.s}/`,
         difficulty: p.k === "lesson" ? undefined : p.d,
-        emoji: p.k === "lesson" ? "📖" : undefined,
+        icon: p.k === "lesson" ? "book-text" : undefined,
       });
     }
     return items;
@@ -120,7 +121,7 @@ export function CommandPalette() {
     const q = query.trim();
     if (!q) {
       const recent: Item[] = state.lastVisited
-        ? [{ id: "recent", group: "Pages", title: `Continue: ${state.lastVisited.title}`, href: state.lastVisited.href, emoji: "⏯️" }]
+        ? [{ id: "recent", group: "Pages", title: `Continue: ${state.lastVisited.title}`, href: state.lastVisited.href, icon: "play" }]
         : [];
       return [...recent, ...PAGES];
     }
@@ -155,8 +156,8 @@ export function CommandPalette() {
 
   let lastGroup = "";
   return (
-    <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/50 p-4 pt-[12vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
-      <div className="animate-pop w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-elevated shadow-2xl" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[60] flex items-start justify-center bg-[#0b0220]/70 p-4 pt-[12vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
+      <div className="animate-pop w-full max-w-xl overflow-hidden rounded-xl border border-accent/40 bg-elevated shadow-2xl glow" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search size={18} className="text-subtle" />
           <input
@@ -176,32 +177,32 @@ export function CommandPalette() {
               } else if (e.key === "Enter") go(results[active]);
               else if (e.key === "Escape") setOpen(false);
             }}
-            placeholder="Search problems, notes, visualizers…"
+            placeholder="Search problems, notes, visualizers_"
             className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-subtle"
           />
           <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-subtle">ESC</kbd>
         </div>
-        <div ref={listRef} className="max-h-[60vh] overflow-y-auto p-2">
+        <div ref={listRef} data-lenis-prevent className="max-h-[60vh] overflow-y-auto p-2">
           {results.length === 0 && <p className="px-3 py-10 text-center text-sm text-subtle">Nothing found. Try “window”, “tree” or “O(log n)”.</p>}
           {results.map((item, i) => {
             const header = item.group !== lastGroup ? item.group : null;
             lastGroup = item.group;
             return (
               <div key={item.id + i}>
-                {header && <div className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-subtle">{header}</div>}
+                {header && <div className="label-retro px-3 pb-1 pt-3 text-accent-2">{header}</div>}
                 <button
                   data-index={i}
                   onMouseMove={() => setActive(i)}
                   onClick={() => go(item)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition ${i === active ? "bg-accent-soft" : ""}`}
+                  className={`flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition ${i === active ? "border-accent/50 bg-accent-soft" : "border-transparent"}`}
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-card text-muted">
-                    {item.emoji ? <span className="text-base">{item.emoji}</span> : icon(item.group)}
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-md border ${i === active ? "border-accent/60 text-accent" : "border-line text-muted"} bg-card`}>
+                    {item.icon ? <Icon name={item.icon} size={15} /> : icon(item.group)}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2 truncate text-sm font-medium">
                       {item.title}
-                      {item.solved && <span className="text-xs text-emerald-500">✓</span>}
+                      {item.solved && <Check size={13} className="text-[var(--tone-done)]" />}
                     </span>
                     {item.subtitle && <span className="block truncate text-xs text-subtle">{item.subtitle}</span>}
                   </span>

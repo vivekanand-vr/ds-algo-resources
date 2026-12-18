@@ -191,7 +191,7 @@ export function subsetFrames(nums: number[]): Frame<RecursionState>[] {
     current.pop();
     snap(b, 8, `Undo: pop ${nums[index]} so the second branch starts from the same state.`, { index, current: show(current) });
     rec(index + 1, id, `skip ${nums[index]}`);
-    finish(b, id, "✓");
+    finish(b, id, "done");
     snap(b, 9, `Both choices for ${nums[index]} are explored. Return.`, { index, current: show(current) });
   };
   rec(0, null);

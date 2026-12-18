@@ -7,13 +7,13 @@ export default function HomePage() {
     slug: m.slug,
     number: m.number ?? 0,
     title: m.title,
-    emoji: m.emoji,
+    icon: m.icon,
     color: m.color,
     gradient: m.gradient,
     blurb: m.blurb,
     problems: m.sections.flatMap((s) => s.problems.filter((p) => p.kind !== "lesson").map((p) => p.slug)),
     notes: m.notes.map((n) => n.id),
   }));
-  const viz = VISUALIZERS.map((v) => ({ slug: v.slug, title: v.title, emoji: v.emoji, description: v.description }));
+  const viz = VISUALIZERS.map((v) => ({ slug: v.slug, title: v.title, icon: v.icon, description: v.description }));
   return <Dashboard modules={modules} viz={viz} />;
 }

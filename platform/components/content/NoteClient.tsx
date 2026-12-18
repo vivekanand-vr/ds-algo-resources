@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BookCheck, CheckCircle2, ListTree } from "lucide-react";
 import { actions, useAppState } from "@/lib/store";
+import { IconTile } from "@/components/ui/Icon";
 import type { TocItem } from "@/lib/content/markdown";
 
 export function Toc({ items }: { items: TocItem[] }) {
@@ -24,7 +25,7 @@ export function Toc({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null;
   return (
     <nav className="text-sm">
-      <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-subtle">
+      <div className="label-retro mb-3 flex items-center gap-2 text-accent-2">
         <ListTree size={14} /> On this page
       </div>
       <ul className="space-y-1 border-l border-line">
@@ -33,7 +34,7 @@ export function Toc({ items }: { items: TocItem[] }) {
             <a
               href={`#${item.id}`}
               className={`-ml-px block border-l-2 py-1 leading-snug transition ${item.depth === 3 ? "pl-6 text-[13px]" : "pl-3"} ${
-                active === item.id ? "border-accent font-medium text-fg" : "border-transparent text-muted hover:text-fg"
+                active === item.id ? "border-accent font-medium text-fg [text-shadow:0_0_10px_var(--accent)]" : "border-transparent text-muted hover:text-accent-2"
               }`}
             >
               {item.text}
@@ -50,20 +51,18 @@ export function MarkReadButton({ id, title }: { id: string; title: string }) {
   const read = !!state.notes[id];
   return (
     <div
-      className={`card flex flex-wrap items-center gap-4 p-5 transition ${read ? "border-emerald-500/40 bg-emerald-500/5" : "border-accent/30 bg-accent-soft/40"}`}
+      className={`card flex flex-wrap items-center gap-4 p-5 transition ${read ? "border-[var(--tone-done)]/40 bg-[var(--tone-done)]/5" : "border-accent/30 bg-accent-soft/40"}`}
     >
-      <span className="text-3xl">{read ? "🎉" : "📖"}</span>
+      <IconTile name={read ? "trophy" : "book-open"} color={read ? "var(--tone-done)" : "var(--accent)"} size={48} />
       <div className="min-w-0 flex-1">
-        <p className="font-bold">{read ? "Nice, you finished this note." : "Reached the end?"}</p>
+        <p className="font-display text-sm uppercase tracking-wider">{read ? "Level cleared" : "Reached the end?"}</p>
         <p className="text-sm text-muted">{read ? "It counts toward your streak and the Bookworm badges." : `Mark “${title}” as read for +15 XP.`}</p>
       </div>
       <button
         onClick={() => actions.markNoteRead(id, !read)}
-        className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
-          read ? "border border-line bg-card text-muted hover:text-fg" : "bg-gradient-brand text-white shadow-lg shadow-accent/25 hover:scale-[1.02]"
-        }`}
+        className={read ? "btn-ghost px-4 py-2 text-sm font-semibold" : "btn-neon px-4 py-2 text-xs"}
       >
-        {read ? <CheckCircle2 size={16} className="text-emerald-500" /> : <BookCheck size={16} />}
+        {read ? <CheckCircle2 size={16} className="text-[var(--tone-done)]" /> : <BookCheck size={16} />}
         {read ? "Read (undo)" : "Mark as read"}
       </button>
     </div>

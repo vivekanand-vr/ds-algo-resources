@@ -6,7 +6,8 @@ on:
     paths:
       - 'platform/**'
       - 'Module */**'
-      - 'C++ Data Structures/**'
+      # + is a wildcard here, so the ones in the folder name are escaped
+      - 'C\+\+ Data Structures/**'
       - 'Analysis of algorithms/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:

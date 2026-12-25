@@ -1,0 +1,98 @@
+---
+import Blocks from '../../components/Blocks.astro';
+import Code from '../../components/Code.astro';
+import DryRunDeck from '../../components/DryRun.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Viz from '../../components/Viz.astro';
+import Base from '../../layouts/Base.astro';
+import { inline } from '../../lib/inline.ts';
+import { inModule, modules, outputOf, type Problem, problems, url } from '../../lib/content.ts';
+import { vizForFile } from '../../viz/index.ts';
+
+export function getStaticPaths() {
+  return problems.map((p) => ({ params: { module: p.module, slug: p.route.split('/')[2] }, props: { p } }));
+}
+const { p } = Astro.props as { p: Problem };
+const m = modules.find((x) => x.slug === p.module)!;
+const section = m.sections.find((s) => s.slug === p.section)!;
+const siblings = inModule(p.module);
+const i = siblings.indexOf(p);
+const [prev, next] = [siblings[i - 1], siblings[i + 1]];
+const viz = vizForFile(p.file);
+const output = outputOf(p);
+const many = p.approaches.length > 1;
+const lesson = !p.approaches[0].title;
+const costs = (list: typeof p.costs) => list.length > 0;
+const first = p.statement[0];
+const lead = first?.t === 'p' ? first.text : (p.approaches[0].title || p.title);
+---
+<Base title={p.title} description={lead.slice(0, 180)}>
+  <div class="layout">
+    <Sidebar module={p.module} route={p.route} />
+    <div class="page">
+      <header class="head">
+        <p class="crumbs"><a href={url(`/${m.slug}`)}>{m.title}</a>{section.slug !== 'all' && <> / <a href={url(`/${m.slug}#${section.slug}`)}>{section.title}</a></>}{p.source && <span class="soft"> · {p.source.site} {p.source.id}</span>}</p>
+        <h1>{p.title}</h1>
+        <nav class="jump" aria-label="On this page">
+          {p.statement.length > 0 && <a href="#problem">Problem</a>}
+          {viz && <a href="#visualize">Visualize</a>}
+          {!lesson && <a href="#approach">Approach</a>}
+          <a href="#code">Code</a>
+          {p.dryRuns.length > 0 && <a href="#dry-run">Dry run</a>}
+          {output && <a href="#output">Output</a>}
+        </nav>
+      </header>
+
+      {p.statement.length > 0 && (
+        <section id="problem" class="prose lead">
+          <Blocks blocks={p.statement} file={p.file} />
+          {p.examples && <><h2 class="small">Examples</h2><pre class="text" tabindex="0">{p.examples}</pre></>}
+        </section>
+      )}
+
+      {viz && <section id="visualize"><h2>Visualize</h2><Viz viz={viz} /></section>}
+
+      {p.approaches.map((a, k) => (
+        <>
+          {!lesson && (
+            <section id={k === 0 ? 'approach' : `approach-${k + 1}`} class="prose">
+              <h2>{many ? `Approach ${k + 1}` : 'Approach'}</h2>
+              <p class="technique" set:html={inline(a.title, p.file)} />
+              <Blocks blocks={a.body} file={p.file} />
+              {a.steps.length > 0 && <div class="steps"><h3>{a.stepsFor ? `Steps, ${a.stepsFor}` : 'Steps'}</h3><Blocks blocks={a.steps} file={p.file} /></div>}
+            </section>
+          )}
+          {(costs(a.costs) || (k === 0 && costs(p.costs))) && (
+            <dl class="costs">
+              {[...a.costs, ...(k === 0 ? p.costs : [])].map((c) => (
+                <div><dt>{c.label}</dt><dd><strong>{c.value}</strong>{c.why && <span set:html={inline(c.why, p.file)} />}</dd></div>
+              ))}
+            </dl>
+          )}
+          {a.notes.length > 0 && <div class="prose aside"><Blocks blocks={a.notes} file={p.file} /></div>}
+          <section id={k === 0 ? 'code' : `code-${k + 1}`}>
+            <h2>{many ? `Code for approach ${k + 1}` : 'Code'}</h2>
+            <Code code={a.code} />
+          </section>
+        </>
+      ))}
+
+      {p.dryRuns.length > 0 && (
+        <section id="dry-run">
+          <h2>Dry run</h2>
+          {p.dryRuns.map((r, k) => <DryRunDeck run={r} file={p.file} n={k + 1} total={p.dryRuns.length} />)}
+        </section>
+      )}
+
+      <section id="output">
+        {output && <><h2>Program output</h2><p class="soft">What <code>main()</code> prints when this file is compiled and run.</p><pre class="text out" tabindex="0">{output}</pre></>}
+        {p.driver && <details class="driver"><summary>Show main() and its helpers</summary><Code code={p.driver} /></details>}
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        {prev ? <a href={url(prev.route)}><span>Previous</span>{prev.title}</a> : <span />}
+        {next ? <a class="next" href={url(next.route)}><span>Next</span>{next.title}</a> : <span />}
+      </nav>
+    </div>
+  </div>
+</Base>

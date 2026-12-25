@@ -1,0 +1,13 @@
+---
+import { inModule, modules, notesOf } from '../lib/content.ts';
+import { vizForFile } from '../viz/index.ts';
+import Side from './Side.astro';
+interface Props { module: string; route: string }
+const { module, route } = Astro.props;
+const m = modules.find((x) => x.slug === module)!;
+const groups = [
+  { title: 'Notes', items: notesOf(module) },
+  ...m.sections.map((s) => ({ title: s.title, items: inModule(module).filter((p) => p.section === s.slug).map((p) => ({ title: p.title, route: p.route, dot: !!vizForFile(p.file) })) })),
+];
+---
+<Side title={m.title} route={route} groups={groups} />

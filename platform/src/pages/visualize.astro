@@ -1,0 +1,15 @@
+---
+import Gallery from '../components/Gallery.astro';
+import Base from '../layouts/Base.astro';
+import { VIZ } from '../viz/index.ts';
+const groups = [...new Set(VIZ.map((v) => v.group))];
+const id = (g: string) => g.toLowerCase().replace(/\W+/g, '-');
+---
+<Base title="Visualizer" description="Step through sorting, searching, linked lists, stacks, queues, trees, heaps, graphs and recursion.">
+  <div class="page">
+    <h1>Visualizer</h1>
+    <p class="intro">{VIZ.length} algorithms you can play, pause and step through on your own input, with the running C++ line highlighted.</p>
+    <nav class="jump" aria-label="Structures">{groups.map((g) => <a href={`#${id(g)}`}>{g}</a>)}</nav>
+    {groups.map((g) => <section id={id(g)}><h2>{g}</h2><Gallery items={VIZ.filter((v) => v.group === g)} /></section>)}
+  </div>
+</Base>

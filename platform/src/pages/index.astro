@@ -1,0 +1,47 @@
+---
+import Gallery from '../components/Gallery.astro';
+import Viz from '../components/Viz.astro';
+import Base from '../layouts/Base.astro';
+import { BOOKS, inModule, modules, notes, problems, url } from '../lib/content.ts';
+import { VIZ, vizById } from '../viz/index.ts';
+const traced = problems.filter((p) => p.dryRuns.length).length;
+const concept = notes.filter((n) => modules.some((m) => m.slug === n.module));
+const pick = ['binary-search', 'reverse-list', 'level-order', 'dijkstra', 'longest-unique', 'heap', 'subset-sums', 'n-queens'].map(vizById);
+---
+<Base title="DSA Handbook" wide>
+  <div class="hero-band">
+    <div class="hero-in">
+      <div>
+        <h1>Data structures and algorithms, step by step</h1>
+        <p>{traced} problems solved in C++, each with the idea behind it, the code and a full dry run. {VIZ.length} algorithms play as animations.</p>
+        <p class="cta"><a class="solid" href={url('/arrays')}>Start with arrays</a><a href={url('/visualize')}>Open the visualizer</a></p>
+      </div>
+      <figure>
+        <Viz viz={vizById('quick-sort')} hero />
+        <figcaption>Quick sort. <a href={url('/sorting-algorithms/quick-sort')}>Try it on your own numbers</a></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="page">
+    <section>
+      <h2>Topics</h2>
+      <ol class="topics">
+        {modules.map((m) => (
+          <li><a href={url(`/${m.slug}`)}><b>{m.title}</b><span>{inModule(m.slug).length}</span></a></li>
+        ))}
+      </ol>
+    </section>
+    <section>
+      <h2>See it move</h2>
+      <Gallery items={pick} />
+      <p><a href={url('/visualize')}>All {VIZ.length} visualizations</a></p>
+    </section>
+    <section>
+      <h2>Reference</h2>
+      <ul class="books">
+        {BOOKS.map((b) => <li><a href={url(`/${b.slug}`)}>{b.title}</a><p>{b.blurb}</p></li>)}
+        <li><a href={url('/binary-search/notes/overview')}>Concept notes</a><p>{concept.length} notes on the patterns that repeat across problems. They sit at the top of each topic.</p></li>
+      </ul>
+    </section>
+  </div>
+</Base>

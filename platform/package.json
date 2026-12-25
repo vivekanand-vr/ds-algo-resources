@@ -1,0 +1,37 @@
+{
+  "name": "dsa-handbook",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "extract": "node scripts/extract.ts",
+    "outputs": "node scripts/run-outputs.ts",
+    "predev": "npm run extract",
+    "dev": "astro dev",
+    "prebuild": "npm run extract",
+    "build": "astro build --force",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:links": "node scripts/check-links.ts",
+    "test": "node --test \"scripts/*.test.ts\""
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

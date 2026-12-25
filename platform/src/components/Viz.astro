@@ -1,0 +1,13 @@
+---
+import { cppLines } from '../lib/highlight.ts';
+import { problems } from '../lib/content.ts';
+import { pickFunctions, type Viz } from '../viz/core.ts';
+import Player from './Player.tsx';
+interface Props { viz: Viz; hero?: boolean }
+const { viz, hero = false } = Astro.props;
+const p = problems.find((x) => x.file === viz.file);
+if (!p) throw new Error(`Visualization "${viz.id}" points at a missing file: ${viz.file}`);
+const source = p.approaches.map((a) => a.code).join('\n\n');
+const code = cppLines(pickFunctions(source, viz.fns));
+---
+{hero ? <Player client:load id={viz.id} code={[]} hero /> : <Player client:visible id={viz.id} code={code} />}

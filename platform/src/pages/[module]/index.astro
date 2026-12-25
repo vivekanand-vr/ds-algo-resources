@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { inModule, modules, notesOf, url } from '../../lib/content.ts';
+import { vizForFile } from '../../viz/index.ts';
+export function getStaticPaths() {
+  return modules.map((m) => ({ params: { module: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const items = inModule(m.slug);
+const theory = notesOf(m.slug);
+---
+<Base title={m.title} description={`${items.length} worked C++ solutions on ${m.title.toLowerCase()}.`}>
+  <div class="page">
+    <h1>{m.title}</h1>
+    <p class="intro">{items.length} worked files{theory.length > 0 && ` and ${theory.length} concept note${theory.length > 1 ? 's' : ''}`}. <span class="nowrap"><i class="dot" /> marks a visualization.</span></p>
+    {theory.length > 0 && <section><h2>Read first</h2><ul class="notes">{theory.map((n) => <li><a href={url(n.route)}>{n.title}</a></li>)}</ul></section>}
+    {m.sections.map((s) => (
+      <section id={s.slug}>
+        <h2>{s.title}<span class="count">{items.filter((p) => p.section === s.slug).length}</span></h2>
+        <ol class="rows">
+          {items.filter((p) => p.section === s.slug).map((p) => (
+            <li>
+              <a href={url(p.route)}>{p.title}{vizForFile(p.file) && <i class="dot" title="Has a visualization" />}</a>
+              {p.approaches[0].title && <span class="soft">{p.approaches[0].title.replace(/`/g, '')}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>

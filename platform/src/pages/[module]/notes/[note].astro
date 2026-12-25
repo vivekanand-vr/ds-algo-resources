@@ -1,0 +1,14 @@
+---
+import Note from '../../../components/Note.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import Base from '../../../layouts/Base.astro';
+import { modules, notes } from '../../../lib/content.ts';
+export function getStaticPaths() {
+  return notes.filter((n) => modules.some((m) => m.slug === n.module)).map((n) => ({ params: { module: n.module, note: n.route.split('/').pop() }, props: { n } }));
+}
+const { n } = Astro.props;
+const m = modules.find((x) => x.slug === n.module)!;
+---
+<Base title={n.title === 'Overview' ? `${m.title} notes` : n.title} description={n.heading}>
+  <div class="layout"><Sidebar module={n.module} route={n.route} /><Note note={n} crumb={m.title} /></div>
+</Base>

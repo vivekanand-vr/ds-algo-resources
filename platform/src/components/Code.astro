@@ -1,0 +1,9 @@
+---
+import { cpp } from '../lib/highlight.ts';
+interface Props { code: string }
+const { code } = Astro.props;
+---
+<div class="code">
+  <button type="button" class="copy" data-copy>Copy</button>
+  <Fragment set:html={cpp(code)} />
+</div>

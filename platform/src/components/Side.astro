@@ -1,0 +1,27 @@
+---
+// The left-hand list: a title and groups of links.
+import { url } from '../lib/content.ts';
+interface Props { title: string; route: string; groups: { title: string; items: { title: string; route: string; dot?: boolean }[] }[] }
+const { title, route, groups } = Astro.props;
+---
+<aside class="side">
+  <details open>
+    <summary>{title}</summary>
+    <nav aria-label={title}>
+      {groups.filter((g) => g.items.length).map((g) => (
+        <section class="group">
+          <h2>{g.title} <span>{g.items.length}</span></h2>
+          {g.items.map((i) => (
+            <a href={url(i.route)} aria-current={i.route === route ? 'page' : undefined}>{i.title}{i.dot && <i class="dot" title="Has a visualization" />}</a>
+          ))}
+        </section>
+      ))}
+    </nav>
+  </details>
+</aside>
+<script>
+  const side = document.querySelector<HTMLElement>('.side');
+  const here = side?.querySelector<HTMLElement>('[aria-current]');
+  if (side && matchMedia('(max-width: 1000px)').matches) side.querySelector('details')!.open = false;
+  else if (side && here) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+</script>

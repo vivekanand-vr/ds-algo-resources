@@ -1,0 +1,27 @@
+---
+// A markdown page with its outline. Used by module notes and by the two reference books.
+import { getEntry, render } from 'astro:content';
+import type { NoteEntry } from '../../scripts/catalog.ts';
+import { notesOf, url } from '../lib/content.ts';
+interface Props { note: NoteEntry; crumb: string; /** the slot supplies the page title, so the markdown one is hidden */ titled?: boolean }
+const { note, crumb, titled } = Astro.props;
+const entry = await getEntry('notes', note.route);
+if (!entry) throw new Error(`No markdown entry for ${note.route}`);
+const { Content, headings } = await render(entry);
+const outline = headings.filter((h) => h.depth === 2 && !/table of contents/i.test(h.text));
+const all = notesOf(note.module);
+const i = all.findIndex((n) => n.route === note.route);
+const [prev, next] = [all[i - 1], all[i + 1]];
+---
+<div class="page note-page">
+  <p class="crumbs"><a href={url(`/${note.module}`)}>{crumb}</a></p>
+  <slot />
+  <div class="with-outline">
+    <article class:list={['prose', 'md', { titled }]}><Content /></article>
+    {outline.length > 2 && <nav class="outline" aria-label="On this page"><h2>On this page</h2>{outline.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>}
+  </div>
+  <nav class="pager" aria-label="Previous and next">
+    {prev ? <a href={url(prev.route)}><span>Previous</span>{prev.title}</a> : <span />}
+    {next ? <a class="next" href={url(next.route)}><span>Next</span>{next.title}</a> : <span />}
+  </nav>
+</div>

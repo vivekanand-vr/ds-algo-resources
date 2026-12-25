@@ -1,0 +1,29 @@
+---
+import Costs from '../../components/Costs.astro';
+import Note from '../../components/Note.astro';
+import Side from '../../components/Side.astro';
+import { Views } from '../../components/views.tsx';
+import Base from '../../layouts/Base.astro';
+import { CONTAINER_GROUPS, containerOf, undescribed } from '../../lib/containers.ts';
+import { BOOKS, notesOf } from '../../lib/content.ts';
+export function getStaticPaths() {
+  return notesOf('cpp-reference').map((n) => ({ params: { page: n.route.split('/').pop() }, props: { n } }));
+}
+const { n } = Astro.props;
+const book = BOOKS.find((b) => b.slug === 'cpp-reference')!;
+const c = containerOf(Astro.params.page!);
+const groups = [...CONTAINER_GROUPS.map((g) => ({ title: g.title, items: g.items.map((i) => ({ title: i.name, route: `/cpp-reference/${i.slug}` })) })), { title: 'More', items: undescribed }];
+---
+<Base title={c?.name ?? n.title} description={n.heading}>
+  <div class="layout">
+    <Side title={book.title} route={n.route} groups={groups} />
+    <Note note={n} crumb={book.title} titled={!!c}>
+      {c && (
+        <header class="plate">
+          <div><h1>{c.name}</h1><p class="intro">{c.blurb}</p><Costs costs={c.costs} /></div>
+          <div class="thumb" aria-hidden="true"><Views views={[c.view]} /></div>
+        </header>
+      )}
+    </Note>
+  </div>
+</Base>

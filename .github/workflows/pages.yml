@@ -1,0 +1,63 @@
+name: Handbook site
+
+# Every push builds and checks the site. Only the default branch is published.
+on:
+  push:
+    paths:
+      - 'platform/**'
+      - 'Module */**'
+      - 'C++ Data Structures/**'
+      - 'Analysis of algorithms/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: platform
+    env:
+      # follows the repo when it is renamed
+      SITE: https://${{ github.repository_owner }}.github.io
+      BASE: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+      - run: npm ci
+      # compiles only the C++ files that changed since src/data/outputs.json was last committed
+      - run: npm run outputs
+      - run: npm run build
+      - run: npm test
+      - run: npm run check
+      - run: npm run check:links
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref_name == github.event.repository.default_branch
+        with:
+          path: platform/dist
+
+  deploy:
+    needs: build
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

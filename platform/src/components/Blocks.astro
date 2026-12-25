@@ -1,0 +1,20 @@
+---
+import type { Block } from '../../scripts/parse.ts';
+import { inline } from '../lib/inline.ts';
+interface Props { blocks: Block[]; file: string }
+const { blocks, file } = Astro.props;
+const only = (it: Block[]) => it.length === 1 && it[0].t === 'p';
+---
+{blocks.map((b) => (
+  b.t === 'p' ? <p set:html={inline(b.text, file)} />
+  : b.t === 'h' ? <h4 set:html={inline(b.text, file)} />
+  : b.t === 'pre' ? <pre class="text" tabindex="0">{b.text}</pre>
+  : b.t === 'table' ? (
+    <div class="scroll" tabindex="0"><table>
+      <thead><tr>{b.head.map((h) => <th set:html={inline(h, file)} />)}</tr></thead>
+      <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+  )
+  : b.t === 'ul' ? <ul>{b.items.map((it) => <li>{only(it) ? <Fragment set:html={inline((it[0] as any).text, file)} /> : <Astro.self blocks={it} file={file} />}</li>)}</ul>
+  : <ol type={b.style} start={b.start}>{b.items.map((it) => <li>{only(it) ? <Fragment set:html={inline((it[0] as any).text, file)} /> : <Astro.self blocks={it} file={file} />}</li>)}</ol>
+))}

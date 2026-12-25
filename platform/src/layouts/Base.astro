@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { modules, url } from '../lib/content.ts';
+interface Props { title: string; description?: string; wide?: boolean }
+const { title, description = 'Data structures and algorithms in C++: every problem with its approach, code, dry run and visualization.', wide } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '');
+const is = (p: string) => here === url(p).replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'DSA Handbook' ? title : `${title} · DSA Handbook`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <script is:inline>
+      // before first paint, so a saved theme never flashes
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="brand" href={url('/')}>DSA Handbook</a>
+      <nav aria-label="Main">
+        <details class="menu" name="top">
+          <summary>Topics</summary>
+          <div class="drop">
+            {modules.map((m) => <a href={url(`/${m.slug}`)}>{m.title}</a>)}
+            <a class="only-small" href={url('/visualize')}>Visualizer</a>
+            <a class="only-small" href={url('/cpp-reference')}>C++ containers</a>
+            <a class="only-small" href={url('/complexity-analysis')}>Complexity analysis</a>
+          </div>
+        </details>
+        <a class="opt" href={url('/visualize')} aria-current={is('/visualize') ? 'page' : undefined}>Visualizer</a>
+        <a class="opt" href={url('/cpp-reference')} aria-current={is('/cpp-reference') ? 'page' : undefined}>C++ containers</a>
+        <a class="opt" href={url('/complexity-analysis')} aria-current={is('/complexity-analysis') ? 'page' : undefined}>Complexity</a>
+      </nav>
+      <button type="button" class="find" data-find data-index={url('/search.json')}>Search <kbd>/</kbd></button>
+      <button type="button" class="theme" data-theme-toggle aria-label="Switch between light and dark">◐</button>
+    </header>
+    <main id="main" class:list={{ wide }}><slot /></main>
+    <dialog class="search" aria-label="Search">
+      <input id="search-box" type="search" placeholder="Problem, topic or note" autocomplete="off" aria-label="Search problems and notes" />
+      <div class="hits" role="list"></div>
+    </dialog>
+    <script>
+      import '../lib/client.ts';
+    </script>
+  </body>
+</html>

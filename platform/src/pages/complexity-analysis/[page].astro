@@ -1,0 +1,12 @@
+---
+import Side from '../../components/Side.astro';
+import Note from '../../components/Note.astro';
+import Base from '../../layouts/Base.astro';
+import { BOOKS, notesOf } from '../../lib/content.ts';
+export function getStaticPaths() {
+  return notesOf('complexity-analysis').map((n) => ({ params: { page: n.route.split('/').pop() }, props: { n } }));
+}
+const { n } = Astro.props;
+const book = BOOKS.find((b) => b.slug === 'complexity-analysis')!;
+---
+<Base title={n.title} description={n.heading}><div class="layout"><Side title={book.title} route={n.route} groups={[{ title: 'Parts', items: notesOf('complexity-analysis') }]} /><Note note={n} crumb={book.title} /></div></Base>

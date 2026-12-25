@@ -1,0 +1,1274 @@
+{
+ "Module 01-DSA Fundamentals/01-Patterns/number_patterns.cpp": {
+  "hash": "eb013a401c0b",
+  "output": "Showing all patterns with size 5:\n\n=== Number Triangle ===\n1 \n1 2 \n1 2 3 \n1 2 3 4 \n1 2 3 4 5 \n\n=== Floyd's Triangle ===\n1 \n2 3 \n4 5 6 \n7 8 9 10 \n11 12 13 14 15 \n\n=== Pascal's Triangle ===\n    1 \n   1 1 \n  1 2 1 \n 1 3 3 1 \n1 4 6 4 1 \n\n=== Number Diamond ===\n   1\n  121\n 12321\n1234321\n 12321\n  121\n   1"
+ },
+ "Module 01-DSA Fundamentals/01-Patterns/square_patterns.cpp": {
+  "hash": "675f87ecff3f",
+  "output": "Showing all patterns with size 5:\n\n=== Hollow Square ===\n* * * * * \n*       * \n*       * \n*       * \n* * * * * \nEnter rows and columns for rectangle: \n=== Hollow Rectangle ===\n* * * * * * * \n*           * \n*           * \n* * * * * * * \n\n=== Hollow Square with Diagonals ===\n* * * * * \n* *   * * \n*   *   * \n* *   * * \n* * * * * \n\n=== Hollow Plus Pattern ===\n    *     \n    *     \n* * * * * \n    *     \n    *"
+ },
+ "Module 01-DSA Fundamentals/01-Patterns/star_patterns.cpp": {
+  "hash": "b61c6a05b7da",
+  "output": "Showing all patterns with size 5:\n\n=== Right Triangle Star ===\n* \n* * \n* * * \n* * * * \n* * * * * \n\n=== Pyramid Star ===\n    *\n   ***\n  *****\n *******\n*********\n\n=== Star Diamond ===\n   *\n  ***\n *****\n*******\n *****\n  ***\n   *\n\n=== Inverted Pyramid Star ===\n*********\n *******\n  *****\n   ***\n    *"
+ },
+ "Module 01-DSA Fundamentals/01-Patterns/triangular_patterns.cpp": {
+  "hash": "4d02e48ae6cc",
+  "output": "Showing all patterns with size 5:\n\n=== Hollow Right Triangle ===\n* \n* * \n*   * \n*     * \n* * * * * \n\n=== Hollow Isosceles Triangle ===\n    *\n   * *\n  *   *\n *     *\n*********\n\n=== Inverted Hollow Triangle ===\n*********\n *     *\n  *   *\n   * *\n    *\n\n=== Hollow Triangle with Numbers ===\n1 \n2 2 \n3   3 \n4     4 \n5 5 5 5 5"
+ },
+ "Module 01-DSA Fundamentals/02-Math/basic_operations.cpp": {
+  "hash": "b605e89c7fdd",
+  "output": "=== BASIC OPERATIONS ===\nNumber: 12345\nReversed: 54321\nDigit Count: 5\nSum of Digits: 15\nProduct of Digits: 120"
+ },
+ "Module 01-DSA Fundamentals/02-Math/fibonacci_operations.cpp": {
+  "hash": "eed5beec34f9",
+  "output": "=== FIBONACCI OPERATIONS ===\nFirst 10 Fibonacci numbers: 0 1 1 2 3 5 8 13 21 34 \nIs 13 a Fibonacci number? Yes\nIs 12 a Fibonacci number? No"
+ },
+ "Module 01-DSA Fundamentals/02-Math/gcd_lcm_operations.cpp": {
+  "hash": "41a4fb046ef6",
+  "output": "=== GCD AND LCM OPERATIONS ===\nGCD of 48 and 18: 6\nLCM of 48 and 18: 144\nGCD of {12, 18, 24}: 6\nLCM of {12, 18, 24}: 72"
+ },
+ "Module 01-DSA Fundamentals/02-Math/prime_operations.cpp": {
+  "hash": "be6974294eda",
+  "output": "=== PRIME NUMBER OPERATIONS ===\nPrimes up to 20: 2 3 5 7 11 13 17 19 \nNext prime after 10: 11\nPrime factors of 60: 2 2 3 5"
+ },
+ "Module 01-DSA Fundamentals/02-Math/special_numbers.cpp": {
+  "hash": "04e0bf082df3",
+  "output": "=== SPECIAL NUMBER CHECKS ===\n\nNumber: 153\nArmstrong: Yes\nPerfect: No\nHappy: No\nPalindrome: No\n\nNumber: 6\nArmstrong: Yes\nPerfect: Yes\nHappy: No\nPalindrome: Yes\n\nNumber: 28\nArmstrong: No\nPerfect: Yes\nHappy: Yes\nPalindrome: No\n\nNumber: 7\nArmstrong: Yes\nPerfect: No\nHappy: Yes\nPalindrome: Yes\n\nNumber: 121\nArmstrong: No\nPerfect: No\nHappy: No\nPalindrome: Yes"
+ },
+ "Module 01-DSA Fundamentals/02-Math/utility_operations.cpp": {
+  "hash": "7b4119ae8af6",
+  "output": "=== UTILITY OPERATIONS ===\nNumber: 12\nBinary: 1100\nSet Bits: 2\nPerfect Square: No\nPerfect Cube: No\nPower 2^10: 1024\nDivisors of 12: 1 2 3 4 6 12"
+ },
+ "Module 01-DSA Fundamentals/03-Recursion/array_recursion.cpp": {
+  "hash": "142b1aba310e",
+  "output": "=== ARRAY RECURSION ===\nOriginal: 1 2 3 4 5 \nSorted? Yes\nReversed: 5 4 3 2 1 \nOccurrences of 1 in [1,1,2,1,3]: 3"
+ },
+ "Module 01-DSA Fundamentals/03-Recursion/basic_recursion.cpp": {
+  "hash": "9124fbf155d2",
+  "output": "=== BASIC RECURSION ===\nHello Hello Hello Hello Hello \nAlice\nAlice\nAlice"
+ },
+ "Module 01-DSA Fundamentals/03-Recursion/fibonacci_recursion.cpp": {
+  "hash": "4622992d3be6",
+  "output": "=== FIBONACCI RECURSION ===\n5th Fibonacci: 5\nFirst 8 terms: 0 1 1 2 3 5 8 13"
+ },
+ "Module 01-DSA Fundamentals/03-Recursion/math_recursion.cpp": {
+  "hash": "f116f4b50820",
+  "output": "=== MATHEMATICAL RECURSION ===\nSum of first 5 numbers: 15\nFactorial of 5: 120\n2^4: 16\nSum of digits of 123: 6"
+ },
+ "Module 01-DSA Fundamentals/03-Recursion/number_sequence_recursion.cpp": {
+  "hash": "311eaa88b131",
+  "output": "=== NUMBER SEQUENCE RECURSION ===\n1 to 5: 1 2 3 4 5 \n5 to 1: 5 4 3 2 1"
+ },
+ "Module 01-DSA Fundamentals/03-Recursion/string_recursion.cpp": {
+  "hash": "bed90abf9f1e",
+  "output": "=== STRING RECURSION ===\nracecar palindrome? Yes\nhello palindrome? No\nReverse of hello: olleh"
+ },
+ "Module 02-Sorting Algorithms/bubble_sort.cpp": {
+  "hash": "d6f6fbe23fcd",
+  "output": "Basic Bubble Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nOptimized Bubble Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nRecursive Bubble Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90"
+ },
+ "Module 02-Sorting Algorithms/insertion_sort.cpp": {
+  "hash": "b518efe87302",
+  "output": "Basic Insertion Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nBinary Insertion Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nRecursive Insertion Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90"
+ },
+ "Module 02-Sorting Algorithms/merge_sort.cpp": {
+  "hash": "8cdbf7675c51",
+  "output": "Basic Merge Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nOptimized Merge Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90"
+ },
+ "Module 02-Sorting Algorithms/quick_sort.cpp": {
+  "hash": "6ed7649e105e",
+  "output": "Basic Quick Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nOptimized Quick Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\n3-Way Quick Sort (with duplicates):\nBefore: 5 3 8 3 9 1 3 7 \nAfter:  1 3 3 3 5 7 8 9"
+ },
+ "Module 02-Sorting Algorithms/selection_sort.cpp": {
+  "hash": "e9ea0e911b46",
+  "output": "Basic Selection Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nBidirectional Selection Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90 \n\nRecursive Selection Sort:\nBefore: 64 34 25 12 22 11 90 \nAfter:  11 12 22 25 34 64 90"
+ },
+ "Module 03-Arrays/01-Easy/01-is_rotated_and_sorted.cpp": {
+  "hash": "03dd434ea700",
+  "output": "Array: 3 4 5 1 2 -> Sorted and Rotated\nArray: 2 1 3 4 -> Not Sorted and Rotated\nArray: 1 2 3 4 5 -> Sorted and Rotated"
+ },
+ "Module 03-Arrays/01-Easy/02-rotate_array.cpp": {
+  "hash": "b3956bb2a9cd",
+  "output": "Original array: 1 2 3 4 5 6 7 \nArray after left rotating by 2 places: 3 4 5 6 7 1 2"
+ },
+ "Module 03-Arrays/01-Easy/03-second_largest.cpp": {
+  "hash": "cfa2e2096f4d",
+  "output": "Array: 8 8 7 6 5 \nSecond largest element: 7"
+ },
+ "Module 03-Arrays/01-Easy/04-move_zeros.cpp": {
+  "hash": "c74964fe9506",
+  "output": "Before: 0 1 0 3 12 \nAfter:  1 3 12 0 0"
+ },
+ "Module 03-Arrays/01-Easy/05-find_union.cpp": {
+  "hash": "eba4dd53ab97",
+  "output": "Union (two pointer): 1 2 3 4 5 \nUnion (set-based):   1 2 3 4 5"
+ },
+ "Module 03-Arrays/01-Easy/06-missing_number.cpp": {
+  "hash": "7a791b3283b8",
+  "output": "Array: 3 0 1 \nMissing number: 2"
+ },
+ "Module 03-Arrays/01-Easy/07-max_consecutive_ones.cpp": {
+  "hash": "32d1c4378d92",
+  "output": "Array: 1 1 0 1 1 1 0 1 1 \nMax consecutive ones: 3"
+ },
+ "Module 03-Arrays/01-Easy/08-single_number.cpp": {
+  "hash": "6ee25ce1ecb2",
+  "output": "Array: 4 1 2 1 2 \nSingle number: 4"
+ },
+ "Module 03-Arrays/01-Easy/09-longest_subarray_with_sum_k.cpp": {
+  "hash": "e5c755181783",
+  "output": "Array: 10 5 2 7 1 -10 \nLongest subarray with sum 15: 6"
+ },
+ "Module 03-Arrays/01-Easy/10-remove_duplicates.cpp": {
+  "hash": "630e895bbfe6",
+  "output": "Number of unique elements: 4\nArray after removing duplicates: 1 2 3 4"
+ },
+ "Module 03-Arrays/01-Easy/11-move_zeros.cpp": {
+  "hash": "b0a0a61a9476",
+  "output": "Array after moving zeroes: 1 3 12 0 0"
+ },
+ "Module 03-Arrays/02-Medium/01-two_sum.cpp": {
+  "hash": "ce62feb42873",
+  "output": "Array: 2 7 11 15 \nIndices summing to 9: 0, 1"
+ },
+ "Module 03-Arrays/02-Medium/02-sort_colors.cpp": {
+  "hash": "3c05faf4083e",
+  "output": "Array: 2 0 2 1 1 0 \n222Sorted colors: 0 0 1 1 2 2"
+ },
+ "Module 03-Arrays/02-Medium/03-majority_element.cpp": {
+  "hash": "db9b41a85487",
+  "output": "Array: 2 2 1 1 1 2 2 \nMajority element: 2"
+ },
+ "Module 03-Arrays/02-Medium/04-max_subarray_sum.cpp": {
+  "hash": "ebad205ce1b1",
+  "output": "Array: -2 1 -3 4 -1 2 1 -5 4 \nMaximum subarray sum: 6"
+ },
+ "Module 03-Arrays/02-Medium/05-next_permutation.cpp": {
+  "hash": "29a00e24e186",
+  "output": "Array: 1 2 3 \nNext permutation: 1 3 2"
+ },
+ "Module 03-Arrays/02-Medium/06-buy_and_sell_stock.cpp": {
+  "hash": "44698a736870",
+  "output": "Prices: 7 1 5 3 6 4 \nMaximum profit: 5"
+ },
+ "Module 03-Arrays/02-Medium/07-rearrange_array.cpp": {
+  "hash": "64464cefcd21",
+  "output": "Array: 3 1 -2 -5 2 -4 \nRearranged array: 3 -2 1 -5 2 -4"
+ },
+ "Module 03-Arrays/02-Medium/08-max_sum_2_min_elements.cpp": {
+  "hash": "eefd0091e694",
+  "output": "Array: 3 7 4 2 8 \nMaximum sum of two min adjacent elements: 11"
+ },
+ "Module 03-Arrays/02-Medium/09-leaders.cpp": {
+  "hash": "dd5e7c9d1154",
+  "output": "Array: 10 22 12 3 0 6 \nLeaders: 22 12 6"
+ },
+ "Module 03-Arrays/02-Medium/10-longest_consecutive.cpp": {
+  "hash": "cc28e7e05e3a",
+  "output": "Array: 100 4 200 1 3 2 \nLongest consecutive sequence length: 4"
+ },
+ "Module 03-Arrays/02-Medium/11-set_zeros.cpp": {
+  "hash": "5261b7898719",
+  "output": "Matrix before:\n1 1 1 \n1 0 1 \n1 1 1 \nMatrix after:\n1 0 1 \n0 0 0 \n1 0 1"
+ },
+ "Module 03-Arrays/02-Medium/12-rotate.cpp": {
+  "hash": "2e07d2d9b7de",
+  "output": "Matrix before:\n1 2 3 \n4 5 6 \n7 8 9 \nMatrix after rotating 90 degrees clockwise:\n7 4 1 \n8 5 2 \n9 6 3"
+ },
+ "Module 03-Arrays/02-Medium/13-spiral_order.cpp": {
+  "hash": "9af119dcfb77",
+  "output": "Matrix:\n1 2 3 \n4 5 6 \n7 8 9 \nSpiral order: 1 2 3 6 9 8 7 4 5"
+ },
+ "Module 03-Arrays/02-Medium/14-subarray_sum.cpp": {
+  "hash": "11b551b9b218",
+  "output": "Array: 1 1 1 \nNumber of subarrays with sum 2: 2"
+ },
+ "Module 03-Arrays/03-Hard/01-pascals_triangle.cpp": {
+  "hash": "ac78bad11f6c",
+  "output": "Number of rows: 5\nPascal's Triangle:\n1 \n1 1 \n1 2 1 \n1 3 3 1 \n1 4 6 4 1"
+ },
+ "Module 03-Arrays/03-Hard/02-majority_element_II.cpp": {
+  "hash": "00cdd058da84",
+  "output": "Array: 3 2 3 \nElements appearing more than n/3 times: 3"
+ },
+ "Module 03-Arrays/03-Hard/03-three_sum.cpp": {
+  "hash": "cd644ae5d032",
+  "output": "Array: -1 0 1 2 -1 -4 \nTriplets that sum to zero:\n-1 -1 2 \n-1 0 1"
+ },
+ "Module 03-Arrays/03-Hard/04-four_sum.cpp": {
+  "hash": "acbf85f48799",
+  "output": "Array: 1 0 -1 0 -2 2 \nTarget: 0\nQuadruplets that sum to target:\n-2 -1 1 2 \n-2 0 0 2 \n-1 0 0 1"
+ },
+ "Module 03-Arrays/03-Hard/05-largest_subarray_sum_zero.cpp": {
+  "hash": "f8728a3d67b3",
+  "output": "Array: 15 -2 2 -8 1 7 10 23 \nLength of longest subarray with sum 0: 5"
+ },
+ "Module 03-Arrays/03-Hard/06-subarrays_with_xor_k.cpp": {
+  "hash": "78c6304aad85",
+  "output": "Array: 4 2 2 6 4 \nk: 6\nSubarrays with XOR k (unordered map): 4\nSubarrays with XOR k (ordered map):   4"
+ },
+ "Module 03-Arrays/03-Hard/07-merge_intervals.cpp": {
+  "hash": "5b29a0e0cd7d",
+  "output": "Intervals:\n1 3\n2 6\n8 10\n15 18\nMerged intervals:\n1 6\n8 10\n15 18"
+ },
+ "Module 03-Arrays/03-Hard/08-merge_sorted_arrays.cpp": {
+  "hash": "7de1f5b5f223",
+  "output": "nums1 (with padding): 1 2 3 0 0 0 \nnums2: 2 5 6 \nMerged array: 1 2 2 3 5 6"
+ },
+ "Module 03-Arrays/03-Hard/09-missing_and_repeating_number.cpp": {
+  "hash": "b33a10d813f7",
+  "output": "Array: 3 1 2 5 3 \nRepeating number: 3\nMissing number: 4"
+ },
+ "Module 03-Arrays/03-Hard/10-inversion_count.cpp": {
+  "hash": "ccf760fbccdb",
+  "output": "Array: 2 4 1 3 5 \nInversion count: 3"
+ },
+ "Module 03-Arrays/03-Hard/11-reverse_pairs.cpp": {
+  "hash": "eb615b219e82",
+  "output": "Array: 1 3 2 3 1 \nReverse pair count: 2"
+ },
+ "Module 03-Arrays/03-Hard/12-maximum_product_subarray.cpp": {
+  "hash": "04a633dac092",
+  "output": "Array: 2 3 -2 4 \nMaximum product subarray: 6"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/01-binary_search.cpp": {
+  "hash": "dc00c47b44d2",
+  "output": "Array: -1 0 3 5 9 12 \nIndex of 9: 4"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/02-find_floor.cpp": {
+  "hash": "9849d9537b83",
+  "output": "Array: 1 2 8 10 11 12 19 \nfloor index of 5: 1   (value 2)\nfloor index of 20: 6   (value 19)\nfloor index of 0: -1\nfloor index of 10: 3   (value 10)"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/03-search_insert_position.cpp": {
+  "hash": "b4374fc87f23",
+  "output": "Array: 1 3 5 6 \nSearch insert position of 5: 2"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/04-find_floor_and_ceil_unsorted.cpp": {
+  "hash": "cc7f5378a4ca",
+  "output": "Array: 5 6 8 9 6 5 5 6 \nx = 7  ->  floor = 6, ceil = 8\nx = 6  ->  floor = 6, ceil = 6\nx = 2  ->  floor = -1, ceil = 5\nx = 10  ->  floor = 9, ceil = -1\n\nArray: -1 -4 5 \nx = -3  ->  floor = -4, ceil = -1   (expected floor = -4, ceil = -1)"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/05-find_floor_and_ceil.cpp": {
+  "hash": "8f0e12fc7376",
+  "output": "Array: 3 4 4 7 8 10 \nx = 5  ->  floor = 4, ceil = 7\nx = 8  ->  floor = 8, ceil = 8\nx = 1  ->  floor = -1, ceil = 3\nx = 99  ->  floor = 10, ceil = -1"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/06-find_ceil.cpp": {
+  "hash": "dc31cbbdd49e",
+  "output": "Array: 1 2 8 10 11 12 19 \nceil index of 5: 2   (value 8)\nceil index of 0: 0   (value 1)\nceil index of 20: -1\nceil index of 10: 4   (value 11)"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/07-first_last_position_in_sorted.cpp": {
+  "hash": "d673dc19f01f",
+  "output": "Array: 5 7 7 8 8 10 \ntarget = 8  ->  {3, 4}\ntarget = 7  ->  {1, 2}\ntarget = 5  ->  {0, 0}\ntarget = 10  ->  {5, 5}\ntarget = 6  ->  {-1, -1}\ntarget = 11  ->  {-1, -1}\n\nempty array, target = 0  ->  {-1, -1}\nall-equal array {2,2,2,2}, target = 2  ->  {0, 3}   (the case an outward scan would do in O(n))"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/08-count_occurences_in_sorted_array.cpp": {
+  "hash": "10aa7b840eed",
+  "output": "Array: 1 2 2 2 3 4 \ncount of 2: 3\ncount of 4: 1\ncount of 1: 1\ncount of 5: 0\ncount of 0: 0\ncount of 3: 1\n\nall-equal array {2,2,2,2}, target = 2  ->  4   (the case an outward scan would do in O(n))\nempty array, target = 2  ->  0"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/09-search_in_rotated_sorted.cpp": {
+  "hash": "2fbbdaabf982",
+  "output": "Array: 4 5 6 7 0 1 2    (sorted {0..7} minus 3, rotated by 4)\nsearch(0): 4\nsearch(3): -1\nsearch(4): 0\nsearch(2): 6\nsearch(7): 3\n\nArray: 1 3 5 7 9    (rotation by 0)\nsearch(7): 3\nsearch(4): -1"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/10-search_in_rotated_sorted_II.cpp": {
+  "hash": "444576e1bc3d",
+  "output": "Array: 2 5 6 0 0 1 2 \nsearch(0): true\nsearch(3): false\nsearch(2): true\nsearch(6): true\n\nArray: 3 1 2 3 3 3 3    (arr[low] == arr[mid] == arr[high] on the first probe)\nsearch(2): true\n\nArray: 1 1 1 1 1 2 1 1 1 1 1    (the shrink branch fires almost every iteration)\nsearch(2): true"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/11-find_minimum_in_rotated_sorted.cpp": {
+  "hash": "f4e3effa1add",
+  "output": "Array: 3 4 5 1 2 \n  findMin (compare with high): 1\n  findMin (sorted half):       1\nArray: 4 5 6 7 0 1 2 \n  findMin (compare with high): 0\n  findMin (sorted half):       0\nArray: 11 13 15 17 \n  findMin (compare with high): 11\n  findMin (sorted half):       11\nArray: 5 \n  findMin (compare with high): 5\n  findMin (sorted half):       5"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/12-single_element_in_sorted.cpp": {
+  "hash": "279a978593dd",
+  "output": "Array: 1 1 2 3 3 4 4 8 8 \n  single (snap mid to even): 2\n  single (mid ^ 1 partner):  2\nArray: 3 3 7 7 10 11 11 \n  single (snap mid to even): 10\n  single (mid ^ 1 partner):  10\nArray: 1 1 2 \n  single (snap mid to even): 2\n  single (mid ^ 1 partner):  2\nArray: 1 \n  single (snap mid to even): 1\n  single (mid ^ 1 partner):  1"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/13-find_kth_rotation.cpp": {
+  "hash": "94a272edf1c8",
+  "output": "Array: 5 1 2 3 4 \n  rotations (compare with low):  1\n  rotations (compare with high): 1\nArray: 15 18 2 3 6 12 \n  rotations (compare with low):  2\n  rotations (compare with high): 2\nArray: 4 5 6 7 0 1 2 \n  rotations (compare with low):  4\n  rotations (compare with high): 4\nArray: 1 2 3 4 5 \n  rotations (compare with low):  0\n  rotations (compare with high): 0"
+ },
+ "Module 04-Binary Search/01-BS on 1D Arrays/14-find_peak_element.cpp": {
+  "hash": "1fa8f89b747f",
+  "output": "Array: 1 2 3 1 \n  peak index (binary search): 2\n  peak index (linear scan):   2\nArray: 1 2 1 3 5 6 4 \n  peak index (binary search): 5\n  peak index (linear scan):   1\nArray: 1 2 3 4 5 \n  peak index (binary search): 4\n  peak index (linear scan):   4\nArray: 5 4 3 2 1 \n  peak index (binary search): 0\n  peak index (linear scan):   0\nArray: 1 \n  peak index (binary search): 0\n  peak index (linear scan):   0"
+ },
+ "Module 04-Binary Search/02-BS on 2D Arrays/01-row_with_max_ones.cpp": {
+  "hash": "bfd7278c0f47",
+  "output": "Matrix:\n  0 1 1 1 \n  0 0 1 1 \n  1 1 1 1 \n  0 0 0 0 \nRow with max 1s: 2\n\nMatrix:\n  0 0 \n  1 1 \nRow with max 1s: 1\n\nMatrix:\n  0 0 \n  0 0 \nRow with max 1s: -1"
+ },
+ "Module 04-Binary Search/02-BS on 2D Arrays/02-search_in_2D_matrix.cpp": {
+  "hash": "85720bdb0784",
+  "output": "Matrix:\n  1 3 5 7 \n  10 11 16 20 \n  23 30 34 60 \nSearch 3: true\nSearch 13: false\nSearch 60: true\nSearch 0: false"
+ },
+ "Module 04-Binary Search/02-BS on 2D Arrays/03-search_in_2D_matrix_II.cpp": {
+  "hash": "09b573b54fdf",
+  "output": "Matrix:\n  1 4 7 11 15 \n  2 5 8 12 19 \n  3 6 9 16 22 \n  10 13 14 17 24 \n  18 21 23 26 30 \nSearch 5: true\nSearch 20: false"
+ },
+ "Module 04-Binary Search/02-BS on 2D Arrays/04-find_peak_element_II.cpp": {
+  "hash": "5e29cfff4bac",
+  "output": "Matrix:\n  1 4 \n  3 2 \nPeak at {1, 0} = 3\n\nMatrix:\n  10 20 15 \n  21 30 14 \n  7 16 32 \nPeak at {1, 1} = 30\n\nMatrix:\n  4 10 7 3 1 \n  6 7 5 8 2 \n  1 9 3 2 5 \nPeak at {0, 1} = 10"
+ },
+ "Module 04-Binary Search/02-BS on 2D Arrays/05-median_in_row_sorted_matrix.cpp": {
+  "hash": "8726baa27571",
+  "output": "Matrix:\n  1 3 5 \n  2 6 9 \n  3 6 9 \nMedian: 5\n\nMatrix:\n  1 3 8 \n  2 3 4 \n  1 2 5 \nMedian: 3\n\nMatrix:\n  1 \n  2 \n  3 \nMedian: 2"
+ },
+ "Module 04-Binary Search/03-BS on Answers/01-sqrt.cpp": {
+  "hash": "39ff67161a7d",
+  "output": "sqrt(4) = 2\nsqrt(8) = 2\nsqrt(0) = 0\nsqrt(1) = 1\nsqrt(2147483647) = 46340"
+ },
+ "Module 04-Binary Search/03-BS on Answers/02-nth_root_of_m.cpp": {
+  "hash": "62058d1c2c44",
+  "output": "n = 2, m = 9  ->  3\nn = 3, m = 27  ->  3\nn = 3, m = 9  ->  -1\nn = 1, m = 14  ->  14\nn = 4, m = 0  ->  0"
+ },
+ "Module 04-Binary Search/03-BS on Answers/03-koko_eating_bananas.cpp": {
+  "hash": "b626f482dfec",
+  "output": "Piles: 3 6 7 11  h = 8\n  min speed: 4\nPiles: 30 11 23 4 20  h = 5\n  min speed: 30\nPiles: 30 11 23 4 20  h = 6\n  min speed: 23"
+ },
+ "Module 04-Binary Search/03-BS on Answers/04-min_days_for_m_bouquets.cpp": {
+  "hash": "ff41610e7f1c",
+  "output": "Bloom days: 1 10 3 10 2  m = 3, k = 1\n  min days: 3\nBloom days: 1 10 3 10 2  m = 3, k = 2\n  min days: -1\nBloom days: 7 7 7 7 12 7 7  m = 2, k = 3\n  min days: 12"
+ },
+ "Module 04-Binary Search/03-BS on Answers/05-smallest_divisor_given_threshold.cpp": {
+  "hash": "9af7ba059c24",
+  "output": "Array: 1 2 5 9  threshold = 6\n  smallest divisor: 5\nArray: 44 22 33 11 1  threshold = 5\n  smallest divisor: 44\nArray: 2 3 5 7 11  threshold = 11\n  smallest divisor: 3\nArray: 21212 10101 12121  threshold = 1000000\n  smallest divisor: 1"
+ },
+ "Module 04-Binary Search/03-BS on Answers/06-ship_within_d_days.cpp": {
+  "hash": "972ce57bf218",
+  "output": "Weights: 1 2 3 4 5 6 7 8 9 10  days = 5\n  least capacity: 15\nWeights: 3 2 2 4 1 4  days = 3\n  least capacity: 6\nWeights: 1 2 3 1 1  days = 4\n  least capacity: 3"
+ },
+ "Module 04-Binary Search/03-BS on Answers/07-kth_missing_positive_number.cpp": {
+  "hash": "65c5d5e00b54",
+  "output": "Array: 2 3 4 7 11  k = 5\n  k-th missing: 9\nArray: 1 2 3 4  k = 2\n  k-th missing: 6\nArray: 5 6 7  k = 3\n  k-th missing: 3"
+ },
+ "Module 04-Binary Search/03-BS on Answers/08-aggressive_cows.cpp": {
+  "hash": "14bd4630e0c9",
+  "output": "Stalls: 1 2 8 4 9  k = 3\n  largest min distance: 3\nStalls: 10 1 2 7 5  k = 3\n  largest min distance: 4\nStalls: 2 12 11 3 26 7  k = 5\n  largest min distance: 1"
+ },
+ "Module 04-Binary Search/03-BS on Answers/09-allocate_minimum_pages.cpp": {
+  "hash": "1e070047c4a4",
+  "output": "Books: 12 34 67 90  k = 2\n  minimum max pages: 113\nBooks: 15 17 20  k = 5\n  minimum max pages: -1\nBooks: 22 23 67  k = 1\n  minimum max pages: 112"
+ },
+ "Module 04-Binary Search/03-BS on Answers/10-split_array_largest_sum.cpp": {
+  "hash": "ce0f5a695d5a",
+  "output": "Array: 7 2 5 10 8  k = 2\n  minimised largest sum: 18\nArray: 1 2 3 4 5  k = 2\n  minimised largest sum: 9\nArray: 1 4 4  k = 3\n  minimised largest sum: 4"
+ },
+ "Module 04-Binary Search/03-BS on Answers/11-painters_partition.cpp": {
+  "hash": "4f3857630cd3",
+  "output": "Boards: 1 10  painters = 2, unitTime = 5\n  minimum time: 50\nBoards: 1 8 11 3  painters = 10, unitTime = 1\n  minimum time: 11\nBoards: 10 20 30 40  painters = 2, unitTime = 1\n  minimum time: 60"
+ },
+ "Module 04-Binary Search/03-BS on Answers/12-minimize_max_distance_to_gas_station.cpp": {
+  "hash": "b67df84dbae3",
+  "output": "Stations: 1 2 3 4 5 6 7 8 9 10  k = 9\n  smallest max distance: 0.50000\nStations: 23 24 36 39 46 56 57 65 84 98  k = 1\n  smallest max distance: 14.00000\nStations: 1 7  k = 2\n  smallest max distance: 2.00000"
+ },
+ "Module 04-Binary Search/03-BS on Answers/13-median_of_2_sorted_arrays.cpp": {
+  "hash": "fbd8ef09535e",
+  "output": "a: 1 3  b: 2 \n  median: 2\na: 1 2  b: 3 4 \n  median: 2.5\na:  b: 1 \n  median: 1\na: 1 3 8 9 15  b: 7 11 18 19 21 \n  median: 10"
+ },
+ "Module 04-Binary Search/03-BS on Answers/14-kth_element_of_2_sorted_arrays.cpp": {
+  "hash": "6ba548293174",
+  "output": "a: 2 3 6 7 9  b: 1 4 8 10  k = 5\n  kth element: 6\na: 100 112 256 349 770  b: 72 86 113 119 265 445 892  k = 7\n  kth element: 256\na: 1 3  b: 2  k = 3\n  kth element: 3"
+ },
+ "Module 05-Strings/01-Basic/01-remove_outermost_parentheses.cpp": {
+  "hash": "583cd8f9b062",
+  "output": "Input:  (()())(())\nOutput: ()()()\n\nInput:  (()())(())(()(()))\nOutput: ()()()()(())\n\nInput:  ()()\nOutput:"
+ },
+ "Module 05-Strings/01-Basic/02-reverse_words.cpp": {
+  "hash": "8dd2714d2463",
+  "output": "Input:  \"the sky is blue\"\nOutput: \"blue is sky the\"\n\nInput:  \"  hello world!  \"\nOutput: \"world! hello\"\n\nInput:  \"a good   example\"\nOutput: \"example good a\""
+ },
+ "Module 05-Strings/01-Basic/03-largest_odd_number.cpp": {
+  "hash": "2d8fa9b70f62",
+  "output": "Input:  52\nOutput: \"5\"\n\nInput:  4206\nOutput: \"\"\n\nInput:  35427\nOutput: \"35427\""
+ },
+ "Module 05-Strings/01-Basic/04-longest_common_prefix.cpp": {
+  "hash": "d4e3985eb606",
+  "output": "Input:  [\"flower\", \"flow\", \"flight\"]\nOutput: \"fl\"\n\nInput:  [\"dog\", \"racecar\", \"car\"]\nOutput: \"\"\n\nInput:  [\"interview\", \"interstellar\", \"internet\"]\nOutput: \"inter\""
+ },
+ "Module 05-Strings/01-Basic/05-isomorphic_strings.cpp": {
+  "hash": "d8106a077c54",
+  "output": "s = \"egg\", t = \"add\" -> true\ns = \"foo\", t = \"bar\" -> false\ns = \"paper\", t = \"title\" -> true"
+ },
+ "Module 05-Strings/01-Basic/06-rotate_string.cpp": {
+  "hash": "20829d8be5f3",
+  "output": "s = \"abcde\", goal = \"cdeab\" -> true\ns = \"abcde\", goal = \"abced\" -> false"
+ },
+ "Module 05-Strings/01-Basic/07-valid_angram.cpp": {
+  "hash": "788e90733e85",
+  "output": "s = \"anagram\", t = \"nagaram\" -> true\ns = \"rat\", t = \"car\" -> false"
+ },
+ "Module 05-Strings/02-Medium/01-sort_characters_by_frequency.cpp": {
+  "hash": "4096c1b62618",
+  "output": "Input:  \"tree\"\nOutput: \"eert\"\n\nInput:  \"cccaaa\"\nOutput: \"aaaccc\"\n\nInput:  \"Aabb\"\nOutput: \"bbAa\""
+ },
+ "Module 05-Strings/02-Medium/02-max_depth_of_paranthesis.cpp": {
+  "hash": "df874a036a0e",
+  "output": "Input:  \"1+(2*3)/(2-1)\"\nOutput: 1\n\nInput:  \"(1)+((2))+(((3)))\"\nOutput: 3\n\nInput:  \"()(())((()()))\"\nOutput: 3"
+ },
+ "Module 05-Strings/02-Medium/03-roman_to_integer.cpp": {
+  "hash": "373db3b3613d",
+  "output": "Input:  \"III\"\nOutput: 3\n\nInput:  \"LVIII\"\nOutput: 58\n\nInput:  \"MCMXCIV\"\nOutput: 1994"
+ },
+ "Module 05-Strings/02-Medium/05-subarrays_with_k_different_integers.cpp": {
+  "hash": "ec324ee46346",
+  "output": "nums = [1, 2, 1, 2, 3], k = 2 -> 7\nnums = [1, 2, 1, 3, 4], k = 3 -> 3"
+ },
+ "Module 05-Strings/02-Medium/06-atoi.cpp": {
+  "hash": "8537b01d95cb",
+  "output": "Input:  \"42\"\nOutput: 42\n\nInput:  \"   -042\"\nOutput: -42\n\nInput:  \"1337c0d3\"\nOutput: 1337\n\nInput:  \"words and 987\"\nOutput: 0\n\nInput:  \"-91283472332\"\nOutput: -2147483648"
+ },
+ "Module 05-Strings/02-Medium/07-longest_palindromic_substring.cpp": {
+  "hash": "ef30c3d3c2a9",
+  "output": "Input:  \"babad\"\nOutput: \"bab\"\n\nInput:  \"cbbd\"\nOutput: \"bb\"\n\nInput:  \"a\"\nOutput: \"a\"\n\nInput:  \"forgeeksskeegfor\"\nOutput: \"geeksskeeg\""
+ },
+ "Module 05-Strings/02-Medium/08-beauty_sum.cpp": {
+  "hash": "40aac3f660be",
+  "output": "Input:  \"aabcb\"\nOutput: 5\n\nInput:  \"aabcbaa\"\nOutput: 17"
+ },
+ "Module 05-Strings/03-Hard/01-min_add_brackets.cpp": {
+  "hash": "c582072f0cd2",
+  "output": "\"())\" -> 1\n\"(((\" -> 3\n\")(\" -> 2\n\"()\" -> 0\n\"()))((\" -> 4\n\"\" -> 0\n\"()()\" -> 0"
+ },
+ "Module 05-Strings/03-Hard/02-count_and_say.cpp": {
+  "hash": "bd218501aa7c",
+  "output": "n = 1  ->  1\nn = 2  ->  11\nn = 3  ->  21\nn = 4  ->  1211\nn = 5  ->  111221\nn = 6  ->  312211\nn = 7  ->  13112221\nn = 8  ->  1113213211\n\nSpot check n = 5 : 111221  (expected 111221)\nSpot check n = 6 : 312211  (expected 312211)"
+ },
+ "Module 05-Strings/03-Hard/03-index_of_first_occuring_string.cpp": {
+  "hash": "4e8d1f403df9",
+  "output": "haystack = \"sadbutsad\", needle = \"sad\"\nOutput: 0   (naive baseline: 0 - matches)\n\nhaystack = \"leetcode\", needle = \"leeto\"\nOutput: -1   (naive baseline: -1 - matches)\n\nhaystack = \"abaxabab\", needle = \"abab\"\nOutput: 4   (naive baseline: 4 - matches)\n\nhaystack = \"aaaaaaaab\", needle = \"aaab\"\nOutput: 5   (naive baseline: 5 - matches)\n\nhaystack = \"mississippi\", needle = \"issip\"\nOutput: 4   (naive baseline: 4 - matches)\n\nhaystack = \"abc\", needle = \"abcd\"\nOutput: -1   (naive baseline: -1 - matches)\n\nhaystack = \"hello\", needle = \"ll\"\nOutput: 2   (naive baseline: 2 - matches)"
+ },
+ "Module 05-Strings/03-Hard/04-repeated_string_match.cpp": {
+  "hash": "21227ae69fd3",
+  "output": "a = \"abcd\", b = \"cdabcdab\"\n  minimum repetitions = 3   (expected 3)\n\na = \"a\", b = \"aa\"\n  minimum repetitions = 2   (expected 2)\n\na = \"abc\", b = \"wxyz\"\n  minimum repetitions = -1   (expected -1)\n\na = \"abcd\", b = \"abcd\"\n  minimum repetitions = 1   (expected 1)\n\na = \"abc\", b = \"cabcabca\"\n  minimum repetitions = 4   (expected 4)"
+ },
+ "Module 05-Strings/03-Hard/05-shortest_palindrome.cpp": {
+  "hash": "717592a59bd8",
+  "output": "s = \"aacecaaa\"\n  shortest palindrome = \"aaacecaaa\"   (brute-force baseline: \"aaacecaaa\"\" - matches)\n\ns = \"abcd\"\n  shortest palindrome = \"dcbabcd\"   (brute-force baseline: \"dcbabcd\"\" - matches)\n\ns = \"abab\"\n  shortest palindrome = \"babab\"   (brute-force baseline: \"babab\"\" - matches)\n\ns = \"aabba\"\n  shortest palindrome = \"abbaabba\"   (brute-force baseline: \"abbaabba\"\" - matches)\n\ns = \"aaaa\"\n  shortest palindrome = \"aaaa\"   (brute-force baseline: \"aaaa\"\" - matches)\n\ns = \"a\"\n  shortest palindrome = \"a\"   (brute-force baseline: \"a\"\" - matches)\n\ns = \"\"\n  shortest palindrome = \"\"   (brute-force baseline: \"\"\" - matches)\n\ns = \"abcba\"\n  shortest palindrome = \"abcba\"   (brute-force baseline: \"abcba\"\" - matches)\n\ns = \"aba\"\n  shortest palindrome = \"aba\"   (brute-force baseline: \"aba\"\" - matches)"
+ },
+ "Module 05-Strings/03-Hard/06-longest_happy_prefix.cpp": {
+  "hash": "bff8ba9bb13f",
+  "output": "s = \"level\"\n  longest happy prefix = \"l\"   (brute-force baseline: \"l\"\" - matches)\n\ns = \"ababab\"\n  longest happy prefix = \"abab\"   (brute-force baseline: \"abab\"\" - matches)\n\ns = \"leetcodeleet\"\n  longest happy prefix = \"leet\"   (brute-force baseline: \"leet\"\" - matches)\n\ns = \"aabaaba\"\n  longest happy prefix = \"aaba\"   (brute-force baseline: \"aaba\"\" - matches)\n\ns = \"aaaa\"\n  longest happy prefix = \"aaa\"   (brute-force baseline: \"aaa\"\" - matches)\n\ns = \"abcd\"\n  longest happy prefix = \"\"   (brute-force baseline: \"\"\" - matches)\n\ns = \"a\"\n  longest happy prefix = \"\"   (brute-force baseline: \"\"\" - matches)"
+ },
+ "Module 05-Strings/03-Hard/07-count_palindromic_subsequences.cpp": {
+  "hash": "76ea89938837",
+  "output": "s = \"bccb\"\n  distinct palindromic subsequences = 6   (brute-force baseline: 6 - matches)\n\ns = \"aaa\"\n  distinct palindromic subsequences = 3   (brute-force baseline: 3 - matches)\n\ns = \"abc\"\n  distinct palindromic subsequences = 3   (brute-force baseline: 3 - matches)\n\ns = \"abcb\"\n  distinct palindromic subsequences = 5   (brute-force baseline: 5 - matches)\n\ns = \"bbcbb\"\n  distinct palindromic subsequences = 7   (brute-force baseline: 7 - matches)\n\ns = \"a\"\n  distinct palindromic subsequences = 1   (brute-force baseline: 1 - matches)\n\ns = \"\"\n  distinct palindromic subsequences = 0   (brute-force baseline: 0 - matches)\n\ns = <the 64-character example>\n  distinct palindromic subsequences mod 1e9+7 = 104860361   (expected 104860361)"
+ },
+ "Module 06-Linked List/01-Singly Linked List/01-insert_at_end.cpp": {
+  "hash": "d42d953167cd",
+  "output": "Input:  1 -> 2 -> 3 -> 4 -> 5   x = 6\nOutput: 1 -> 2 -> 3 -> 4 -> 5 -> 6\n\nInput:  5 -> 4   x = 1\nOutput: 5 -> 4 -> 1\n\nInput:  (empty)   x = 7\nOutput: 7"
+ },
+ "Module 06-Linked List/01-Singly Linked List/02-delete_node_without_head.cpp": {
+  "hash": "92087b629029",
+  "output": "Input:  4 -> 5 -> 1 -> 9   node = 5\nOutput: 4 -> 1 -> 9\n\nInput:  4 -> 5 -> 1 -> 9   node = 1\nOutput: 4 -> 5 -> 9\n\nInput:  1 -> 2   node = 1\nOutput: 2"
+ },
+ "Module 06-Linked List/01-Singly Linked List/03-length_of_linked_list.cpp": {
+  "hash": "327ae39610a7",
+  "output": "List:   1 -> 2 -> 3 -> 4 -> 5\nLength: 5\n\nList:   2 -> 4 -> 6 -> 7 -> 5 -> 1 -> 0\nLength: 7\n\nList:   (empty)\nLength: 0"
+ },
+ "Module 06-Linked List/01-Singly Linked List/04-search_key.cpp": {
+  "hash": "d02992f25682",
+  "output": "List:  1 -> 2 -> 3 -> 4   key = 3\nFound: true\n\nList:  10 -> 20 -> 30 -> 40 -> 50   key = 35\nFound: false\n\nList:  (empty)   key = 1\nFound: false"
+ },
+ "Module 06-Linked List/02-Doubly Linked List/01-insert_at_position.cpp": {
+  "hash": "2bfc0aff59e0",
+  "output": "Input (p = 2, x = 6):\n  forward:  2 <-> 4 <-> 5\n  backward: 5 <-> 4 <-> 2\nOutput:\n  forward:  2 <-> 4 <-> 5 <-> 6\n  backward: 6 <-> 5 <-> 4 <-> 2\n\nInput (p = 0, x = 44):\n  forward:  1 <-> 2 <-> 3 <-> 4\n  backward: 4 <-> 3 <-> 2 <-> 1\nOutput:\n  forward:  1 <-> 44 <-> 2 <-> 3 <-> 4\n  backward: 4 <-> 3 <-> 2 <-> 44 <-> 1"
+ },
+ "Module 06-Linked List/02-Doubly Linked List/02-delete_node_in_dll.cpp": {
+  "hash": "242acb93c617",
+  "output": "Input (k = 3):\n  forward:  1 <-> 3 <-> 4\n  backward: 4 <-> 3 <-> 1\nOutput:\n  forward:  1 <-> 3\n  backward: 3 <-> 1\n\nInput (k = 1):\n  forward:  1 <-> 5 <-> 2 <-> 9\n  backward: 9 <-> 2 <-> 5 <-> 1\nOutput:\n  forward:  5 <-> 2 <-> 9\n  backward: 9 <-> 2 <-> 5\n\nInput (k = 2):\n  forward:  1 <-> 5 <-> 2 <-> 9\n  backward: 9 <-> 2 <-> 5 <-> 1\nOutput:\n  forward:  1 <-> 2 <-> 9\n  backward: 9 <-> 2 <-> 1"
+ },
+ "Module 06-Linked List/02-Doubly Linked List/03-reverse_a_dll.cpp": {
+  "hash": "d819324a2a11",
+  "output": "Input:\n  forward:  3 <-> 4 <-> 5\n  backward: 5 <-> 4 <-> 3\nReversed:\n  forward:  5 <-> 4 <-> 3\n  backward: 3 <-> 4 <-> 5\n\nInput:\n  forward:  75 <-> 122 <-> 59 <-> 196\n  backward: 196 <-> 59 <-> 122 <-> 75\nReversed:\n  forward:  196 <-> 59 <-> 122 <-> 75\n  backward: 75 <-> 122 <-> 59 <-> 196\n\nInput:\n  forward:  7\n  backward: 7\nReversed:\n  forward:  7\n  backward: 7"
+ },
+ "Module 06-Linked List/03-Medium Linked List/01-middle_of_linked_list.cpp": {
+  "hash": "d1e6592f1bc8",
+  "output": "List:   1 -> 2 -> 3 -> 4 -> 5\nMiddle: 3   (from middle: 3 -> 4 -> 5)\n\nList:   1 -> 2 -> 3 -> 4 -> 5 -> 6\nMiddle: 4   (from middle: 4 -> 5 -> 6)\n\nList:   1\nMiddle: 1   (from middle: 1)"
+ },
+ "Module 06-Linked List/03-Medium Linked List/02-reverse_a_linked_list.cpp": {
+  "hash": "e27a192c1708",
+  "output": "List:     1 -> 2 -> 3 -> 4 -> 5\nReversed: 5 -> 4 -> 3 -> 2 -> 1\n\nList:     1 -> 2\nReversed: 2 -> 1\n\nList:     (empty)\nReversed: (empty)"
+ },
+ "Module 06-Linked List/03-Medium Linked List/03-detect_cycle_in_linked_list.cpp": {
+  "hash": "69f0c767d9e0",
+  "output": "List: 3 -> 2 -> 0 -> -4,  pos = 1\nHas cycle: true\n\nList: 1 -> 2,  pos = 0\nHas cycle: true\n\nList: 1,  pos = -1\nHas cycle: false\n\nList: 1 -> 2 -> 3 -> 4 -> 5,  pos = -1\nHas cycle: false"
+ },
+ "Module 06-Linked List/03-Medium Linked List/04-starting_point_of_loop_in_ll.cpp": {
+  "hash": "3fdcc9455c31",
+  "output": "List: 3 -> 2 -> 0 -> -4,  pos = 1\nCycle starts at node with value 2\n\nList: 1 -> 2,  pos = 0\nCycle starts at node with value 1\n\nList: 1,  pos = 0\nCycle starts at node with value 1\n\nList: 1 -> 2 -> 3 -> 4 -> 5,  pos = -1\nNo cycle\n\nList: 1,  pos = -1\nNo cycle"
+ },
+ "Module 06-Linked List/03-Medium Linked List/05-length_of_loop_in_ll.cpp": {
+  "hash": "cc72c3a6cfaa",
+  "output": "List: 1 -> 2 -> 3 -> 4 -> 5,  pos = 2\nLoop length: 3\n\nList: 3 -> 2 -> 0 -> -4,  pos = 1\nLoop length: 3\n\nList: 1 -> 2,  pos = -1\nLoop length: 0\n\nList: 1,  pos = 0\nLoop length: 1"
+ },
+ "Module 06-Linked List/03-Medium Linked List/06-palindrome_linked_list.cpp": {
+  "hash": "6bc3e5c4a750",
+  "output": "List:       1 -> 2 -> 2 -> 1\nPalindrome: true\n\nList:       1 -> 2 -> 3 -> 2 -> 1\nPalindrome: true\n\nList:       1 -> 2\nPalindrome: false\n\nList:       1\nPalindrome: true"
+ },
+ "Module 06-Linked List/03-Medium Linked List/07-odd_even_linked_list.cpp": {
+  "hash": "f6f2d5b1d617",
+  "output": "Before: 1 -> 2 -> 3 -> 4 -> 5\nAfter:  1 -> 3 -> 5 -> 2 -> 4\n\nBefore: 1 -> 2 -> 3 -> 4\nAfter:  1 -> 3 -> 2 -> 4\n\nBefore: 1 -> 2\nAfter:  1 -> 2\n\nBefore: 1\nAfter:  1"
+ },
+ "Module 06-Linked List/03-Medium Linked List/08-remove_nth_node_from_back_in_ll.cpp": {
+  "hash": "524f9b5e127d",
+  "output": "List:   1 -> 2 -> 3 -> 4 -> 5   (n = 2)\nResult: 1 -> 2 -> 3 -> 5\n\nList:   1 -> 2 -> 3 -> 4 -> 5   (n = 5)\nResult: 2 -> 3 -> 4 -> 5\n\nList:   1 -> 2   (n = 1)\nResult: 1\n\nList:   1   (n = 1)\nResult: (empty)"
+ },
+ "Module 06-Linked List/03-Medium Linked List/09-delete_middle_of_linked_list.cpp": {
+  "hash": "17c3e5549b10",
+  "output": "List:   1 -> 2 -> 3 -> 4 -> 5\nResult: 1 -> 2 -> 4 -> 5\n\nList:   1 -> 2 -> 3 -> 4\nResult: 1 -> 2 -> 4\n\nList:   2 -> 1\nResult: 2\n\nList:   7\nResult: (empty)"
+ },
+ "Module 06-Linked List/03-Medium Linked List/10-sort_linked_list.cpp": {
+  "hash": "f21fc9c4c94b",
+  "output": "List:   4 -> 2 -> 1 -> 3\nSorted: 1 -> 2 -> 3 -> 4\n\nList:   -1 -> 5 -> 3 -> 4 -> 0\nSorted: -1 -> 0 -> 3 -> 4 -> 5\n\nList:   (empty)\nSorted: (empty)"
+ },
+ "Module 06-Linked List/03-Medium Linked List/11-sort_linked_list_with_0_1_and_2.cpp": {
+  "hash": "d7d4e0ccc7ca",
+  "output": "List:   1 -> 2 -> 0 -> 1 -> 2 -> 0\nSorted: 0 -> 0 -> 1 -> 1 -> 2 -> 2\n\nList:   2 -> 1 -> 0\nSorted: 0 -> 1 -> 2\n\nList:   1 -> 1 -> 1\nSorted: 1 -> 1 -> 1"
+ },
+ "Module 06-Linked List/03-Medium Linked List/12-intersection_of_2_linked_lists.cpp": {
+  "hash": "6d961d953d2d",
+  "output": "A: 4 -> 1 -> 8 -> 4 -> 5\nB: 5 -> 6 -> 1 -> 8 -> 4 -> 5\nIntersection at node 8\n\nA: 1 -> 9 -> 1 -> 2 -> 4\nB: 3 -> 2 -> 4\nIntersection at node 2\n\nA: 2 -> 6 -> 4\nB: 1 -> 5\nNo intersection"
+ },
+ "Module 06-Linked List/03-Medium Linked List/13-add_one_to_number_in_linked_list.cpp": {
+  "hash": "ad43e88422c1",
+  "output": "List:   1 -> 2 -> 3\nResult: 1 -> 2 -> 4\n\nList:   9 -> 9\nResult: 1 -> 0 -> 0\n\nList:   1 -> 9 -> 9\nResult: 2 -> 0 -> 0\n\nList:   0\nResult: 1"
+ },
+ "Module 06-Linked List/03-Medium Linked List/14-add_two_numbers_in_linked_list.cpp": {
+  "hash": "4405b7f74406",
+  "output": "l1:     2 -> 4 -> 3\nl2:     5 -> 6 -> 4\nResult: 7 -> 0 -> 8\n\nl1:     0\nl2:     0\nResult: 0\n\nl1:     9 -> 9 -> 9\nl2:     1\nResult: 0 -> 0 -> 0 -> 1"
+ },
+ "Module 06-Linked List/04-Medium Doubly Linked List/01-delete_all_occurances_in_dll.cpp": {
+  "hash": "7856384ef2e8",
+  "output": "List:   2 <-> 2 <-> 10 <-> 8 <-> 4 <-> 2 <-> 5 <-> 2   | backward: 2 <-> 5 <-> 2 <-> 4 <-> 8 <-> 10 <-> 2 <-> 2   (x = 2)\nResult: 10 <-> 8 <-> 4 <-> 5   | backward: 5 <-> 4 <-> 8 <-> 10\n\nList:   1 <-> 2 <-> 1 <-> 3 <-> 1   | backward: 1 <-> 3 <-> 1 <-> 2 <-> 1   (x = 1)\nResult: 2 <-> 3   | backward: 3 <-> 2\n\nList:   4 <-> 5 <-> 6   | backward: 6 <-> 5 <-> 4   (x = 9)\nResult: 4 <-> 5 <-> 6   | backward: 6 <-> 5 <-> 4\n\nList:   7 <-> 7   | backward: 7 <-> 7   (x = 7)\nResult: (empty)"
+ },
+ "Module 06-Linked List/04-Medium Doubly Linked List/02-pair_sum_in_sorted_dll.cpp": {
+  "hash": "c118ba549f3f",
+  "output": "List:   1 <-> 2 <-> 4 <-> 5 <-> 6 <-> 8 <-> 9   (target = 7)\nPairs:  [[1, 6], [2, 5]]\n\nList:   1 <-> 5 <-> 6   (target = 6)\nPairs:  [[1, 5]]\n\nList:   1 <-> 2 <-> 3   (target = 10)\nPairs:  []"
+ },
+ "Module 06-Linked List/04-Medium Doubly Linked List/03-remove duplicates_in_sorted_dll.cpp": {
+  "hash": "1f49592cc4c5",
+  "output": "List:   1 <-> 1 <-> 1 <-> 2 <-> 3 <-> 3   | backward: 3 <-> 3 <-> 2 <-> 1 <-> 1 <-> 1\nResult: 1 <-> 2 <-> 3   | backward: 3 <-> 2 <-> 1\n\nList:   1 <-> 2 <-> 3   | backward: 3 <-> 2 <-> 1\nResult: 1 <-> 2 <-> 3   | backward: 3 <-> 2 <-> 1\n\nList:   5 <-> 5   | backward: 5 <-> 5\nResult: 5   | backward: 5"
+ },
+ "Module 06-Linked List/05-Hard Linked List/01-reverse_nodes_in_k_groups.cpp": {
+  "hash": "9ead55e834b5",
+  "output": "List: 1 -> 2 -> 3 -> 4 -> 5\nk = 2\nResult: 2 -> 1 -> 4 -> 3 -> 5\n\nList: 1 -> 2 -> 3 -> 4 -> 5\nk = 3\nResult: 3 -> 2 -> 1 -> 4 -> 5\n\nList: 1 -> 2 -> 3 -> 4 -> 5 -> 6\nk = 3\nResult: 3 -> 2 -> 1 -> 6 -> 5 -> 4\n\nList: 1 -> 2 -> 3\nk = 1\nResult: 1 -> 2 -> 3\n\nList: 1 -> 2\nk = 3\nResult: 1 -> 2\n\nList: (empty)\nk = 2\nResult: (empty)"
+ },
+ "Module 06-Linked List/05-Hard Linked List/02-right_rotate_linked_list.cpp": {
+  "hash": "1a0d2dd83676",
+  "output": "List: 1 -> 2 -> 3 -> 4 -> 5\nk = 2\nRotated: 4 -> 5 -> 1 -> 2 -> 3\n\nList: 0 -> 1 -> 2\nk = 4\nRotated: 2 -> 0 -> 1\n\nList: 1 -> 2\nk = 0\nRotated: 1 -> 2\n\nList: (empty)\nk = 1\nRotated: (empty)"
+ },
+ "Module 06-Linked List/05-Hard Linked List/03-flatten_linked_list.cpp": {
+  "hash": "55dba801fe60",
+  "output": "Columns: [5 7 8 30] [10 20] [19 22 50] [28 35 40 45] \nFlattened: 5 -> 7 -> 8 -> 10 -> 19 -> 20 -> 22 -> 28 -> 30 -> 35 -> 40 -> 45 -> 50\n\nColumns: [1 5] [2] [3 4] \nFlattened: 1 -> 2 -> 3 -> 4 -> 5\n\nColumns: [7] \nFlattened: 7\n\nColumns: (empty)\nFlattened: (empty)"
+ },
+ "Module 06-Linked List/05-Hard Linked List/04-copy_list_with_random_pointer.cpp": {
+  "hash": "7c356f48f3af",
+  "output": "Original: [7,null] [13,0] [11,4] [10,2] [1,0]\nCopy:     [7,null] [13,0] [11,4] [10,2] [1,0]\nDeep copy (no shared nodes): yes\n\nOriginal: [1,1] [2,1]\nCopy:     [1,1] [2,1]\nDeep copy (no shared nodes): yes\n\nOriginal: [3,null] [3,0] [3,null]\nCopy:     [3,null] [3,0] [3,null]\nDeep copy (no shared nodes): yes\n\nOriginal: (empty)\nCopy:     (empty)\nDeep copy (no shared nodes): yes"
+ },
+ "Module 07-Recursion/01-Basic/01-count_good_numbers.cpp": {
+  "hash": "66129c82d77c",
+  "output": "n = 1  ->  5\nn = 4  ->  400\nn = 50  ->  564908303"
+ },
+ "Module 07-Recursion/01-Basic/02-sort_stack_using_recursion.cpp": {
+  "hash": "29a3aa74e422",
+  "output": "Stack:  [11, 2, 32, 3, 41]   (bottom -> top)\nSorted: [2, 3, 11, 32, 41]\n\nStack:  [3, 1, 2]   (bottom -> top)\nSorted: [1, 2, 3]\n\nStack:  [5]   (bottom -> top)\nSorted: [5]"
+ },
+ "Module 07-Recursion/01-Basic/03-reverse_stack_using_recursion.cpp": {
+  "hash": "6ab3f960a60b",
+  "output": "Stack:    [1, 2, 3, 4]   (bottom -> top)\nReversed: [4, 3, 2, 1]\n\nStack:    [3, 1, 2]   (bottom -> top)\nReversed: [2, 1, 3]\n\nStack:    [5]   (bottom -> top)\nReversed: [5]"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/01-generate_binary_strings_with_1s.cpp": {
+  "hash": "d530f37b5b2d",
+  "output": "n = 1  ->  [\"0\", \"1\"]\nn = 2  ->  [\"00\", \"01\", \"10\"]\nn = 3  ->  [\"000\", \"001\", \"010\", \"100\", \"101\"]"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/02-generate_all_valid_parenthesis.cpp": {
+  "hash": "eec4b94cecd1",
+  "output": "n = 1  ->  [\"()\"]\nn = 2  ->  [\"(())\", \"()()\"]\nn = 3  ->  [\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/03-subsequences_with_sum_condition.cpp": {
+  "hash": "8fa16f56fa03",
+  "output": "nums = [3, 5, 6, 7], target = 9  ->  4\nnums = [3, 3, 6, 8], target = 10  ->  6\nnums = [2, 3, 3, 4, 6, 7], target = 12  ->  61"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/04-subsequences_with_sum_k.cpp": {
+  "hash": "c58269b236da",
+  "output": "arr = [10, 1, 2, 7, 6, 1, 5], k = 8  ->  true\narr = [3, 1, 2], k = 5  ->  true\narr = [2, 3, 5], k = 4  ->  false\narr = [1, 2, 3, 4], k = 10  ->  true"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/05-combination_sum.cpp": {
+  "hash": "759ccdb36fd7",
+  "output": "candidates = [2, 3, 6, 7], target = 7  ->  [[2, 2, 3], [7]]\ncandidates = [2, 3, 5], target = 8  ->  [[2, 2, 2, 2], [2, 3, 3], [3, 5]]\ncandidates = [2], target = 1  ->  []"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/06-combination_sum_2.cpp": {
+  "hash": "158c0100e3b6",
+  "output": "candidates = [10, 1, 2, 7, 6, 1, 5], target = 8  ->  [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]\ncandidates = [2, 5, 2, 1, 2], target = 5  ->  [[1, 2, 2], [5]]\ncandidates = [2, 2, 2], target = 4  ->  [[2, 2]]"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/07-subset_sum.cpp": {
+  "hash": "c94885f3eab3",
+  "output": "arr = [2, 3]  ->  [5, 2, 3, 0]\narr = [1, 2, 3]  ->  [6, 3, 4, 1, 5, 2, 3, 0]\narr = [1]  ->  [1, 0]"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/08-subsets_2.cpp": {
+  "hash": "a5400f2107c0",
+  "output": "nums = [1, 2, 2]  ->  [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]\nnums = [0]  ->  [[], [0]]\nnums = [4, 4, 4, 1, 4]  ->  [[], [1], [1, 4], [1, 4, 4], [1, 4, 4, 4], [1, 4, 4, 4, 4], [4], [4, 4], [4, 4, 4], [4, 4, 4, 4]]"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/09-combination_sum_3.cpp": {
+  "hash": "51355d2a3a45",
+  "output": "k = 3, n = 7  ->  [[1, 2, 4]]\nk = 3, n = 9  ->  [[1, 2, 6], [1, 3, 5], [2, 3, 4]]\nk = 4, n = 1  ->  []"
+ },
+ "Module 07-Recursion/02-Subsequences Pattern/10-letter_combinations_of_phone.cpp": {
+  "hash": "315c4d2fcfd0",
+  "output": "digits = \"23\"  ->  [\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"]\ndigits = \"\"  ->  []\ndigits = \"2\"  ->  [\"a\", \"b\", \"c\"]"
+ },
+ "Module 07-Recursion/03-Try All Combos/01-palindrome_partitioning.cpp": {
+  "hash": "eafbb1fd3581",
+  "output": "s = \"aab\"  ->  [[\"a\",\"a\",\"b\"], [\"aa\",\"b\"]]\ns = \"a\"  ->  [[\"a\"]]\ns = \"aaa\"  ->  [[\"a\",\"a\",\"a\"], [\"a\",\"aa\"], [\"aa\",\"a\"], [\"aaa\"]]\ns = \"abc\"  ->  [[\"a\",\"b\",\"c\"]]"
+ },
+ "Module 07-Recursion/03-Try All Combos/02-word_search.cpp": {
+  "hash": "edb0c77e9503",
+  "output": "Board:\n  A B C E\n  S F C S\n  A D E E\nword = \"ABCCED\"  ->  true\n\nBoard:\n  A B C E\n  S F C S\n  A D E E\nword = \"SEE\"  ->  true\n\nBoard:\n  A B C E\n  S F C S\n  A D E E\nword = \"ABCB\"  ->  false\n\nBoard:\n  A B\nword = \"ABA\"  ->  false"
+ },
+ "Module 07-Recursion/03-Try All Combos/03-n_queens.cpp": {
+  "hash": "56d6d8f636e7",
+  "output": "n = 4  ->  2 solution(s)\n  .Q..\n  ...Q\n  Q...\n  ..Q.\n\n  ..Q.\n  Q...\n  ...Q\n  .Q..\n\nn = 1  ->  1 solution(s)\n  Q\n\nn = 2  ->  0 solution(s)\nn = 3  ->  0 solution(s)"
+ },
+ "Module 07-Recursion/03-Try All Combos/04-rat_in_a_maze.cpp": {
+  "hash": "04409595a849",
+  "output": "maze:\n  1 0 0 0 \n  1 1 0 1 \n  1 1 0 0 \n  0 1 1 1 \npaths: DDRDRR DRDDRR \n\nmaze:\n  1 1 1 \n  0 1 1 \npaths: RDR RRD \n\nmaze:\n  1 0 \n  1 0 \npaths: (none)"
+ },
+ "Module 07-Recursion/03-Try All Combos/05-word_break_backtracking.cpp": {
+  "hash": "e38357d93d2a",
+  "output": "s = \"leetcode\"  ->  true\ns = \"applepenapple\"  ->  true\ns = \"catsandog\"  ->  false"
+ },
+ "Module 08-Bit Manipulation/01-Easy/01-check_kth_bit.cpp": {
+  "hash": "e7077f7290dd",
+  "output": "n = 5 (binary: 00000101), k = 0\nIs bit 0 set? Yes\nIs bit 1 set? No"
+ },
+ "Module 08-Bit Manipulation/01-Easy/02-is_even.cpp": {
+  "hash": "aeeae3403c37",
+  "output": "4 is Even\n7 is Odd"
+ },
+ "Module 08-Bit Manipulation/01-Easy/03-is_power_of_2.cpp": {
+  "hash": "75eaa54f9c7b",
+  "output": "16 is power of 2? Yes\n18 is power of 2? No\n1 is power of 2? Yes"
+ },
+ "Module 08-Bit Manipulation/01-Easy/04-count_set_bits.cpp": {
+  "hash": "2d0cda24c19f",
+  "output": "n = 11 (binary: 00001011)\nNumber of set bits: 3\nn = 16 (binary: 00010000)\nNumber of set bits: 1"
+ },
+ "Module 08-Bit Manipulation/01-Easy/05-swap_two_numbers.cpp": {
+  "hash": "be35ed52f0cb",
+  "output": "Before swap: a = 5, b = 9\nAfter swap:  a = 9, b = 5"
+ },
+ "Module 08-Bit Manipulation/01-Easy/06-maximising_xor.cpp": {
+  "hash": "342f1f528078",
+  "output": "l = 10, r = 15\nMaximum XOR value: 7\nl = 8, r = 20\nMaximum XOR value: 31"
+ },
+ "Module 08-Bit Manipulation/01-Easy/07-divide_two_integers.cpp": {
+  "hash": "5924db21cde7",
+  "output": "43 / 5 = 8\n-43 / 5 = -8\n-2147483648 / -1 = 2147483647"
+ },
+ "Module 08-Bit Manipulation/01-Easy/08-count_set_bits_in_1_to_n.cpp": {
+  "hash": "98cf7f8b604e",
+  "output": "n = 1\nTotal set bits from 1 to 1: 1\n\nn = 4\nTotal set bits from 1 to 4: 5\n\nn = 11\nTotal set bits from 1 to 11: 20\n\nn = 16\nTotal set bits from 1 to 16: 33\n\nn = 1000000000\nTotal set bits from 1 to 1000000000: 14846928141"
+ },
+ "Module 08-Bit Manipulation/02-Medium/01-min_bits_to_flip_to_convert.cpp": {
+  "hash": "c9323f71d4a8",
+  "output": "start = 10 (binary: 00001010)\ngoal  = 7 (binary: 00000111)\nMinimum bit flips: 3\n\nstart = 3 (binary: 00000011)\ngoal  = 4 (binary: 00000100)\nMinimum bit flips: 3"
+ },
+ "Module 08-Bit Manipulation/02-Medium/02-single_number.cpp": {
+  "hash": "11939f96aef9",
+  "output": "Array: 4 1 2 1 2 \nSingle number: 4"
+ },
+ "Module 08-Bit Manipulation/02-Medium/03-xor_of_number_range.cpp": {
+  "hash": "624ffb1264d7",
+  "output": "l = 2, r = 5\nXOR of range: 0\n\nl = 4, r = 8\nXOR of range: 8"
+ },
+ "Module 08-Bit Manipulation/02-Medium/04-subsets.cpp": {
+  "hash": "f8a9600e6b18",
+  "output": "Array: 1 2 3 \nAll subsets:\n{ }\n{ 1 }\n{ 2 }\n{ 1 2 }\n{ 3 }\n{ 1 3 }\n{ 2 3 }\n{ 1 2 3 }"
+ },
+ "Module 08-Bit Manipulation/02-Medium/05-two_numbers_appearing_odd_times.cpp": {
+  "hash": "e31b85245a7a",
+  "output": "Array: 1 2 1 3 5 2 \nThe two once-occurring numbers: [3, 5]"
+ },
+ "Module 08-Bit Manipulation/03-Advanced Math/01-prime_factors.cpp": {
+  "hash": "cce62ea0e26b",
+  "output": "n = 60\nUnique prime factors: 2 3 5 \n\nn = 97\nUnique prime factors: 97"
+ },
+ "Module 08-Bit Manipulation/03-Advanced Math/02-all_divisors.cpp": {
+  "hash": "840ec2e9aceb",
+  "output": "n = 4\nSum of F(1) to F(4): 15\n\nn = 10\nSum of F(1) to F(10): 87"
+ },
+ "Module 08-Bit Manipulation/03-Advanced Math/03-sieve_of_eratosthenes.cpp": {
+  "hash": "02e338b2474d",
+  "output": "n = 10\nPrimes less than 10: 4\n\nn = 30\nPrimes less than 30: 10"
+ },
+ "Module 08-Bit Manipulation/03-Advanced Math/04-prime_factors_using_sieve.cpp": {
+  "hash": "40cc988740f9",
+  "output": "Queries: 12 17 60 \n12 = 2 * 2 * 3\n17 = 17\n60 = 2 * 2 * 3 * 5"
+ },
+ "Module 08-Bit Manipulation/03-Advanced Math/05-pow.cpp": {
+  "hash": "d7a80e88ee3d",
+  "output": "2^10 = 1024\n2^-2 = 0.25\n2^0 = 1"
+ },
+ "Module 09-Stacks & Queues/01-Learning/01-implement_stack_using_array.cpp": {
+  "hash": "c1566297f8b7",
+  "output": "peek after push 5, 7, 9 : 7\nisFull                  : true\npeek after pop          : 5\npeek on empty stack     : -1\nisEmpty                 : true"
+ },
+ "Module 09-Stacks & Queues/01-Learning/02-implement_queue_using_array.cpp": {
+  "hash": "647502259160",
+  "output": "front / rear after 1,2,3,4 : 1 / 3\nisFull                     : true\nfront / rear after wrap    : 2 / 4\nfront / rear, one left     : 4 / 4\nfront on empty queue       : -1\nisEmpty                    : true"
+ },
+ "Module 09-Stacks & Queues/01-Learning/03-implement_stack_using_queue.cpp": {
+  "hash": "74bd1248eefc",
+  "output": "top after push 1, 2, 3 : 3\npop                     : 3\npop                     : 4\npop                     : 2\npop                     : 1\nempty                   : true\npop on empty stack      : -1"
+ },
+ "Module 09-Stacks & Queues/01-Learning/04-implement_queue_using_stack.cpp": {
+  "hash": "3f9497a4de0c",
+  "output": "peek after push 1, 2, 3 : 1\npop                     : 1\npop                     : 2\npop                     : 3\npop                     : 4\nempty                   : true\npop on empty queue      : -1"
+ },
+ "Module 09-Stacks & Queues/01-Learning/05-implement_stack_using_linked_list.cpp": {
+  "hash": "25952b85d0a1",
+  "output": "peek after push 10, 20, 30 : 30\nsize                       : 3\npeek after pop             : 20\nsize                       : 2\npeek on empty stack        : -1\nisEmpty                    : true"
+ },
+ "Module 09-Stacks & Queues/01-Learning/06-implement_queue_using_linked_list.cpp": {
+  "hash": "6b6dfbfee79f",
+  "output": "front after enqueue 10, 20, 30 : 10\nsize                           : 3\nfront after dequeue            : 20\nfront on empty queue           : -1\nisEmpty                        : true\nfront after enqueue 40         : 40\nsize                           : 1"
+ },
+ "Module 09-Stacks & Queues/01-Learning/07-balanced_parenthesis.cpp": {
+  "hash": "a823dd83fda4",
+  "output": "\"()[]{}\" -> true\n\"{[()]}\" -> true\n\"([)]\" -> false\n\"((\" -> false\n\")(\" -> false\n\"\" -> true"
+ },
+ "Module 09-Stacks & Queues/01-Learning/08-implement_min_stack.cpp": {
+  "hash": "e8a5e919eed0",
+  "output": "getMin : -3\ntop    : 0\ngetMin : -2\ngetMin after 5, 3, 3, 7 : 3\ngetMin after pop        : 3\ngetMin after pop        : 3\ngetMin after pop        : 5\ntop                     : 5"
+ },
+ "Module 09-Stacks & Queues/02-Conversions/01-infix_to_postfix.cpp": {
+  "hash": "0234dc448a3e",
+  "output": "infix   = a+b*(c^d-e)\npostfix = abcd^e-*+\n\ninfix   = a*b+c\npostfix = ab*c+\n\ninfix   = a^b^c\npostfix = abc^^"
+ },
+ "Module 09-Stacks & Queues/02-Conversions/02-infix_to_prefix.cpp": {
+  "hash": "905525ad6e92",
+  "output": "infix  = a+b*(c^d-e)\nprefix = +a*b-^cde\n\ninfix  = a-b-c\nprefix = --abc\n\ninfix  = a^b^c\nprefix = ^a^bc"
+ },
+ "Module 09-Stacks & Queues/02-Conversions/03-prefix_to_infix.cpp": {
+  "hash": "8ba6ca9fdb84",
+  "output": "prefix = *+AB-CD\ninfix  = ((A+B)*(C-D))\n\nprefix = -A/BC\ninfix  = (A-(B/C))"
+ },
+ "Module 09-Stacks & Queues/02-Conversions/04-prefix_to_postfix.cpp": {
+  "hash": "febc9687df07",
+  "output": "prefix  = *+AB-CD\npostfix = AB+CD-*\n\nprefix  = -A/BC\npostfix = ABC/-"
+ },
+ "Module 09-Stacks & Queues/02-Conversions/05-postfix_to_prefix.cpp": {
+  "hash": "5a2ccd072f0f",
+  "output": "postfix = AB+CD-*\nprefix  = *+AB-CD\n\npostfix = ABC/-\nprefix  = -A/BC"
+ },
+ "Module 09-Stacks & Queues/02-Conversions/06-postfix_to_infix.cpp": {
+  "hash": "0236fc399b91",
+  "output": "postfix = AB+CD-*\ninfix   = ((A+B)*(C-D))\n\npostfix = ABC/-\ninfix   = (A-(B/C))"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/01-next_greater_element.cpp": {
+  "hash": "48afd772a012",
+  "output": "arr1 = {4, 1, 2}, arr2 = {1, 3, 4, 2}\nNext greater elements: -1 3 -1 \n\narr1 = {2, 4}, arr2 = {1, 2, 3, 4}\nNext greater elements: 3 -1"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/02-next_greater_elements_II.cpp": {
+  "hash": "39a889f79b26",
+  "output": "nums = {1, 2, 1}\nNext greater elements: 2 -1 2 \n\nnums = {1, 2, 3, 4, 3}\nNext greater elements: 2 3 4 -1 4"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/03-next_smaller_element.cpp": {
+  "hash": "af21eb1b1869",
+  "output": "arr = {4, 8, 5, 2, 25}\nNext smaller elements: 2 5 2 -1 -1 \n\narr = {1, 3, 0, 0, 1, 2, 4}\nNext smaller elements: 0 0 -1 -1 -1 -1 -1"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/04-count_greater_on_right_queries.cpp": {
+  "hash": "7175d60e9fe9",
+  "output": "arr = {3, 4, 2, 7, 5, 8, 10, 6}, inds = {0, 5}\nCount of greater on right: 6 1 \n\narr = {1, 2, 3}, inds = {0, 1, 2}\nCount of greater on right: 2 1 0"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/05-trapping_rain_water.cpp": {
+  "hash": "149dafd49fdb",
+  "output": "height = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1}\nTrapped water: 6\n\nheight = {4, 2, 0, 3, 2, 5}\nTrapped water: 9"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/06-sum_of_subarray_minimums.cpp": {
+  "hash": "0c64d6826ed9",
+  "output": "arr = {3, 1, 2, 4}\nSum of subarray minimums: 17\n\narr = {11, 81, 94, 43, 3}\nSum of subarray minimums: 444\n\narr = {2, 2}\nSum of subarray minimums: 6"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/07-asteroid_collision.cpp": {
+  "hash": "532f57c12b6e",
+  "output": "arr = {5, 10, -5}  ->  {5, 10}\narr = {8, -8}  ->  {}\narr = {10, 2, -5}  ->  {10}\narr = {-2, -1, 1, 2}  ->  {-2, -1, 1, 2}"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/08-sum_of_subarray_ranges.cpp": {
+  "hash": "586f4e06190d",
+  "output": "nums = {1, 2, 3}  ->  4\nnums = {1, 3, 3}  ->  4\nnums = {4, -2, -3, 4, 1}  ->  59"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/09-remove_k_digits.cpp": {
+  "hash": "7ab177833e0f",
+  "output": "num = \"1432219\", k = 3  ->  1219\nnum = \"10200\",   k = 1  ->  200\nnum = \"10\",      k = 2  ->  0\nnum = \"112\",     k = 1  ->  11"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/10-largest_rectangle_in_histogram.cpp": {
+  "hash": "5c8f44a5f3b1",
+  "output": "heights = {2, 1, 5, 6, 2, 3}\nLargest rectangle: 10\n\nheights = {2, 4}\nLargest rectangle: 4\n\nheights = {3, 3}\nLargest rectangle: 6"
+ },
+ "Module 09-Stacks & Queues/03-Monotonic Stack & Queue/11-maximal_rectangle.cpp": {
+  "hash": "704065ce22ed",
+  "output": "matrix = {{1,0,1,0,0}, {1,0,1,1,1}, {1,1,1,1,1}, {1,0,0,1,0}}\nLargest rectangle of 1s: 6\n\nmatrix = {{0}}\nLargest rectangle of 1s: 0\n\nmatrix = {{1}}\nLargest rectangle of 1s: 1"
+ },
+ "Module 09-Stacks & Queues/04-Hard/01-sliding_window_maximum.cpp": {
+  "hash": "884f85e135f6",
+  "output": "nums = {1, 3, -1, -3, 5, 3, 6, 7}, k = 3\nWindow maximums: {3, 3, 5, 5, 6, 7}\n\nnums = {1}, k = 1\nWindow maximums: {1}\n\nnums = {4, 4, 4}, k = 2\nWindow maximums: {4, 4}"
+ },
+ "Module 09-Stacks & Queues/04-Hard/02-online_stock_span.cpp": {
+  "hash": "f6e18b12142b",
+  "output": "prices: 100 80 60 70 60 75 85\nspans:  1 1 1 2 1 4 6 \n\nprices: 5 5 5\nspans:  1 2 3"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/01-longest_substring_with_uniques.cpp": {
+  "hash": "401a7ebe659c",
+  "output": "Input:  \"abcabcbb\"\nOutput: 3\n\nInput:  \"bbbbb\"\nOutput: 1\n\nInput:  \"pwwkew\"\nOutput: 3"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/02-max_consecutive_ones_III.cpp": {
+  "hash": "749654c59cae",
+  "output": "Input:  arr = [1,1,1,0,0,0,1,1,1,1,0], k = 2\nOutput: 6\n\nInput:  arr = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3\nOutput: 10\n\nInput:  arr = [0,0,0], k = 0\nOutput: 0"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/03-fruits_into_baskets.cpp": {
+  "hash": "0b40c0245392",
+  "output": "Input:  arr = [1,2,1]\nOutput: 3\n\nInput:  arr = [0,1,2,2]\nOutput: 3\n\nInput:  arr = [1,2,3,2,2]\nOutput: 4"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/04-longest_repeating_character_replacement.cpp": {
+  "hash": "0db6295f2f54",
+  "output": "Input:  s = \"ABAB\", k = 2\nOutput: 4\n\nInput:  s = \"AABABBA\", k = 1\nOutput: 4\n\nInput:  s = \"AAAA\", k = 0\nOutput: 4"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/05-binary_subarray_with_sum.cpp": {
+  "hash": "5f93b3087077",
+  "output": "Input:  arr = [1,0,1,0,1], k = 2\nOutput: 4\n\nInput:  arr = [0,0,0,0,0], k = 0\nOutput: 15\n\nInput:  arr = [1,1,1], k = 2\nOutput: 2"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/05-binary_subarray_with_sum_II.cpp": {
+  "hash": "2922d0b4d214",
+  "output": "Input:  arr = [1,0,1,0,1], k = 2\nOutput: 4\n\nInput:  arr = [0,0,0,0,0], k = 0\nOutput: 15\n\nInput:  arr = [1,1,1], k = 2\nOutput: 2"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/06-nice_subarrays.cpp": {
+  "hash": "6455fc3a7ef9",
+  "output": "Input:  arr = [1,1,2,1,1], k = 3\nOutput: 2\n\nInput:  arr = [2,4,6], k = 1\nOutput: 0\n\nInput:  arr = [2,2,2,1,2,2,1,2,2,2], k = 2\nOutput: 16"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/07-substrings_containing_all_chars.cpp": {
+  "hash": "636ae7f4aea1",
+  "output": "Input:  \"abcabc\"\nOutput: 10\n\nInput:  \"aaacb\"\nOutput: 3\n\nInput:  \"abc\"\nOutput: 1"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/08-max_points_from_cards.cpp": {
+  "hash": "46283fa03d4b",
+  "output": "Input:  arr = [1,2,3,4,5,6,1], k = 3\nOutput: 12\n\nInput:  arr = [2,2,2], k = 2\nOutput: 4\n\nInput:  arr = [9,7,7,9,7,7,9], k = 7\nOutput: 55"
+ },
+ "Module 10-Sliding Window & Two Pointers/01-Medium/08-max_points_from_cards_II.cpp": {
+  "hash": "331092e8e930",
+  "output": "Input:  arr = [1,2,3,4,5,6,1], k = 3\nOutput: 12\n\nInput:  arr = [2,2,2], k = 2\nOutput: 4\n\nInput:  arr = [9,7,7,9,7,7,9], k = 7\nOutput: 55"
+ },
+ "Module 10-Sliding Window & Two Pointers/02-Hard/01-longest_substring_with_k_uniques.cpp": {
+  "hash": "c3f766cc732e",
+  "output": "s = \"aabacbebebe\", k = 3 -> 7\ns = \"aaaa\", k = 2 -> -1\ns = \"aabaaab\", k = 2 -> 7"
+ },
+ "Module 10-Sliding Window & Two Pointers/02-Hard/02-subarrays_with_k_different_integers.cpp": {
+  "hash": "64e42bd9a580",
+  "output": "nums = [1, 2, 1, 2, 3], k = 2 -> 7\nnums = [1, 2, 1, 3, 4], k = 3 -> 3"
+ },
+ "Module 10-Sliding Window & Two Pointers/02-Hard/03-minimum_window_substring.cpp": {
+  "hash": "504f2c49c75a",
+  "output": "Input:  s = \"ADOBECODEBANC\", t = \"ABC\"\nOutput: \"BANC\"\n\nInput:  s = \"a\", t = \"a\"\nOutput: \"a\"\n\nInput:  s = \"a\", t = \"aa\"\nOutput: \"\""
+ },
+ "Module 10-Sliding Window & Two Pointers/02-Hard/04-minimum_window_subsequence.cpp": {
+  "hash": "a8cb0c5b1662",
+  "output": "Input:  s = \"abcdebdde\", t = \"bde\"\nOutput: \"bcde\"\n\nInput:  s = \"abcdebdde\", t = \"bdd\"\nOutput: \"bdd\"\n\nInput:  s = \"abc\", t = \"d\"\nOutput: \"\""
+ },
+ "Module 11-Heaps/02-Medium/01-kth_largest_number_in_array.cpp": {
+  "hash": "3361dbf2298e",
+  "output": "nums = {3, 2, 1, 5, 6, 4}, k = 2\nkth largest: 5\n\nnums = {3, 2, 3, 1, 2, 4, 5, 5, 6}, k = 4\nkth largest: 4"
+ },
+ "Module 11-Heaps/02-Medium/02-kth_smallest_number_in_array.cpp": {
+  "hash": "93b688af5530",
+  "output": "nums = {7, 10, 4, 3, 20, 15}, k = 3\nkth smallest: 7\n\nnums = {3, 2, 3, 1, 2, 4, 5, 5, 6}, k = 4\nkth smallest: 3"
+ },
+ "Module 12-Greedy Algorithms/01-Easy/01-assign_cookies.cpp": {
+  "hash": "9dc108a837a2",
+  "output": "Input:  g = [1,2,3], s = [1,1]\nOutput: 1\n\nInput:  g = [1,2], s = [1,2,3]\nOutput: 2\n\nInput:  g = [10,9,8,7], s = [5,6,7]\nOutput: 1"
+ },
+ "Module 12-Greedy Algorithms/01-Easy/02-fractional_knapsack.cpp": {
+  "hash": "0e85ccdd3fe4",
+  "output": "Input:  val = [60,100,120], wt = [10,20,30], cap = 50\nOutput: 240\n\nInput:  val = [10,20,30], wt = [5,10,15], cap = 25\nOutput: 50\n\nInput:  val = [25,20,15], wt = [18,15,10], cap = 10\nOutput: 15"
+ },
+ "Module 12-Greedy Algorithms/01-Easy/03-minimum_coins.cpp": {
+  "hash": "117243c7f22c",
+  "output": "Input:  coins = [1,2,5], amt = 11\nOutput: 3\n\nInput:  coins = [2], amt = 3\nOutput: -1\n\nInput:  coins = [1,2,5], amt = 0\nOutput: 0"
+ },
+ "Module 12-Greedy Algorithms/01-Easy/04-lemonade_change.cpp": {
+  "hash": "24460b2e0098",
+  "output": "Input:  arr = [5,5,5,10,20]\nOutput: true\n\nInput:  arr = [5,5,10,10,20]\nOutput: false\n\nInput:  arr = [5,5,5,20,20]\nOutput: false"
+ },
+ "Module 12-Greedy Algorithms/01-Easy/05-valid_paranthesis_string.cpp": {
+  "hash": "59016457a377",
+  "output": "Input:  \"()\"\nOutput: true\n\nInput:  \"(*)\"\nOutput: true\n\nInput:  \"(*))\"\nOutput: true\n\nInput:  \"((\"\nOutput: false"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/01-activity_selection.cpp": {
+  "hash": "2baf64588eed",
+  "output": "Input:  s = [1,3,0,5,8,5], f = [2,4,6,7,9,9]\nOutput: 4\n\nInput:  s = [5,1,8,0,3], f = [7,2,9,6,4]\nOutput: 4\n\nInput:  s = [1,2,3], f = [2,3,4]\nOutput: 2\n\nInput:  s = [1,2,3], f = [10,10,10]\nOutput: 1"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/02-jump_game.cpp": {
+  "hash": "1ccbd033f75a",
+  "output": "Input:  nums = [2,3,1,1,4]\nOutput: true\n\nInput:  nums = [3,2,1,0,4]\nOutput: false\n\nInput:  nums = [0]\nOutput: true\n\nInput:  nums = [1,0,1,0]\nOutput: false"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/03-jump_game_2.cpp": {
+  "hash": "3cbae9d2c8f7",
+  "output": "Input:  arr = [2,3,1,1,4]\nOutput: 2\n\nInput:  arr = [2,3,0,1,4]\nOutput: 2\n\nInput:  arr = [1,1,1,1]\nOutput: 3\n\nInput:  arr = [1,2,3]\nOutput: 2\n\nInput:  arr = [0]\nOutput: 0\n\nInput:  arr = [2,1]\nOutput: 1"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/04-minimum_platforms.cpp": {
+  "hash": "3f20ae77f0dd",
+  "output": "Input:  arr = [900,940,950,1100,1500,1800], dep = [910,1200,1120,1130,1900,2000]\nOutput: 3\n\nInput:  arr = [900,1100,1235], dep = [1000,1200,1240]\nOutput: 1\n\nInput:  arr = [1000,935,1100], dep = [1200,1240,1130]\nOutput: 3\n\nInput:  arr = [100,200,300], dep = [900,400,500]\nOutput: 3\n\nInput:  arr = [1000], dep = [1100]\nOutput: 1"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/05-job_sequencing.cpp": {
+  "hash": "e334047a1d74",
+  "output": "Input:  dead = [4,1,1,1], prof = [20,10,40,30]\nOutput: {2, 60}   (DSU variant: {2, 60} - matches)\n\nInput:  dead = [2,1,2,1,1], prof = [100,19,27,25,15]\nOutput: {2, 127}   (DSU variant: {2, 127} - matches)\n\nInput:  dead = [3,1,2,2], prof = [50,10,20,30]\nOutput: {3, 100}   (DSU variant: {3, 100} - matches)\n\nInput:  dead = [1,1,1], prof = [5,10,15]\nOutput: {1, 15}   (DSU variant: {1, 15} - matches)\n\nInput:  dead = [5,4,3,2,1], prof = [10,20,30,40,50]\nOutput: {5, 150}   (DSU variant: {5, 150} - matches)"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/06-candy.cpp": {
+  "hash": "5dc648f94154",
+  "output": "Input:  arr = [1,0,2]\nOutput: 5\n\nInput:  arr = [1,2,2]\nOutput: 4\n\nInput:  arr = [1,2,3,4,5]\nOutput: 15\n\nInput:  arr = [5,4,3,2,1]\nOutput: 15\n\nInput:  arr = [1,3,2,2,1]\nOutput: 7\n\nInput:  arr = [1]\nOutput: 1"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/07-task_scheduler.cpp": {
+  "hash": "3ef2b2561dc0",
+  "output": "Input:  tasks = [A,A,A,B,B,B], n = 2\nOutput: 8\n\nInput:  tasks = [A,A,A,B,B,B], n = 0\nOutput: 6\n\nInput:  tasks = [A,A,A,A,A,A,B,C,D,E,F,G], n = 2\nOutput: 16"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/08-lru_cache.cpp": {
+  "hash": "a6aabc2998fa",
+  "output": "Input:  LRUCache(2)\n\nInput:  put(1, 1)\nInput:  put(2, 2)\nOutput: (cache now holds {1=1, 2=2}, 1 is MRU)\n\nInput:  get(1)\nOutput: 1\n\nInput:  put(3, 3)\nOutput: (evicts key 2, the LRU)\n\nInput:  get(2)\nOutput: -1\n\nInput:  put(4, 4)\nOutput: (evicts key 1, the LRU)\n\nInput:  get(1)\nOutput: -1\n\nInput:  get(3)\nOutput: 3\n\nInput:  get(4)\nOutput: 4"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/09-insert_interval.cpp": {
+  "hash": "36e1011ed266",
+  "output": "Input:  arr = [[1,3],[6,9]], interval = [2,5]\nOutput: [[1,5],[6,9]]\n\nInput:  arr = [[1,2],[3,5],[6,7],[8,10],[12,16]], interval = [4,8]\nOutput: [[1,2],[3,10],[12,16]]\n\nInput:  arr = [], interval = [5,7]\nOutput: [[5,7]]\n\nInput:  arr = [[1,5]], interval = [2,3]\nOutput: [[1,5]]\n\nInput:  arr = [[1,5]], interval = [6,8]\nOutput: [[1,5],[6,8]]\n\nInput:  arr = [[3,5],[12,15]], interval = [6,6]\nOutput: [[3,5],[6,6],[12,15]]"
+ },
+ "Module 12-Greedy Algorithms/02-Medium/10-remove_overlapping_intervals.cpp": {
+  "hash": "3f3a9f222642",
+  "output": "Input:  [[1,2],[2,3],[3,4],[1,3]]\nOutput: 1\n\nInput:  [[1,2],[1,2],[1,2]]\nOutput: 2\n\nInput:  [[1,2],[2,3]]\nOutput: 0\n\nInput:  [[1,100],[11,22],[1,11],[2,12]]\nOutput: 2\n\nInput:  [[1,5]]\nOutput: 0"
+ },
+ "Module 13-Binary Trees/01-Traversals/01-binary_tree_representation.cpp": {
+  "hash": "36c3cbe8d44a",
+  "output": "node 1: left = 2, right = 3\nnode 2: left = 4, right = 5\nnode 4: left = -, right = -\nnode 5: left = -, right = -\nnode 3: left = -, right = 6\nnode 6: left = -, right = -"
+ },
+ "Module 13-Binary Trees/01-Traversals/02-preorder_traversal.cpp": {
+  "hash": "f1071409e9f6",
+  "output": "root = [1, null, 2, 3]\npreorder: [1, 2, 3]\n\nroot = [1, 2, 3, 4, 5, null, 6]\npreorder: [1, 2, 4, 5, 3, 6]\n\nroot = []\npreorder: []"
+ },
+ "Module 13-Binary Trees/01-Traversals/03-inorder_traversal.cpp": {
+  "hash": "d46da7164f39",
+  "output": "root = [1, null, 2, 3]\ninorder: [1, 3, 2]\n\nroot = [1, 2, 3, 4, 5, null, 6]\ninorder: [4, 2, 5, 1, 3, 6]\n\nroot = []\ninorder: []"
+ },
+ "Module 13-Binary Trees/01-Traversals/04-postorder_traversal.cpp": {
+  "hash": "ebedd98eab6e",
+  "output": "root = [1, null, 2, 3]\npostorder: [3, 2, 1]\n\nroot = [1, 2, 3, 4, 5, null, 6]\npostorder: [4, 5, 2, 6, 3, 1]\n\nroot = []\npostorder: []"
+ },
+ "Module 13-Binary Trees/01-Traversals/05-iterative_preorder_traversal.cpp": {
+  "hash": "6e02f2e4a912",
+  "output": "root = [1, null, 2, 3]\npreorder: [1, 2, 3]\n\nroot = [1, 2, 3, 4, 5, null, 6]\npreorder: [1, 2, 4, 5, 3, 6]\n\nroot = []\npreorder: []"
+ },
+ "Module 13-Binary Trees/01-Traversals/06-iterative_inorder_traversal.cpp": {
+  "hash": "9217a35911be",
+  "output": "root = [1, null, 2, 3]\ninorder: [1, 3, 2]\n\nroot = [1, 2, 3, 4, 5, null, 6]\ninorder: [4, 2, 5, 1, 3, 6]\n\nroot = []\ninorder: []"
+ },
+ "Module 13-Binary Trees/01-Traversals/07-iterative_postorder_traversal.cpp": {
+  "hash": "72bd7731bf0d",
+  "output": "root = [1, null, 2, 3]\npostorder: [3, 2, 1]\n\nroot = [1, 2, 3, 4, 5, null, 6]\npostorder: [4, 5, 2, 6, 3, 1]\n\nroot = []\npostorder: []"
+ },
+ "Module 13-Binary Trees/01-Traversals/08-level_order_traversal.cpp": {
+  "hash": "39a30837f686",
+  "output": "root = [3, 9, 20, null, null, 15, 7]\nlevel order: [[3], [9, 20], [15, 7]]\n\nroot = [1]\nlevel order: [[1]]\n\nroot = []\nlevel order: []"
+ },
+ "Module 13-Binary Trees/01-Traversals/09-morris_inorder_traversal.cpp": {
+  "hash": "9a3137a317de",
+  "output": "root = [1, 2, 3, 4, 5, null, 6]\ninorder   : [4, 2, 5, 1, 3, 6]\nrun again : [4, 2, 5, 1, 3, 6]\n\nroot = [1, null, 2, 3]\ninorder   : [1, 3, 2]\n\nroot = []\ninorder   : []"
+ },
+ "Module 13-Binary Trees/01-Traversals/10-morris_preorder_traversal.cpp": {
+  "hash": "9682d972b9d7",
+  "output": "root = [1, 2, 3, 4, 5, null, 6]\npreorder  : [1, 2, 4, 5, 3, 6]\nrun again : [1, 2, 4, 5, 3, 6]\n\nroot = [1, null, 2, 3]\npreorder  : [1, 2, 3]\n\nroot = []\npreorder  : []"
+ },
+ "Module 13-Binary Trees/02-Medium/01-max_depth_of_binary_tree.cpp": {
+  "hash": "2a7b12ff6597",
+  "output": "root = [3, 9, 20, null, null, 15, 7]\nmax depth: 3\n\nroot = [1, null, 2]\nmax depth: 2\n\nroot = []\nmax depth: 0"
+ },
+ "Module 13-Binary Trees/02-Medium/02-balanced_binary_tree.cpp": {
+  "hash": "a2c69fa30224",
+  "output": "root = [3, 9, 20, null, null, 15, 7]\nbalanced: true\n\nroot = [1, 2, 2, 3, 3, null, null, 4, 4]\nbalanced: false\n\nroot = []\nbalanced: true"
+ },
+ "Module 13-Binary Trees/02-Medium/03-diameter_of_binary_tree.cpp": {
+  "hash": "afc43f95877e",
+  "output": "root = [1, 2, 3, 4, 5]\ndiameter: 3\n\nroot = [1, 2]\ndiameter: 1\n\nroot = [1]\ndiameter: 0"
+ },
+ "Module 13-Binary Trees/02-Medium/04-max_path_sum.cpp": {
+  "hash": "4841ea088857",
+  "output": "root = [1, 2, 3]\nmax path sum: 6\n\nroot = [-10, 9, 20, null, null, 15, 7]\nmax path sum: 42\n\nroot = [-3]\nmax path sum: -3"
+ },
+ "Module 13-Binary Trees/02-Medium/05-same_tree.cpp": {
+  "hash": "f0661f92fa05",
+  "output": "p = [1, 2, 3], q = [1, 2, 3]\nsame: true\n\np = [1, 2], q = [1, null, 2]\nsame: false\n\np = [1, 2, 1], q = [1, 1, 2]\nsame: false\n\np = [], q = []\nsame: true"
+ },
+ "Module 13-Binary Trees/02-Medium/06-zigzag_level_order_traversal.cpp": {
+  "hash": "330009297e73",
+  "output": "root = [3, 9, 20, null, null, 15, 7]\nzigzag: [[3], [20, 9], [15, 7]]\n\nroot = [1]\nzigzag: [[1]]\n\nroot = []\nzigzag: []"
+ },
+ "Module 13-Binary Trees/02-Medium/07-boundary_traversal.cpp": {
+  "hash": "d6428a92ac37",
+  "output": "root = [1, 2, 3, 4, 5, null, 6]\nboundary: [1, 2, 4, 5, 6, 3]\n\nroot = [1, null, 2, 3, 4]\nboundary: [1, 3, 4, 2]\n\nroot = [1]\nboundary: [1]"
+ },
+ "Module 13-Binary Trees/02-Medium/08-bottom_view_of_binary_tree.cpp": {
+  "hash": "6c2c70447e89",
+  "output": "tree 1 (right chain under 2)\nbottom view: [2, 4, 5, 6]\n\ntree 2 (complete, 1..7)\nbottom view: [4, 2, 6, 3, 7]\n\ntree 3 (single node)\nbottom view: [1]\n\ntree 4 (empty)\nbottom view: []"
+ },
+ "Module 13-Binary Trees/02-Medium/09-top_view_of_binary_tree.cpp": {
+  "hash": "b384ccf99ebe",
+  "output": "tree 1 (right chain under 2)\ntop view: [2, 1, 3, 6]\n\ntree 2 (complete, 1..7)\ntop view: [4, 2, 1, 3, 7]\n\ntree 3 (single node)\ntop view: [1]\n\ntree 4 (empty)\ntop view: []"
+ },
+ "Module 13-Binary Trees/02-Medium/10-vertical_order_traversal.cpp": {
+  "hash": "7a5025a34cc1",
+  "output": "root = [3, 9, 20, null, null, 15, 7]\nvertical order: [[9], [3, 15], [20], [7]]\n\nroot = [1, 2, 3, null, 6, 5]\nvertical order: [[2], [1, 5, 6], [3]]\n\nroot = [1]\nvertical order: [[1]]\n\nroot = []\nvertical order: []"
+ },
+ "Module 13-Binary Trees/02-Medium/11-binary_tree_right_side_view.cpp": {
+  "hash": "0919245be89b",
+  "output": "root = [1, 2, 3, null, 5, null, 4]\nright side view: [1, 3, 4]\n\nroot = [1, 2, 3, 4]\nright side view: [1, 3, 4]\n\nroot = []\nright side view: []"
+ },
+ "Module 13-Binary Trees/02-Medium/12-symmetric_binary_tree.cpp": {
+  "hash": "24f942796105",
+  "output": "root = [1, 2, 2, 3, 4, 4, 3]\nsymmetric: true\n\nroot = [1, 2, 2, null, 3, null, 3]\nsymmetric: false\n\nroot = []\nsymmetric: true"
+ },
+ "Module 13-Binary Trees/03-Hard/01-binary_tree_paths.cpp": {
+  "hash": "d9e60d027e81",
+  "output": "root = [1, 2, 3, null, 5]\npaths: [\"1->2->5\", \"1->3\"]\n\nroot = [1]\npaths: [\"1\"]\n\nroot = []\npaths: []"
+ },
+ "Module 13-Binary Trees/03-Hard/02-lca_in_a_binary_tree.cpp": {
+  "hash": "e6594d8c1636",
+  "output": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]\np = 5, q = 1  ->  LCA 3\np = 5, q = 4  ->  LCA 5\np = 6, q = 4  ->  LCA 5\n\nroot = [1, 2]\np = 1, q = 2  ->  LCA 1"
+ },
+ "Module 13-Binary Trees/03-Hard/03-max_width_of_binary_tree.cpp": {
+  "hash": "f0915b3c4512",
+  "output": "root = [1, 3, 2, 5, 3, null, 9]\nmax width: 4\n\nroot = [1, 3, 2, 5, null, null, 9, 6, null, 7]\nmax width: 7\n\nroot = [1, 3, 2, 5]\nmax width: 2\n\nroot = []\nmax width: 0"
+ },
+ "Module 13-Binary Trees/03-Hard/04-children_sum.cpp": {
+  "hash": "8ce5141e45df",
+  "output": "root = [35, 20, 15, 15, 5, 10, 5]\nsum property: true\n\nroot = [1, 4, 3, 5]\nsum property: false\n\nroot = [10, 10]\nsum property: true\n\nroot = []\nsum property: true"
+ },
+ "Module 13-Binary Trees/03-Hard/05-all_nodes_at_distance_k.cpp": {
+  "hash": "b4791369f43f",
+  "output": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]\ntarget = 5, k = 2: [7, 4, 1]\ntarget = 5, k = 0: [5]\ntarget = 5, k = 5: []\n\nroot = [1]\ntarget = 1, k = 3: []"
+ },
+ "Module 13-Binary Trees/03-Hard/06-min_time_to_burn_tree.cpp": {
+  "hash": "376300faac9f",
+  "output": "root = [1, 5, 3, null, 4, 10, 6, 9, 2]\nstart = 3: 4 minutes\nstart = 9: 5 minutes\n\nroot = [1]\nstart = 1: 0 minutes"
+ },
+ "Module 13-Binary Trees/03-Hard/07-count_complete_tree_nodes.cpp": {
+  "hash": "e8bb5fcdbf3c",
+  "output": "root = [1, 2, 3, 4, 5, 6]\nnodes: 6\n\nroot = [1, 2, 3, 4, 5, 6, 7]\nnodes: 7\n\nroot = [1]\nnodes: 1\n\nroot = []\nnodes: 0"
+ },
+ "Module 13-Binary Trees/03-Hard/08-build_tree_from_inorder_and_preorder.cpp": {
+  "hash": "c4dedb2539c4",
+  "output": "preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]\ntree: [3, 9, 20, null, null, 15, 7]\n\npreorder = [1, 2, 3], inorder = [3, 2, 1]\ntree: [1, 2, null, 3]\n\npreorder = [-1], inorder = [-1]\ntree: [-1]"
+ },
+ "Module 13-Binary Trees/03-Hard/09-build_tree_from_inorder_and_postorder.cpp": {
+  "hash": "f040da2f8ad9",
+  "output": "inorder = [9, 3, 15, 20, 7], postorder = [9, 15, 7, 20, 3]\ntree: [3, 9, 20, null, null, 15, 7]\n\ninorder = [2, 1], postorder = [2, 1]\ntree: [1, 2]\n\ninorder = [1, 2, 3], postorder = [3, 2, 1]\ntree: [1, null, 2, null, 3]\n\ninorder = [-1], postorder = [-1]\ntree: [-1]"
+ },
+ "Module 13-Binary Trees/03-Hard/10-serialize_and_deserialize_tree.cpp": {
+  "hash": "723961010217",
+  "output": "root = [1, 2, 3, null, null, 4, 5]\nserialize  : \"1,2,3,null,null,4,5,null,null,null,null,\"\ndeserialize: [1, 2, 3, null, null, 4, 5]\nround trip : matches\n\nroot = [1]\nserialize  : \"1,null,null,\"\ndeserialize: [1]\nround trip : matches\n\nroot = []\nserialize  : \"null\"\ndeserialize: []\nround trip : matches"
+ },
+ "Module 14-Binary Search Trees/01-Concepts/01-search_in_a_bst.cpp": {
+  "hash": "f2a0e61b7343",
+  "output": "Tree (preorder): 8 3 1 6 4 7 10 14 13 \nSearch 6: found, subtree (preorder): 6 4 7 \nSearch 5: not found"
+ },
+ "Module 14-Binary Search Trees/01-Concepts/02-min_max_in_a_bst.cpp": {
+  "hash": "4814c1747509",
+  "output": "Min: 1\nMax: 14\nEmpty tree min: -1\nEmpty tree max: -1"
+ },
+ "Module 14-Binary Search Trees/02-Medium/01-find_ceil_in_bst.cpp": {
+  "hash": "b8fbbc2f74c2",
+  "output": "Ceil of 5: 6\nCeil of 8: 8\nCeil of 11: 13\nCeil of 15: -1\nCeil of 0: 1"
+ },
+ "Module 14-Binary Search Trees/02-Medium/02-find_floor_in_bst.cpp": {
+  "hash": "68afd8c55d1f",
+  "output": "Floor of 5: 4\nFloor of 8: 8\nFloor of 11: 10\nFloor of 0: -1\nFloor of 20: 14"
+ },
+ "Module 14-Binary Search Trees/02-Medium/03-insert_into_bst.cpp": {
+  "hash": "69db81db604a",
+  "output": "root = [4, 2, 7, 1, 3], val = 5\nafter insert: [4, 2, 7, 1, 3, 5]\n\nroot = [40, 20, 60, 10, 30, 50, 70], val = 25\nafter insert: [40, 20, 60, 10, 30, 50, 70, null, null, 25]\n\nroot = [], val = 5\nafter insert: [5]"
+ },
+ "Module 14-Binary Search Trees/02-Medium/04-delete_node_in_a_bst.cpp": {
+  "hash": "f22066ecd390",
+  "output": "root = [5, 3, 6, 2, 4, null, 7], key = 3\nafter delete: [5, 2, 6, null, 4, null, 7]\n\nroot = [5, 3, 6, 2, 4, null, 7], key = 0\nafter delete: [5, 3, 6, 2, 4, null, 7]\n\nroot = [5, 3, 6, 2, 4, null, 7], key = 5\nafter delete: [3, 2, 4, null, null, null, 6, null, 7]\n\nroot = [], key = 0\nafter delete: []"
+ },
+ "Module 14-Binary Search Trees/02-Medium/05-kth_smallest_in_bst.cpp": {
+  "hash": "ab0f8e9f9dab",
+  "output": "root = [3, 1, 4, null, 2]\nk = 1: 1\nk = 4: 4\n\nroot = [5, 3, 6, 2, 4, null, null, 1]\nk = 3: 3"
+ },
+ "Module 14-Binary Search Trees/02-Medium/06-validate_bst.cpp": {
+  "hash": "714b4c22ad2a",
+  "output": "root = [2, 1, 3]\nvalid BST: true\n\nroot = [5, 1, 4, null, null, 3, 6]\nvalid BST: false\n\nroot = [5, 4, 6, null, null, 3, 7]\nvalid BST: false\n\nroot = [2147483647]\nvalid BST: true"
+ },
+ "Module 14-Binary Search Trees/02-Medium/07-lca_in_a_bst.cpp": {
+  "hash": "be62f167027f",
+  "output": "root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5]\np = 2, q = 8  ->  LCA 6\np = 2, q = 4  ->  LCA 2\np = 3, q = 5  ->  LCA 4"
+ },
+ "Module 14-Binary Search Trees/02-Medium/08-bst_from_preorder_traversal.cpp": {
+  "hash": "daf1ed2af5ea",
+  "output": "preorder = [8, 5, 1, 7, 10, 12]\ntree: [8, 5, 10, 1, 7, null, 12]\n\npreorder = [1, 3]\ntree: [1, null, 3]\n\npreorder = [5]\ntree: [5]"
+ },
+ "Module 14-Binary Search Trees/02-Medium/09-inorder_successor.cpp": {
+  "hash": "1f4971deeb85",
+  "output": "root = [20, 8, 22, 4, 12, null, null, null, null, 10, 14]\nsuccessor of 8  : 10\nsuccessor of 14 : 20\nsuccessor of 22 : -1\nsuccessor of 4  : 8"
+ },
+ "Module 14-Binary Search Trees/02-Medium/10-bst_iterator.cpp": {
+  "hash": "93ada9265aa9",
+  "output": "root = [7, 3, 15, null, null, 9, 20]\nnext()    : 3\nnext()    : 7\nhasNext() : true\nnext()    : 9\nhasNext() : true\nnext()    : 15\nhasNext() : true\nnext()    : 20\nhasNext() : false\nnext() on an exhausted iterator: -1"
+ },
+ "Module 14-Binary Search Trees/02-Medium/11-two_sum_IV_input_in_bst.cpp": {
+  "hash": "5ac3a6a56fc4",
+  "output": "root = [5, 3, 6, 2, 4, null, 7]\nk = 9 : true\nk = 28: false\n\nroot = [2, 1, 3]\nk = 4 : true\n\nroot = [1]\nk = 2 : false"
+ },
+ "Module 14-Binary Search Trees/02-Medium/12-recover_binary_search_tree.cpp": {
+  "hash": "cac0b0d17a49",
+  "output": "root = [1, 3, null, null, 2]\nrecovered: [3, 1, null, null, 2]\n\nroot = [3, 1, 4, null, null, 2]\nrecovered: [2, 1, 4, null, null, 3]"
+ },
+ "Module 14-Binary Search Trees/02-Medium/13-largest_bst_subtree.cpp": {
+  "hash": "1177b2fa86ba",
+  "output": "root = [5, 2, 4, 1, 3]\nlargest BST subtree size: 3\n\nroot = [50, 30, 60, 5, 20, 45, 70, ..., 65, 80]\nlargest BST subtree size: 5\n\nroot = [1]\nlargest BST subtree size: 1"
+ },
+ "Module 15-Graphs/01-Learning/01-graph_representation.cpp": {
+  "hash": "689506d1f5db",
+  "output": "n = 5, edges = {0-1, 0-2, 1-3, 2-3, 3-4}\n\nadjacency matrix:\n0 1 1 0 0 \n1 0 0 1 0 \n1 0 0 1 0 \n0 1 1 0 1 \n0 0 0 1 0 \n\nadjacency list:\n0 -> 1 2\n1 -> 0 3\n2 -> 0 3\n3 -> 1 2 4\n4 -> 3\n\nn = 4, edges = {0-1, 0-2, 0-3}\nadjacency list:\n0 -> 1 2 3\n1 -> 0\n2 -> 0\n3 -> 0"
+ },
+ "Module 15-Graphs/01-Learning/02-bfs_traversal.cpp": {
+  "hash": "7865fd17a0d6",
+  "output": "adj = {0: [2, 3, 1], 1: [0], 2: [0, 4], 3: [0], 4: [2]}\nBFS from 0: [0, 2, 3, 1, 4]\n\nadj = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2, 4], 4: [3]}\nBFS from 0: [0, 1, 2, 3, 4]\n\nadj = {0: []}\nBFS from 0: [0]"
+ },
+ "Module 15-Graphs/01-Learning/03-dfs_traversal.cpp": {
+  "hash": "dc88b0a422e3",
+  "output": "adj = {0: [2, 3, 1], 1: [0], 2: [0, 4], 3: [0], 4: [2]}\nDFS from 0: [0, 2, 4, 3, 1]\n\nadj = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2, 4], 4: [3]}\nDFS from 0: [0, 1, 3, 2, 4]\n\nadj = {0: []}\nDFS from 0: [0]"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/01-number_of_provinces.cpp": {
+  "hash": "5838e73f8494",
+  "output": "isConnected = {{1,1,0},{1,1,0},{0,0,1}}\nprovinces: 2\n\nisConnected = {{1,0,0},{0,1,0},{0,0,1}}\nprovinces: 3\n\nisConnected = {{1,1,0,0},{1,1,1,0},{0,1,1,0},{0,0,0,1}}\nprovinces: 2"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/02-connected_components_undirected.cpp": {
+  "hash": "7fea03f7f8ef",
+  "output": "V = 5, edges = {{0,1},{2,1},{3,4}}\ncomponents: [[0, 1, 2], [3, 4]]\n\nV = 7, edges = {{0,6},{1,2},{1,4},{3,5}}\ncomponents: [[0, 6], [1, 2, 4], [3, 5]]\n\nV = 3, edges = {}\ncomponents: [[0], [1], [2]]"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/03-rotting_oranges.cpp": {
+  "hash": "d291f4f82a24",
+  "output": "grid = {{2,1,1},{1,1,0},{0,1,1}}\nminutes: 4\n\ngrid = {{2,1,1},{0,1,1},{1,0,1}}\nminutes: -1\n\ngrid = {{0,2}}\nminutes: 0"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/04-flood_fill.cpp": {
+  "hash": "bc2ffb0969ba",
+  "output": "image = {{1,1,1},{1,1,0},{1,0,1}}, sr = 1, sc = 1, color = 2\n{{2, 2, 2}, {2, 2, 0}, {2, 0, 1}}\n\nimage = {{0,0,0},{0,0,0}}, sr = 0, sc = 0, color = 0\n{{0, 0, 0}, {0, 0, 0}}\n\nimage = {{0,0,0},{0,1,1}}, sr = 1, sc = 1, color = 1\n{{0, 0, 0}, {0, 1, 1}}"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/05-undirected_graph_cycle.cpp": {
+  "hash": "a677c6ec3c6b",
+  "output": "adj = {0: [1, 2], 1: [0, 2], 2: [1, 0, 3], 3: [2]}\nhas a cycle: true\n\nadj = {0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}\nhas a cycle: false\n\nadj = {0: [1], 1: [0], 2: [3, 4], 3: [2, 4], 4: [3, 2]}\nhas a cycle: true\n\nadj = {0: []}\nhas a cycle: false"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/06-01_matrix.cpp": {
+  "hash": "ba6926c5dd51",
+  "output": "matrix = [[0,0,0],[0,1,0],[0,0,0]]\n  0 0 0 \n  0 1 0 \n  0 0 0 \n\nmatrix = [[0,0,0],[0,1,0],[1,1,1]]\n  0 0 0 \n  0 1 0 \n  1 2 1"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/07-surrounded_regions.cpp": {
+  "hash": "89215f4df025",
+  "output": "board 1 after capturing:\n  X X X X \n  X X X X \n  X X X X \n  X O X X \n\nboard 2 after capturing:\n  O X X \n  X X X \n  X X O"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/08-number_of_enclaves.cpp": {
+  "hash": "fe5269b30c67",
+  "output": "grid = [[0,0,0,0],[1,0,1,0],[0,1,1,0],[0,0,0,0]]\nenclaves: 3\n\ngrid = [[0,1,1,0],[0,0,1,0],[0,0,1,0],[0,0,0,0]]\nenclaves: 0"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/09-word_ladder.cpp": {
+  "hash": "bcb690bda4db",
+  "output": "hit -> cog, wordList = [hot, dot, dog, lot, log, cog]\nlength: 5\n\nhit -> cog, wordList = [hot, dot, dog, lot, log]\nlength: 0"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/10-word_ladder_II.cpp": {
+  "hash": "c7f24bb6f2bd",
+  "output": "hit -> cog, wordList = [hot, dot, dog, lot, log, cog]\n  hit -> hot -> dot -> dog -> cog\n  hit -> hot -> lot -> log -> cog\n\nhit -> cog, wordList = [hot, dot, dog, lot, log]\n  (none)"
+ },
+ "Module 15-Graphs/03-Topo Sort/01-topological_sort.cpp": {
+  "hash": "f7a75717aa50",
+  "output": "V = 6, adj = {0: [], 1: [], 2: [3], 3: [1], 4: [0, 1], 5: [0, 2]}\norder: 5 4 2 3 1 0 \nvalid: true\n\nV = 4, adj = {0: [], 1: [0], 2: [0], 3: [0]}\norder: 3 2 1 0 \nvalid: true"
+ },
+ "Module 15-Graphs/03-Topo Sort/02-kahns_algorithm.cpp": {
+  "hash": "f052a4553671",
+  "output": "V = 6, adj = {0: [], 1: [], 2: [3], 3: [1], 4: [0, 1], 5: [0, 2]}\norder: 4 5 0 2 3 1 \nvalid: true\n\nV = 4, adj = {0: [], 1: [0], 2: [0], 3: [0]}\norder: 1 2 3 0 \nvalid: true\n\nV = 3, adj = {0: [1], 1: [2], 2: [0]}\norder: (none - the graph has a cycle)"
+ },
+ "Module 15-Graphs/03-Topo Sort/03-cycle_detection_directed_dfs.cpp": {
+  "hash": "29521bdd45e0",
+  "output": "adj = {0: [1], 1: [2], 2: [3], 3: [1, 4], 4: []}\nhas a cycle: true\n\nadj = {0: [1], 1: [2], 2: [], 3: [2]}\nhas a cycle: false\n\nadj = {0: [0]}\nhas a cycle: true"
+ },
+ "Module 15-Graphs/03-Topo Sort/04-cycle_detection_directed_bfs.cpp": {
+  "hash": "1a763b6e492e",
+  "output": "adj = {0: [1], 1: [2], 2: [3], 3: [1, 4], 4: []}\nhas a cycle: true\n\nadj = {0: [1], 1: [2], 2: [], 3: [2]}\nhas a cycle: false\n\nadj = {0: [0]}\nhas a cycle: true"
+ },
+ "Module 15-Graphs/03-Topo Sort/05-course_schedule.cpp": {
+  "hash": "482eacb992e2",
+  "output": "n = 2, prerequisites = [[1,0]]\ncan finish: true\n\nn = 2, prerequisites = [[1,0],[0,1]]\ncan finish: false\n\nn = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]\ncan finish: true"
+ },
+ "Module 15-Graphs/03-Topo Sort/06-course_schedule_II.cpp": {
+  "hash": "e2c600b5649c",
+  "output": "n = 2, prerequisites = [[1,0]]\norder: 0 1 \n\nn = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]\norder: 0 1 2 3 \n\nn = 1, prerequisites = []\norder: 0 \n\nn = 2, prerequisites = [[1,0],[0,1]]\norder: [] (impossible)"
+ },
+ "Module 15-Graphs/03-Topo Sort/07-eventual_safe_states.cpp": {
+  "hash": "96c38aa3fa19",
+  "output": "graph = [[1,2],[2,3],[5],[0],[5],[],[]]\nsafe: 2 4 5 6 \n\ngraph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]\nsafe: 4"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/01-shortest_path_undirected_graph.cpp": {
+  "hash": "77f0d46a0c92",
+  "output": "V = 9, src = 0, dest = 6\nshortest path: 3\n\nV = 9, src = 2, dest = 2\nshortest path: 0\n\nV = 4, edges 0-1, 2-3, src = 0, dest = 3\nshortest path: -1"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/02-shortest_path_dag.cpp": {
+  "hash": "621dac7633d6",
+  "output": "V = 6, edges = [[0,1,2],[0,4,1],[4,5,4],[4,2,2],[1,2,3],[2,3,6],[5,3,1]]\ndist: 0 2 3 6 1 5 \n\nV = 4, edges = [[0,1,2],[0,2,1]]\ndist: 0 2 1 -1"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/03-dijkstras_algorithm.cpp": {
+  "hash": "f1230d6b78c0",
+  "output": "V = 3, edges 0-1 (1), 0-2 (6), 1-2 (3), src = 2\ndist: 4 3 0 \n\nV = 5, edges 0-1 (4), 0-2 (1), 2-1 (2), 1-3 (1), 2-3 (5), 3-4 (3), src = 0\ndist: 0 3 1 4 7"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/04-shortest_path_binary_matrix.cpp": {
+  "hash": "ee15612bac42",
+  "output": "grid = [[0,1],[1,0]]\nshortest path: 2\n\ngrid = [[0,0,0],[1,1,0],[1,1,0]]\nshortest path: 4\n\ngrid = [[1,0,0],[1,1,0],[1,1,0]]\nshortest path: -1\n\ngrid = [[0]]\nshortest path: 1"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/05-path_with_min_effort.cpp": {
+  "hash": "c9d653ca0689",
+  "output": "ht = [[1,2,2],[3,8,2],[5,3,5]]\nminimum effort: 2\n\nht = [[1,2,3],[3,8,4],[5,3,5]]\nminimum effort: 1\n\nht = [[1,2,1,1,1],[1,2,1,2,1],[1,2,1,2,1],[1,2,1,2,1],[1,1,1,2,1]]\nminimum effort: 0"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/06-cheapest_flights_with_k_stops.cpp": {
+  "hash": "147247ac270b",
+  "output": "n = 4, src = 0, dst = 3, k = 1\ncheapest price: 700\n\nn = 3, src = 0, dst = 2, k = 1\ncheapest price: 200\n\nn = 3, src = 0, dst = 2, k = 0\ncheapest price: 500"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/07-network_delay_time.cpp": {
+  "hash": "3d48305de4fe",
+  "output": "times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2\ndelay: 2\n\ntimes = [[1,2,1]], n = 2, k = 1\ndelay: 1\n\ntimes = [[1,2,1]], n = 2, k = 2\ndelay: -1\n\ntimes = [[1,2,4],[1,3,1],[3,2,2],[2,4,1],[3,4,5]], n = 4, k = 1\ndelay: 4"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/10-bellman_ford_algorithm.cpp": {
+  "hash": "cd70ea2211e1",
+  "output": "V = 5, edges = [[1,3,2],[4,3,-1],[2,4,1],[1,2,1],[0,1,5]], src = 0\ndist: 0 5 6 6 7 \n\nV = 4, edges = [[0,1,4],[1,2,-6],[2,3,5],[3,1,-2]], src = 0\ndist: -1 \n\nV = 3, edges = [[0,1,3]], src = 0\ndist: 0 3 100000000"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/11-floyd_warshall_algorithm.cpp": {
+  "hash": "24fc93473f5f",
+  "output": "dist = [[0,-1,2],[1,0,INF],[3,1,0]]\n0 -1 2 \n1 0 3 \n2 1 0 \n\ndist = [[0,4,INF,5,INF],[INF,0,1,INF,6],[2,INF,0,3,INF],[INF,INF,1,0,2],[1,INF,INF,4,0]]\n0 4 5 5 7 \n3 0 1 4 6 \n2 6 0 3 5 \n3 7 1 0 2 \n1 5 5 4 0 \n\ndist = [[0,2],[INF,0]]\n0 2 \nINF 0 \n\ndist = [[0,1,INF],[INF,0,-1],[-1,INF,0]]\nnegative cycle: yes"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/01-mst_prims_algorithm.cpp": {
+  "hash": "4cce96d58cba",
+  "output": "V = 5, edges = [[0,1,2],[0,3,6],[1,2,3],[1,3,8],[1,4,5],[2,4,7],[3,4,9]]\nMST weight: 16\n\nV = 3, edges = [[0,1,5],[1,2,3],[0,2,1]]\nMST weight: 4\n\nV = 2, edges = [[0,1,5]]\nMST weight: 5"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/02-disjoint_set_union_by_rank.cpp": {
+  "hash": "9d2fb80ba816",
+  "output": "after union(1,2), union(3,4), union(4,5):\nfind(2) = 1, find(5) = 3\n2 and 5 connected: no\n\nafter union(2,5):\nfind(2) = 1, find(4) = 1\n2 and 4 connected: yes\n\nafter union(1,4): find(1) = 1, find(5) = 1"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/03-disjoint_set_union_by_size.cpp": {
+  "hash": "dbc921613b9f",
+  "output": "after union(1,2), union(3,4), union(4,5):\nfind(2) = 1, find(5) = 3\n2 and 5 connected: no\nsetSize(2) = 2, setSize(5) = 3\n\nafter union(2,5):\nfind(2) = 3, find(4) = 3\n2 and 4 connected: yes\nsetSize(1) = 5\n\nafter union(1,4): setSize(1) = 5"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/04-kruskals_algorithm.cpp": {
+  "hash": "e638cfa3a788",
+  "output": "V = 5, edges = [[0,1,2],[0,2,4],[0,3,6],[1,2,3],[1,3,8],[1,4,5],[2,4,7],[3,4,9]]\nMST weight: 16\n\nV = 3, edges = [[0,1,5],[1,2,3],[0,2,1]]\nMST weight: 4\n\nV = 2, edges = [[0,1,5]]\nMST weight: 5"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/05-ops_to_make_network_connected.cpp": {
+  "hash": "977522cea63d",
+  "output": "n = 4, con = [[0,1],[0,2],[1,2]]\noperations: 1\n\nn = 6, con = [[0,1],[0,2],[0,3],[1,2],[1,3]]\noperations: 2\n\nn = 6, con = [[0,1],[0,2],[0,3],[1,2]]\noperations: -1"
+ },
+ "Module 16-Dynamic Programming/01-1D DP/01-climbing_stairs.cpp": {
+  "hash": "759c52b934a5",
+  "output": "n = 2: memo = 2, tab = 2, optimized = 2\nn = 3: memo = 3, tab = 3, optimized = 3\nn = 5: memo = 8, tab = 8, optimized = 8\nn = 45: memo = 1836311903, tab = 1836311903, optimized = 1836311903"
+ },
+ "Module 16-Dynamic Programming/01-1D DP/04-house_robber.cpp": {
+  "hash": "227f330fa1c4",
+  "output": "nums = [1,2,3,1]: memo = 4, tab = 4, optimized = 4\nnums = [2,7,9,3,1]: memo = 12, tab = 12, optimized = 12\nnums = [2,1,1,2]: memo = 4, tab = 4, optimized = 4\nnums = [5]: memo = 5, tab = 5, optimized = 5"
+ },
+ "Module 16-Dynamic Programming/01-1D DP/05-house_robber_II.cpp": {
+  "hash": "db16342bc50d",
+  "output": "nums = [2,3,2]: memo = 3, tab = 3, optimized = 3\nnums = [1,2,3,1]: memo = 4, tab = 4, optimized = 4\nnums = [2,7,9,3,1]: memo = 11, tab = 11, optimized = 11\nnums = [200,3,140,20,10]: memo = 340, tab = 340, optimized = 340\nnums = [5]: memo = 5, tab = 5, optimized = 5"
+ }
+}

@@ -1,0 +1,86 @@
+---
+// Every slide is in the HTML. The script only shows one at a time, so nothing is lost without it.
+import type { DryRun } from '../../scripts/parse.ts';
+import { inline } from '../lib/inline.ts';
+import Blocks from './Blocks.astro';
+interface Props { run: DryRun; file: string; n: number; total: number }
+const { run, file, n, total } = Astro.props;
+const count = run.slides.length;
+---
+<article class="run">
+  {run.title && <h3>{total > 1 && <span class="soft">Trace {n}</span>} <span set:html={inline(run.title, file)} /></h3>}
+  {count > 0 && (
+    <dry-run class="deck" data-count={count}>
+      {count > 1 && (
+        <div class="bar">
+          <button type="button" data-go="-1" aria-label="Previous slide">←</button>
+          <button type="button" data-go="1" aria-label="Next slide">→</button>
+          <div class="ticks">
+            {run.slides.map((s, i) => <button type="button" data-to={i} class={s.kind} title={s.title} aria-label={`Slide ${i + 1}: ${s.title}`} />)}
+          </div>
+          <span class="pos" data-pos>1 / {count}</span>
+          <button type="button" class="wide" data-all aria-pressed="false">Show all</button>
+        </div>
+      )}
+      <div class="slides">
+        {run.slides.map((s) => (
+          <section class:list={['slide', s.kind]}>
+            <h4 set:html={inline(s.title, file)} />
+            <Blocks blocks={s.blocks} file={file} />
+          </section>
+        ))}
+      </div>
+    </dry-run>
+  )}
+  {run.after.map((a) => (
+    <div class="after">
+      <h3>{a.title}</h3>
+      <Blocks blocks={a.blocks} file={file} />
+    </div>
+  ))}
+</article>
+<script>
+  class Deck extends HTMLElement {
+    i = 0;
+    all = false;
+    connectedCallback() {
+      if (Number(this.dataset.count) < 2) return;
+      this.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest('button');
+        if (!b) return;
+        if (b.dataset.go) this.to(this.i + Number(b.dataset.go));
+        else if (b.dataset.to) this.to(Number(b.dataset.to));
+        else if ('all' in b.dataset) this.toggle(b);
+      });
+      this.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        // a wide trace scrolls sideways with the same keys
+        if ((e.target as HTMLElement).tagName === 'PRE') return;
+        this.to(this.i + (e.key === 'ArrowRight' ? 1 : -1));
+      });
+      this.classList.add('ready');
+      this.to(0);
+    }
+    toggle(b: HTMLButtonElement) {
+      this.all = !this.all;
+      this.classList.toggle('all', this.all);
+      b.setAttribute('aria-pressed', String(this.all));
+      b.textContent = this.all ? 'One at a time' : 'Show all';
+      this.to(this.i);
+    }
+    to(i: number) {
+      const slides = this.querySelectorAll('.slide');
+      this.i = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, k) => s.classList.toggle('on', k === this.i));
+      this.querySelectorAll('.ticks button').forEach((t, k) => {
+        t.classList.toggle('past', k < this.i);
+        t.toggleAttribute('aria-current', k === this.i);
+      });
+      this.querySelector('[data-pos]')!.textContent = `${this.i + 1} / ${slides.length}`;
+      this.querySelector<HTMLButtonElement>('[data-go="-1"]')!.disabled = this.i === 0;
+      this.querySelector<HTMLButtonElement>('[data-go="1"]')!.disabled = this.i === slides.length - 1;
+      if (this.all) slides[this.i].scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (!customElements.get('dry-run')) customElements.define('dry-run', Deck);
+</script>

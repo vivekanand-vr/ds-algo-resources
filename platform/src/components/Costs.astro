@@ -1,0 +1,4 @@
+---
+interface Props { costs: [string, string][] }
+---
+<dl class="ops">{Astro.props.costs.map(([op, cost]) => <div><dt>{op}</dt><dd>{cost}</dd></div>)}</dl>

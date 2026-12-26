@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { type Args, type Frame, type Input, lineOf, parseInput, type Tone } from '../viz/core.ts';
+import { type Args, type Example, examplesOf, type Frame, type Input, lineOf, parseInput, type Tone } from '../viz/core.ts';
 import { vizById } from '../viz/index.ts';
 import { tonesIn, Views } from './views.tsx';
 
@@ -18,6 +18,33 @@ const readAll = (inputs: Input[], raw: Record<string, string>) => {
   }
   return { args };
 };
+
+/** The whole run in writing: one row per step, one column per variable. */
+function Trace({ frames, at, go }: { frames: Frame[]; at: number; go: (i: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const names = useMemo(() => [...new Set(frames.flatMap((f) => Object.keys(f.vars ?? {})))], [frames]);
+  return (
+    <details className="trace" onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>Dry run table, {frames.length} steps</summary>
+      {open && (
+        <div className="trace-in" tabIndex={0}>
+          <table>
+            <thead><tr><th>Step</th>{names.map((n) => <th key={n}>{n}</th>)}<th>What happens</th></tr></thead>
+            <tbody>
+              {frames.map((f, i) => (
+                <tr key={i} className={i === at ? 'on' : undefined}>
+                  <td><button type="button" onClick={() => go(i)} aria-label={`Show step ${i + 1}`} aria-current={i === at ? 'step' : undefined}>{i + 1}</button></td>
+                  {names.map((n) => <td key={n} className="val">{f.vars?.[n] === undefined ? '' : String(f.vars[n])}</td>)}
+                  <td>{f.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </details>
+  );
+}
 
 export default function Player({ id, code, hero }: Props) {
   const viz = vizById(id);
@@ -82,6 +109,13 @@ export default function Player({ id, code, hero }: Props) {
     setAt(0);
     setPlaying(false);
   };
+  const examples = useMemo(() => examplesOf(viz), [viz]);
+  const load = (e: Example) => {
+    const next = { ...initial, ...e.set };
+    setRaw(next);
+    run(next);
+  };
+  const isOn = (e: Example) => viz.inputs.every((i) => raw[i.key] === (e.set[i.key] ?? i.value));
   const changed = viz.inputs.some((i) => raw[i.key] !== i.value);
 
   return (
@@ -98,6 +132,12 @@ export default function Player({ id, code, hero }: Props) {
           {changed && <button type="button" onClick={() => (setRaw(initial), run(initial))}>Reset</button>}
           {error && <p className="error" role="alert">{error}</p>}
         </form>
+      )}
+      {!hero && examples.length > 0 && (
+        <div className="examples" role="group" aria-label="Dry run examples">
+          <span>Dry runs</span>
+          {examples.map((e) => <button type="button" key={e.label} aria-pressed={isOn(e)} onClick={() => load(e)}>{e.label}</button>)}
+        </div>
       )}
       <div className="controls">
         <button type="button" className="play solid" onClick={() => (at >= last ? (setAt(0), setPlaying(true)) : setPlaying(!playing))}>{playing ? 'Pause' : at >= last ? 'Replay' : 'Play'}</button>
@@ -126,6 +166,7 @@ export default function Player({ id, code, hero }: Props) {
         )}
       </div>
       {!hero && <div className="legend">{tones.map((t) => <span key={t}><i className={t} />{MEANING[t]}</span>)}</div>}
+      {!hero && <Trace frames={frames} at={at} go={go} />}
     </div>
   );
 }

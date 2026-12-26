@@ -1,8 +1,6 @@
-import { type Args, cells, Rec, span, type Tones, type View, type Viz } from './core.ts';
+import { type Args, Rec, row, span, type Tones, type View, type Viz } from './core.ts';
 
 const A = 'Module 03-Arrays/';
-const B = 'Module 04-Binary Search/01-BS on 1D Arrays/';
-const row = (a: (number | string)[], tones: Tones = {}, ptr?: Record<string, number>, range?: [number, number]): View => ({ k: 'array', cells: cells(a), tones, ptr, range });
 
 const twoSum = ({ arr, k }: Args) => {
   const r = new Rec();
@@ -86,58 +84,6 @@ const majority = ({ arr }: Args) => {
   return r.frames;
 };
 
-const binarySearch = ({ arr, target }: Args) => {
-  const r = new Rec();
-  const a: number[] = arr;
-  let l = 0;
-  let h = a.length - 1;
-  const live = (extra: Tones = {}): Tones => ({ ...span(0, l - 1, 'dim'), ...span(h + 1, a.length - 1, 'dim'), ...extra });
-  r.add('int left = 0, right = n - 1', `The array is sorted. Look for ${target} between both ends.`, [row(a, {}, { left: l, right: h }, [l, h])], { left: l, right: h, target });
-  while (l <= h) {
-    const mid = l + Math.floor((h - l) / 2);
-    const ptr = { left: l, mid, right: h };
-    r.add('int mid = left', `The middle of ${l}..${h} is index ${mid}, which holds ${a[mid]}.`, [row(a, live({ [mid]: 'active' }), ptr, [l, h])], { left: l, right: h, mid, target });
-    if (a[mid] === target) {
-      r.add('return mid', `Found ${target} at index ${mid}.`, [row(a, live({ [mid]: 'done' }), { mid })], { mid });
-      return r.frames;
-    }
-    const right = a[mid] < target;
-    const old = a[mid];
-    if (right) l = mid + 1;
-    else h = mid - 1;
-    r.add(right ? 'left = mid + 1' : 'right = mid - 1', right ? `${old} < ${target}: the answer can only be to the right. Drop the left half.` : `${old} > ${target}: the answer can only be to the left. Drop the right half.`, [row(a, live(), l <= h ? { left: l, right: h } : undefined, l <= h ? [l, h] : undefined)], { left: l, right: h, target });
-  }
-  r.add('return -1', `left passed right, so nothing is left to search. ${target} is not here.`, [row(a, span(0, a.length - 1, 'dim'))], { left: l, right: h });
-  return r.frames;
-};
-
-const rotated = ({ arr, x }: Args) => {
-  const r = new Rec();
-  const a: number[] = arr;
-  let l = 0;
-  let h = a.length - 1;
-  const live = (extra: Tones = {}): Tones => ({ ...span(0, l - 1, 'dim'), ...span(h + 1, a.length - 1, 'dim'), ...extra });
-  r.add('int low = 0, high = n - 1', `Two sorted runs joined together. Look for ${x}.`, [row(a, {}, { low: l, high: h }, [l, h])], { low: l, high: h, x });
-  while (l <= h) {
-    const m = l + Math.floor((h - l) / 2);
-    r.add('int mid = low', `mid = ${m}, holding ${a[m]}.`, [row(a, live({ [m]: 'active' }), { low: l, mid: m, high: h }, [l, h])], { low: l, mid: m, high: h, x });
-    if (a[m] === x) {
-      r.add('return mid', `Found ${x} at index ${m}.`, [row(a, live({ [m]: 'done' }), { mid: m })], { mid: m });
-      return r.frames;
-    }
-    const leftSorted = a[m] >= a[l];
-    const half: [number, number] = leftSorted ? [l, m] : [m, h];
-    const inside = a[half[0]] <= x && x <= a[half[1]];
-    r.add(leftSorted ? 'else if (arr[mid] >= arr[low])' : 'if (arr[mid] <= x && arr[high] >= x)', `Indices ${half[0]}..${half[1]} are the sorted half. Is ${x} between ${a[half[0]]} and ${a[half[1]]}? ${inside ? 'Yes.' : 'No.'}`, [row(a, live({ ...span(half[0], half[1], 'mark'), [m]: 'active' }), { low: l, mid: m, high: h }, half)], { low: l, mid: m, high: h, x });
-    const goLeft = leftSorted ? inside : !inside;
-    if (goLeft) h = m - 1;
-    else l = m + 1;
-    r.add(goLeft ? (leftSorted ? 'high = mid - 1' : 'high = mid - 1@2') : leftSorted ? 'low = mid + 1' : 'low = mid + 1@2', `Keep the ${goLeft ? 'left' : 'right'} side.`, [row(a, live(), l <= h ? { low: l, high: h } : undefined, l <= h ? [l, h] : undefined)], { low: l, high: h, x });
-  }
-  r.add('return -1', `The range is empty. ${x} is not in the array.`, [row(a, span(0, a.length - 1, 'dim'))]);
-  return r.frames;
-};
-
 const longestUnique = ({ s }: Args) => {
   const r = new Rec();
   const ch = [...(s as string)];
@@ -163,7 +109,7 @@ const longestUnique = ({ s }: Args) => {
     r.add('c = max(c, r - l + 1)', len > c ? `The window has length ${len}, a new best.` : `The window has length ${len}. The best is still ${c}.`, [row(ch, win(len > c ? span(l, q, 'done') : {}), { l, r: q }, [l, q]), map()], { l, r: q, c: Math.max(c, len) });
     c = Math.max(c, len);
   }
-  r.add('return c', `The longest stretch without repeats is "${ch.slice(best[0], best[1] + 1).join('')}", length ${c}.`, [row(ch, span(best[0], best[1], 'done'), undefined, best)], { c });
+  r.add('return c', `The longest stretch without repeats is "${ch.slice(best[0], best[1] + 1).join('')}", length ${c}.`, [row(ch, span(best[0], best[1], 'done'), undefined, best)], { c, ans: c });
   return r.frames;
 };
 
@@ -181,54 +127,17 @@ const jumpGame = ({ arr }: Args) => {
       r.add('t = i;', `So index ${i} is good too. Now it is enough to reach ${i}.`, [row(arr, { [i]: 'done' }, { t })], { i, t });
     }
   }
-  r.add('return t == 0', t === 0 ? 't reached index 0, so the start can reach the end: true.' : `t stopped at index ${t}. The start cannot get there: false.`, [row(arr, { [t]: t === 0 ? 'done' : 'mark', ...(t ? { 0: 'change' } : {}) }, { t })], { t });
+  r.add('return t == 0', t === 0 ? 't reached index 0, so the start can reach the end: true.' : `t stopped at index ${t}. The start cannot get there: false.`, [row(arr, { [t]: t === 0 ? 'done' : 'mark', ...(t ? { 0: 'change' } : {}) }, { t })], { t, ans: t === 0 });
   return r.frames;
 };
 
-const lps = ({ s }: Args) => {
-  const r = new Rec();
-  const c = [...(s as string)];
-  const n = c.length;
-  const table: (number | string)[] = Array(n).fill('');
-  table[0] = 0;
-  let len = 0;
-  let i = 1;
-  const views = (tones: Tones, lt: Tones = {}): View[] => [row(c, tones, { len, ...(i < n ? { i } : {}) }), { k: 'array', label: 'lps', cells: cells(table), tones: lt, index: false }];
-  r.add('int len = 0', 'lps[i] is the length of the longest prefix that is also a suffix of s[0..i].', views({}), { len, i });
-  while (i < n) {
-    const eq = c[i] === c[len];
-    r.add('if (s[i] == s[len])', `Compare s[${i}] = '${c[i]}' with s[${len}] = '${c[len]}': ${eq ? 'equal' : 'different'}.`, views({ ...span(0, len - 1, 'mark'), ...span(i - len, i - 1, 'mark'), [len]: 'compare', [i]: 'active' }), { len, i });
-    if (eq) {
-      table[i] = ++len;
-      r.add('lps[i] = ++len', `The matched prefix grows to length ${len}.`, views({ ...span(0, len - 1, 'mark'), [i]: 'change' }, { [i]: 'change' }), { len, i });
-      i++;
-    } else if (len > 0) {
-      const old = len;
-      len = table[len - 1] as number;
-      r.add('len = lps[len - 1]', `Fall back from ${old} to lps[${old - 1}] = ${len}. i does not move.`, views({ [i]: 'active' }, { [old - 1]: 'compare' }), { len, i });
-    } else {
-      table[i] = 0;
-      r.add('lps[i] = 0', 'No prefix ends here, so write 0.', views({ [i]: 'change' }, { [i]: 'change' }), { len, i });
-      i++;
-    }
-  }
-  const ans = table[n - 1] as number;
-  r.add('return s.substr(0, lps[n - 1])', ans ? `The last entry is ${ans}, so the longest happy prefix is "${c.slice(0, ans).join('')}".` : 'The last entry is 0, so there is no happy prefix.', [row(c, { ...span(n - ans, n - 1, 'mark'), ...span(0, ans - 1, 'done') }), { k: 'array', label: 'lps', cells: cells(table), tones: { [n - 1]: 'done' }, index: false }]);
-  return r.frames;
-};
-
-const isRotated = ({ arr }: Args) =>
-  arr.filter((v: number, i: number) => v >= arr[(i + 1) % arr.length]).length <= 1 ? null : 'Rotated array: use distinct values in ascending order, rotated at one point.';
-const inOrder = ({ arr }: Args) => (arr.every((v: number, i: number) => !i || arr[i - 1] <= v) ? null : 'Array: binary search needs the values in ascending order.');
+const eg = (...list: [string, string][]) => list.map(([label, arr]) => ({ label, set: { arr } }));
 
 export default [
-  { id: 'two-sum', title: 'Two sum', group: 'Arrays', blurb: 'Look up the missing half in a hash map', file: A + '02-Medium/01-two_sum.cpp', fns: ['vector<int> twoSum'], build: twoSum, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '3, 8, 11, 2, 15, 7', min: 2, max: 10 }, { key: 'k', label: 'Target', kind: 'int', value: '9', min: -198, max: 198 }] },
-  { id: 'move-zeros', title: 'Move zeros', group: 'Arrays', blurb: 'Two pointers that compact in place', file: A + '01-Easy/04-move_zeros.cpp', fns: ['void moveZeroes'], build: moveZeros, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '0, 1, 0, 3, 12, 0, 5', min: 1, max: 12 }] },
-  { id: 'kadane', title: "Kadane's algorithm", group: 'Arrays', blurb: 'Extend the subarray or start again', file: A + '02-Medium/04-max_subarray_sum.cpp', fns: ['int maxSubArray'], build: kadane, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '-2, 1, -3, 4, -1, 2, 1, -5, 4', min: 1, max: 12 }] },
-  { id: 'majority-element', title: 'Boyer-Moore voting', group: 'Arrays', blurb: 'Votes cancel until the majority is left', file: A + '02-Medium/03-majority_element.cpp', fns: ['int majorityElement'], build: majority, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '2, 2, 1, 1, 2, 3, 2', min: 1, max: 12 }] },
-  { id: 'binary-search', title: 'Binary search', group: 'Searching', blurb: 'Halve the range on every step', file: B + '01-binary_search.cpp', fns: ['int binarySearch'], check: inOrder, build: binarySearch, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '2, 5, 8, 12, 16, 23, 38, 56, 72, 91', min: 1, max: 12 }, { key: 'target', label: 'Target', kind: 'int', value: '23', min: -99, max: 99 }] },
-  { id: 'rotated-search', title: 'Search in a rotated array', group: 'Searching', blurb: 'One half is always sorted', file: B + '09-search_in_rotated_sorted.cpp', fns: ['int search'], check: isRotated, build: rotated, inputs: [{ key: 'arr', label: 'Rotated array', kind: 'ints', value: '4, 5, 6, 7, 0, 1, 2', min: 1, max: 12 }, { key: 'x', label: 'Target', kind: 'int', value: '0', min: -99, max: 99 }] },
-  { id: 'longest-unique', title: 'Sliding window', group: 'Strings and windows', blurb: 'Longest substring without repeats', file: 'Module 10-Sliding Window & Two Pointers/01-Medium/01-longest_substring_with_uniques.cpp', fns: ['int lengthOfLongestSubstring'], build: longestUnique, inputs: [{ key: 's', label: 'Text', kind: 'text', value: 'abcabcbb', max: 14 }] },
-  { id: 'lps', title: 'KMP prefix table', group: 'Strings and windows', blurb: 'Longest prefix that is also a suffix', file: 'Module 05-Strings/03-Hard/06-longest_happy_prefix.cpp', fns: ['string longestPrefix(string s)'], build: lps, inputs: [{ key: 's', label: 'Text', kind: 'text', value: 'ababcabab', max: 14 }] },
-  { id: 'jump-game', title: 'Jump game', group: 'Greedy', blurb: 'Pull the goal back towards the start', file: 'Module 12-Greedy Algorithms/02-Medium/02-jump_game.cpp', fns: ['bool canJump'], build: jumpGame, inputs: [{ key: 'arr', label: 'Jump lengths', kind: 'ints', value: '2, 3, 1, 1, 4', min: 1, max: 12, range: [0, 12] }] },
+  { id: 'two-sum', title: 'Two sum', group: 'Arrays', blurb: 'Look up the missing half in a hash map', file: A + '02-Medium/01-two_sum.cpp', fns: ['vector<int> twoSum'], build: twoSum, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '3, 8, 11, 2, 15, 7', min: 2, max: 10 }, { key: 'k', label: 'Target', kind: 'int', value: '9', min: -198, max: 198 }], examples: [['Pair at the end', '1, 4, 6, 2, 9', '11'], ['First two values', '2, 7, 11, 15', '9'], ['Same value twice', '3, 5, 3', '6'], ['Negative values', '-3, 4, 3, 90', '0'], ['No pair', '1, 2, 3', '50']].map(([label, arr, k]) => ({ label, set: { arr, k } })) },
+  { id: 'move-zeros', title: 'Move zeros', group: 'Arrays', blurb: 'Two pointers that compact in place', file: A + '01-Easy/04-move_zeros.cpp', fns: ['void moveZeroes'], build: moveZeros, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '0, 1, 0, 3, 12, 0, 5', min: 1, max: 12 }], examples: eg(['No zeros', '1, 2, 3'], ['Only zeros', '0, 0, 0, 0'], ['Zeros at the front', '0, 0, 1, 2'], ['Zeros at the end', '1, 2, 0, 0'], ['Alternating', '1, 0, 2, 0, 3, 0']) },
+  { id: 'kadane', title: "Kadane's algorithm", group: 'Arrays', blurb: 'Extend the subarray or start again', file: A + '02-Medium/04-max_subarray_sum.cpp', fns: ['int maxSubArray'], build: kadane, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '-2, 1, -3, 4, -1, 2, 1, -5, 4', min: 1, max: 12 }], examples: eg(['All negative', '-3, -1, -4, -2'], ['All positive', '1, 2, 3, 4'], ['Dip worth crossing', '5, 4, -1, 7, 8'], ['Dip too deep', '4, -9, 3, 2'], ['Single value', '-7']) },
+  { id: 'majority-element', title: 'Boyer-Moore voting', group: 'Arrays', blurb: 'Votes cancel until the majority is left', file: A + '02-Medium/03-majority_element.cpp', fns: ['int majorityElement'], build: majority, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '2, 2, 1, 1, 2, 3, 2', min: 1, max: 12 }], examples: eg(['Candidate changes', '1, 1, 2, 2, 2'], ['All the same', '4, 4, 4'], ['Alternating', '3, 5, 3, 5, 3'], ['Majority comes late', '1, 2, 7, 7, 7'], ['No majority', '1, 2, 3']) },
+  { id: 'longest-unique', title: 'Sliding window', group: 'Strings and windows', blurb: 'Longest substring without repeats', file: 'Module 10-Sliding Window & Two Pointers/01-Medium/01-longest_substring_with_uniques.cpp', fns: ['int lengthOfLongestSubstring'], build: longestUnique, inputs: [{ key: 's', label: 'Text', kind: 'text', value: 'abcabcbb', max: 14 }], examples: [['All the same', 'bbbbb'], ['Repeat far back', 'pwwkew'], ['No repeats', 'abcdef'], ['One character', 'z']].map(([label, s]) => ({ label, set: { s } })) },
+  { id: 'jump-game', title: 'Jump game', group: 'Greedy', blurb: 'Pull the goal back towards the start', file: 'Module 12-Greedy Algorithms/02-Medium/02-jump_game.cpp', fns: ['bool canJump'], build: jumpGame, inputs: [{ key: 'arr', label: 'Jump lengths', kind: 'ints', value: '2, 3, 1, 1, 4', min: 1, max: 12, range: [0, 12] }], examples: eg(['Stuck on a zero', '3, 2, 1, 0, 4'], ['One index', '0'], ['Zero jumped over', '2, 0, 0, 1'], ['Starts with zero', '0, 1']) },
 ] satisfies Viz[];

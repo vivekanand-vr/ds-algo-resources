@@ -368,32 +368,34 @@ const queens = ({ n }: Args) => {
   const r = new Rec();
   const at: number[] = [];
   let found = 0;
+  let skipped = 0;
+  // the full search can take thousands of steps: past this many frames they are counted, not shown
+  const add = (...a: Parameters<Rec['add']>) => (r.frames.length < 560 ? r.add(...a) : skipped++);
   const board = () => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (at[i] === j ? '♛' : '')));
   const base = () => Object.fromEntries(at.map((c, i) => [`${i},${c}`, 'mark'])) as Tones;
   const view = (extra: Tones = {}): View[] => [{ k: 'grid', rows: board(), tones: { ...base(), ...extra }, rowHead: [...Array(n).keys()], colHead: [...Array(n).keys()] }];
-  r.add('void solve', `Place one queen per row on a ${n} × ${n} board so that none attack each other.`, view(), { row: 0, found });
-  // stops at the first solution: the full search repeats the same moves many times
-  const go = (row: number): boolean => {
+  add('void solve', `Place one queen per row on a ${n} × ${n} board so that none attack each other. Every arrangement is searched.`, view(), { row: 0, found });
+  const go = (row: number) => {
     if (row === n) {
       found++;
-      r.add('ans.push_back(convert(board))', 'Every row has a queen: a solution. The program goes on to find the others the same way.', view(Object.fromEntries(at.map((c, i) => [`${i},${c}`, 'done'])) as Tones), { row, found });
-      return true;
+      add('ans.push_back(convert(board))', `Every row has a queen: solution ${found}. Keep searching for more.`, view(Object.fromEntries(at.map((c, i) => [`${i},${c}`, 'done'])) as Tones), { row, found });
+      return;
     }
     for (let col = 0; col < n; col++) {
       const foe = at.findIndex((c, i) => c === col || Math.abs(c - col) === row - i);
       if (foe >= 0) {
-        r.add('if (isSafe(board, row, col, n))', `(${row}, ${col}) is attacked by the queen at (${foe}, ${at[foe]}).`, view({ [`${row},${col}`]: 'change', [`${foe},${at[foe]}`]: 'compare' }), { row, col, found });
+        add('if (isSafe(board, row, col, n))', `(${row}, ${col}) is attacked by the queen at (${foe}, ${at[foe]}).`, view({ [`${row},${col}`]: 'change', [`${foe},${at[foe]}`]: 'compare' }), { row, col, found });
         continue;
       }
       at.push(col);
-      r.add("board[row][col] = 'Q'", `(${row}, ${col}) is safe. Place a queen and move to row ${row + 1}.`, view({ [`${row},${col}`]: 'active' }), { row, col, found });
-      if (go(row + 1)) return true;
+      add("board[row][col] = 'Q'", `(${row}, ${col}) is safe. Place a queen and move to row ${row + 1}.`, view({ [`${row},${col}`]: 'active' }), { row, col, found });
+      go(row + 1);
       at.pop();
-      r.add("board[row][col] = '.'", `Row ${row + 1} has no safe square. Take the queen at (${row}, ${col}) back and try further right.`, view({ [`${row},${col}`]: 'change' }), { row, col, found });
+      add("board[row][col] = '.'", `Back from row ${row + 1}. Take the queen at (${row}, ${col}) away and try further right.`, view({ [`${row},${col}`]: 'change' }), { row, col, found });
     }
-    return false;
   };
-  if (!go(0)) r.add('for (int col = 0; col < n; col++)', `Every option is used up: a ${n} × ${n} board has no solution.`, view(), { found });
+  go(0);
+  r.add('void solve', `Every option is tried: ${found ? `${found} solution${found > 1 ? 's' : ''}` : 'no solution'} on a ${n} × ${n} board.${skipped ? ` (${skipped} more steps not shown)` : ''}`, view(), { found, ans: found });
   return r.frames;
 };
 
@@ -435,6 +437,6 @@ export default [
   { id: 'kruskal', title: "Kruskal's algorithm", group: 'Graphs', blurb: 'Cheapest edges first, no cycles', file: G + '05-MST & Disjoint Sets/04-kruskals_algorithm.cpp', fns: ['int kruskalsMST'], build: kruskal, inputs: [] },
   { id: 'disjoint-set', title: 'Disjoint set union', group: 'Graphs', blurb: 'Union by rank, with path compression', file: G + '05-MST & Disjoint Sets/02-disjoint_set_union_by_rank.cpp', fns: ['class MyDSU'], check: ({ pairs }) => (pairs.length % 2 ? 'Unions: enter an even number of values, two for each union.' : null), build: dsu, inputs: [{ key: 'pairs', label: 'Unions, two values each', kind: 'ints', value: '1, 2, 3, 4, 4, 5, 2, 5, 1, 4', min: 2, max: 16, range: [1, 5] }] },
   { id: 'rotting-oranges', title: 'Rotting oranges', group: 'Grids', blurb: 'BFS from many starts at once', file: G + '02-BFS & DFS Traversals/03-rotting_oranges.cpp', fns: ['int orangesRotting'], build: oranges, inputs: [] },
-  { id: 'n-queens', title: 'N-Queens', group: 'Grids', blurb: 'Place, recurse, take back', file: 'Module 07-Recursion/03-Try All Combos/03-n_queens.cpp', fns: ['void solve'], build: queens, inputs: [{ key: 'n', label: 'Board size', kind: 'int', value: '4', min: 1, max: 6 }] },
-  { id: 'sieve', title: 'Sieve of Eratosthenes', group: 'Bits and numbers', blurb: 'Cross out multiples', file: 'Module 08-Bit Manipulation/03-Advanced Math/03-sieve_of_eratosthenes.cpp', fns: ['int countPrimes'], build: sieve, inputs: [{ key: 'n', label: 'Limit', kind: 'int', value: '50', min: 3, max: 100 }] },
+  { id: 'n-queens', title: 'N-Queens', group: 'Grids', blurb: 'Place, recurse, take back', file: 'Module 07-Recursion/03-Try All Combos/03-n_queens.cpp', fns: ['void solve'], build: queens, inputs: [{ key: 'n', label: 'Board size', kind: 'int', value: '4', min: 1, max: 6 }], examples: [{ label: 'One square', set: { n: '1' } }, { label: 'No solution', set: { n: '3' } }, { label: 'Five', set: { n: '5' } }] },
+  { id: 'sieve', title: 'Sieve of Eratosthenes', group: 'Bits and numbers', blurb: 'Cross out multiples', file: 'Module 08-Bit Manipulation/03-Advanced Math/03-sieve_of_eratosthenes.cpp', fns: ['int countPrimes'], build: sieve, inputs: [{ key: 'n', label: 'Limit', kind: 'int', value: '50', min: 3, max: 100 }], examples: [['Smallest limit', '3'], ['Limit is not counted', '11'], ['Square of a prime', '25'], ['One past the square', '26'], ['Up to 100', '100']].map(([label, n]) => ({ label, set: { n } })) },
 ] satisfies Viz[];

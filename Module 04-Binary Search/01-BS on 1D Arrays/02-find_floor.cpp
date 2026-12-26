@@ -192,7 +192,8 @@ int main() {
         returned - which is the right answer.
 
     Companion file:
-      06-find_ceil.cpp runs this exact loop and reports the other side of
-      the split. The two together are what 05-find_floor_and_ceil.cpp folds
-      into a single pass.
+      06-find_ceil.cpp runs the mirrored loop (arr[mid] < x, so an equal
+      element counts as a ceil) and reports the other side of the split.
+      The two together are what 05-find_floor_and_ceil.cpp folds into a
+      single pass.
 */

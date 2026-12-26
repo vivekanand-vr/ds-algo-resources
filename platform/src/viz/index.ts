@@ -1,11 +1,24 @@
+import arrayBasics from './array-basics.ts';
+import arrayHard from './array-hard.ts';
 import arrays from './arrays.ts';
+import binarySearch from './binary-search.ts';
+import binaryTrees from './binary-trees.ts';
+import bits from './bits.ts';
+import bst from './bst.ts';
+import caches from './caches.ts';
 import type { Viz } from './core.ts';
 import dp from './dp.ts';
 import graphs from './graphs.ts';
+import greedy from './greedy.ts';
 import linear from './linear.ts';
+import linkedList from './linked-list.ts';
+import recursion from './recursion.ts';
 import sorting from './sorting.ts';
+import stacks from './stacks.ts';
+import strings from './strings.ts';
 import trees from './trees.ts';
+import windows from './windows.ts';
 
-export const VIZ: Viz[] = [...sorting, ...arrays, ...linear, ...trees, ...graphs, ...dp];
+export const VIZ: Viz[] = [...sorting, ...arrayBasics, ...arrayHard, ...arrays, ...binarySearch, ...strings, ...linkedList, ...recursion, ...linear, ...stacks, ...caches, ...windows, ...greedy, ...bits, ...trees, ...binaryTrees, ...bst, ...graphs, ...dp];
 export const vizById = (id: string) => VIZ.find((v) => v.id === id)!;
 export const vizForFile = (file: string) => VIZ.find((v) => v.file === file);

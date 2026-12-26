@@ -236,7 +236,7 @@
   "output": "Array: -1 0 3 5 9 12 \nIndex of 9: 4"
  },
  "Module 04-Binary Search/01-BS on 1D Arrays/02-find_floor.cpp": {
-  "hash": "9849d9537b83",
+  "hash": "3d05102b18d9",
   "output": "Array: 1 2 8 10 11 12 19 \nfloor index of 5: 1   (value 2)\nfloor index of 20: 6   (value 19)\nfloor index of 0: -1\nfloor index of 10: 3   (value 10)"
  },
  "Module 04-Binary Search/01-BS on 1D Arrays/03-search_insert_position.cpp": {
@@ -252,8 +252,8 @@
   "output": "Array: 3 4 4 7 8 10 \nx = 5  ->  floor = 4, ceil = 7\nx = 8  ->  floor = 8, ceil = 8\nx = 1  ->  floor = -1, ceil = 3\nx = 99  ->  floor = 10, ceil = -1"
  },
  "Module 04-Binary Search/01-BS on 1D Arrays/06-find_ceil.cpp": {
-  "hash": "dc31cbbdd49e",
-  "output": "Array: 1 2 8 10 11 12 19 \nceil index of 5: 2   (value 8)\nceil index of 0: 0   (value 1)\nceil index of 20: -1\nceil index of 10: 4   (value 11)"
+  "hash": "92c29aaf8b78",
+  "output": "Array: 1 2 8 10 11 12 19 \nceil index of 5: 2   (value 8)\nceil index of 0: 0   (value 1)\nceil index of 20: -1\nceil index of 10: 3   (value 10)"
  },
  "Module 04-Binary Search/01-BS on 1D Arrays/07-first_last_position_in_sorted.cpp": {
   "hash": "d673dc19f01f",
@@ -611,6 +611,10 @@
   "hash": "315c4d2fcfd0",
   "output": "digits = \"23\"  ->  [\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"]\ndigits = \"\"  ->  []\ndigits = \"2\"  ->  [\"a\", \"b\", \"c\"]"
  },
+ "Module 07-Recursion/02-Subsequences Pattern/11-distinct_subsequences_ii.cpp": {
+  "hash": "d998bf9c076b",
+  "output": "s = \"abc\"  ->  memo 7, tab 7, space 7\ns = \"aba\"  ->  memo 6, tab 6, space 6\ns = \"aaa\"  ->  memo 3, tab 3, space 3\ns = \"abab\"  ->  memo 11, tab 11, space 11"
+ },
  "Module 07-Recursion/03-Try All Combos/01-palindrome_partitioning.cpp": {
   "hash": "eafbb1fd3581",
   "output": "s = \"aab\"  ->  [[\"a\",\"a\",\"b\"], [\"aa\",\"b\"]]\ns = \"a\"  ->  [[\"a\"]]\ns = \"aaa\"  ->  [[\"a\",\"a\",\"a\"], [\"a\",\"aa\"], [\"aa\",\"a\"], [\"aaa\"]]\ns = \"abc\"  ->  [[\"a\",\"b\",\"c\"]]"
@@ -630,6 +634,18 @@
  "Module 07-Recursion/03-Try All Combos/05-word_break_backtracking.cpp": {
   "hash": "e38357d93d2a",
   "output": "s = \"leetcode\"  ->  true\ns = \"applepenapple\"  ->  true\ns = \"catsandog\"  ->  false"
+ },
+ "Module 07-Recursion/03-Try All Combos/06-m_coloring.cpp": {
+  "hash": "72b50d2434fd",
+  "output": "V = 4, m = 3  ->  true\nV = 4, m = 2  ->  false\nV = 3, no edges, m = 1  ->  true"
+ },
+ "Module 07-Recursion/03-Try All Combos/07-sudoku_solver.cpp": {
+  "hash": "9920200ecffe",
+  "output": "5 3 4 | 6 7 8 | 9 1 2 \n6 7 2 | 1 9 5 | 3 4 8 \n1 9 8 | 3 4 2 | 5 6 7 \n------+-------+------\n8 5 9 | 7 6 1 | 4 2 3 \n4 2 6 | 8 5 3 | 7 9 1 \n7 1 3 | 9 2 4 | 8 5 6 \n------+-------+------\n9 6 1 | 5 3 7 | 2 8 4 \n2 8 7 | 4 1 9 | 6 3 5 \n3 4 5 | 2 8 6 | 1 7 9"
+ },
+ "Module 07-Recursion/03-Try All Combos/08-expression_add_operators.cpp": {
+  "hash": "50778d791dad",
+  "output": "num = \"123\", target = 6  ->  [\"1+2+3\", \"1*2*3\"]\nnum = \"232\", target = 8  ->  [\"2+3*2\", \"2*3+2\"]\nnum = \"105\", target = 5  ->  [\"1*0+5\", \"10-5\"]\nnum = \"3456237490\", target = 9191  ->  []"
  },
  "Module 08-Bit Manipulation/01-Easy/01-check_kth_bit.cpp": {
   "hash": "e7077f7290dd",
@@ -810,6 +826,18 @@
  "Module 09-Stacks & Queues/04-Hard/02-online_stock_span.cpp": {
   "hash": "f6e18b12142b",
   "output": "prices: 100 80 60 70 60 75 85\nspans:  1 1 1 2 1 4 6 \n\nprices: 5 5 5\nspans:  1 2 3"
+ },
+ "Module 09-Stacks & Queues/04-Hard/03-word_break.cpp": {
+  "hash": "a47e3ab53736",
+  "output": "s = \"leetcode\", words = [leet, code] -> true\ns = \"applepenapple\", words = [apple, pen] -> true\ns = \"catsandog\", words = [cats, dog, sand, and, cat] -> false\ns = \"aaaaaaab\", words = [a, aa, aaa] -> false"
+ },
+ "Module 09-Stacks & Queues/04-Hard/04-lru_cache.cpp": {
+  "hash": "4529e57baad0",
+  "output": "get(1) = 1\nget(2) = -1\nget(1) = -1\nget(3) = 3\nget(4) = 4\n\ncapacity 1: get(5) = 55\ncapacity 1: get(5) = -1, get(6) = 60"
+ },
+ "Module 09-Stacks & Queues/04-Hard/05-lfu_cache.cpp": {
+  "hash": "bf7e801e7349",
+  "output": "get(1) = 1\nget(2) = -1\nget(3) = 3\nget(1) = -1\nget(3) = 3\nget(4) = 4\n\ncapacity 0: get(1) = -1"
  },
  "Module 10-Sliding Window & Two Pointers/01-Medium/01-longest_substring_with_uniques.cpp": {
   "hash": "401a7ebe659c",
@@ -1063,6 +1091,10 @@
   "hash": "723961010217",
   "output": "root = [1, 2, 3, null, null, 4, 5]\nserialize  : \"1,2,3,null,null,4,5,null,null,null,null,\"\ndeserialize: [1, 2, 3, null, null, 4, 5]\nround trip : matches\n\nroot = [1]\nserialize  : \"1,null,null,\"\ndeserialize: [1]\nround trip : matches\n\nroot = []\nserialize  : \"null\"\ndeserialize: []\nround trip : matches"
  },
+ "Module 13-Binary Trees/03-Hard/11-flatten_binary_tree_to_linked_list.cpp": {
+  "hash": "e8a018a88860",
+  "output": "root = [1, 2, 5, 3, 4, null, 6]\n1 -> 2 -> 3 -> 4 -> 5 -> 6\n\nroot = [0]\n0\n\nroot = []\n[]"
+ },
  "Module 14-Binary Search Trees/01-Concepts/01-search_in_a_bst.cpp": {
   "hash": "f2a0e61b7343",
   "output": "Tree (preorder): 8 3 1 6 4 7 10 14 13 \nSearch 6: found, subtree (preorder): 6 4 7 \nSearch 5: not found"
@@ -1262,6 +1294,14 @@
  "Module 16-Dynamic Programming/01-1D DP/01-climbing_stairs.cpp": {
   "hash": "759c52b934a5",
   "output": "n = 2: memo = 2, tab = 2, optimized = 2\nn = 3: memo = 3, tab = 3, optimized = 3\nn = 5: memo = 8, tab = 8, optimized = 8\nn = 45: memo = 1836311903, tab = 1836311903, optimized = 1836311903"
+ },
+ "Module 16-Dynamic Programming/01-1D DP/02-frog_jump.cpp": {
+  "hash": "7c8b7ed6b969",
+  "output": "arr = [20,30,40,20]: memo = 20, tab = 20, optimized = 20\narr = [30,20,50,10,40]: memo = 30, tab = 30, optimized = 30\narr = [10]: memo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/01-1D DP/03-frog_jump_k_distances.cpp": {
+  "hash": "f0fbfca99ec0",
+  "output": "heights = [10,5,20,0,15], k = 2: memo = 15, tab = 15, optimized = 15\nheights = [15,4,1,14,15], k = 3: memo = 2, tab = 2, optimized = 2\nheights = [30,20,50,10,40], k = 2: memo = 30, tab = 30, optimized = 30\nheights = [10,20,30], k = 1: memo = 20, tab = 20, optimized = 20"
  },
  "Module 16-Dynamic Programming/01-1D DP/04-house_robber.cpp": {
   "hash": "227f330fa1c4",

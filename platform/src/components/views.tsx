@@ -9,6 +9,7 @@ const Label = ({ text }: { text?: string }) => (text ? <div className="v-label">
 function ArrayView({ v }: { v: Of<'array'> }) {
   const n = v.cells.length;
   if (!n) return <div className="v-array"><Label text={v.label} /><div className="v-empty">{v.empty ?? 'empty'}</div></div>;
+  if (v.wrap) return <div className="v-array"><Label text={v.label} /><div className="flow">{v.cells.map((c, i) => <span key={c.id} className={cls('box', v.tones?.[i])}>{c.v}</span>)}</div></div>;
   const nums = v.cells.map((c) => (typeof c.v === 'number' ? c.v : 0));
   const max = Math.max(...nums, 1);
   const at: Record<number, string[]> = {};
@@ -84,20 +85,30 @@ function ListView({ v }: { v: Of<'list'> }) {
   const n = v.vals.length;
   const names: Record<string, string[]> = {};
   for (const [name, i] of Object.entries(v.ptr)) (names[i ?? 'null'] ??= []).push(name);
-  const loop = v.next.some((t, i) => t !== null && Math.abs(t - i) !== 1);
+  const far = (t: number | null, i: number) => t !== null && Math.abs(t - i) !== 1;
+  const loop = v.next.some(far) || !!v.prev?.some(far);
+  // a doubly linked list draws next a little above the middle and prev a little below
+  const yn = v.prev ? top - 7 : top;
+  const yp = top + 7;
   return (
     <div className="v-svg">
-      <svg viewBox={`0 0 ${pad * 2 + (n - 1) * step} ${loop ? 176 : 124}`} style={{ maxWidth: pad * 2 + (n - 1) * step }} role="img" aria-label="Linked list">
+      <Label text={v.label} />
+      <svg viewBox={`0 0 ${pad * 2 + (n - 1) * step} ${loop ? 176 : 124}`} style={{ maxWidth: pad * 2 + (n - 1) * step }} role="img" aria-label={v.prev ? 'Doubly linked list' : 'Linked list'}>
         <Defs />
         {v.next.map((t, i) => {
           // a null link points off the side the list is heading to
           if (t === null) {
             const d = i === 0 && n > 1 ? -1 : 1;
-            return <g key={i}><Arrow d={`M${x(i) + d * r} ${top}h${d * 22}`} /><text className="null" x={x(i) + d * 64} y={top + 5}>null</text></g>;
+            return <g key={i}><Arrow d={`M${x(i) + d * r} ${yn}h${d * 22}`} /><text className="null" x={x(i) + d * 64} y={yn + 5}>null</text></g>;
           }
-          if (Math.abs(t - i) === 1) return <Arrow key={i} d={`M${x(i) + (t - i) * r} ${top}H${x(t) - (t - i) * r}`} tone={t < i ? 'change' : undefined} />;
+          if (Math.abs(t - i) === 1) return <Arrow key={i} d={`M${x(i) + (t - i) * r} ${yn}H${x(t) - (t - i) * r}`} tone={t < i ? 'change' : undefined} />;
           if (t === i) return <Arrow key={i} d={`M${x(i) - 9} ${top + r}c-16 44 34 44 18 0`} />;
           return <Arrow key={i} d={`M${x(i)} ${top + r}C${x(i)} ${top + 100} ${x(t)} ${top + 100} ${x(t)} ${top + r + 1}`} />;
+        })}
+        {v.prev?.map((t, i) => {
+          if (t === null || t === i) return null;
+          if (Math.abs(t - i) === 1) return <Arrow key={`p${i}`} d={`M${x(i) + (t - i) * r} ${yp}H${x(t) - (t - i) * r}`} tone={t > i ? 'back change' : 'back'} />;
+          return <Arrow key={`p${i}`} d={`M${x(i) + 8} ${top + r}C${x(i) + 8} ${top + 92} ${x(t) + 8} ${top + 92} ${x(t) + 8} ${top + r + 1}`} tone="back" />;
         })}
         {v.vals.map((val, i) => (
           <g key={i} className={cls('node', v.tones?.[i])}>
@@ -159,7 +170,7 @@ function TreeView({ v }: { v: Of<'tree'> }) {
   const X = (id: TreeNode['id']) => hw + 12 + pos.get(id)!.x * sx;
   const Y = (id: TreeNode['id']) => 34 + pos.get(id)!.y * sy;
   const W = (w - 1) * sx + hw * 2 + 24;
-  const H = (h - 1) * sy + 62;
+  const H = (h - 1) * sy + (v.badges ? 76 : 62);
   const seen = v.nodes.slice(0, v.shown);
   return (
     <div className="v-svg">
@@ -170,7 +181,8 @@ function TreeView({ v }: { v: Of<'tree'> }) {
           <g key={n.id} className={cls('node', 'moves', v.tones?.[n.id])} style={{ transform: `translate(${X(n.id)}px, ${Y(n.id)}px)` }}>
             <rect x={-hw} y={-19} width={hw * 2} height={38} rx={long > 3 ? 8 : 19} />
             <text y={5} className={long > 3 ? 'small' : undefined}>{n.v}</text>
-            {Object.entries(v.ptr ?? {}).map(([name, id]) => id === n.id && <text key={name} className="ptr" y={-25}>{name}</text>)}
+            {v.badges?.[n.id] !== undefined && <text className="badge" y={33}>{v.badges[n.id]}</text>}
+            <text className="ptr" y={-25}>{Object.entries(v.ptr ?? {}).filter((e) => e[1] === n.id).map((e) => e[0]).join(', ')}</text>
           </g>
         ))}
       </svg>
@@ -214,6 +226,33 @@ function GraphView({ v }: { v: Of<'graph'> }) {
   );
 }
 
+function SpansView({ v }: { v: Of<'spans'> }) {
+  const u = Math.min(34, 460 / v.max);
+  const x = (n: number) => 16 + n * u;
+  const W = 86 + v.max * u;
+  const step = Math.ceil(v.max / 12);
+  const H = v.items.length * 34 + 26;
+  if (!v.items.length) return <div className="v-svg"><Label text={v.label} /><div className="v-empty">{v.empty ?? 'empty'}</div></div>;
+  return (
+    <div className="v-svg">
+      <Label text={v.label} />
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W }} role="img" aria-label={`${v.label}: ${v.items.map((s) => s.join(' to ')).join(', ')}`}>
+        {Array.from({ length: Math.floor(v.max / step) + 1 }, (_, i) => i * step).map((n) => (
+          <g key={n}><line className="link dim" x1={x(n)} y1={0} x2={x(n)} y2={H - 20} /><text className="tick" x={x(n)} y={H - 5}>{n}</text></g>
+        ))}
+        {v.items.map(([a, b], i) => (
+          <g key={i} className={cls('node', v.tones?.[i])}>
+            <rect x={x(a) - 3} y={i * 34 + 3} width={(b - a) * u + 6} height={26} rx="6" />
+            {(b - a) * u > 52
+              ? <text className="small" x={(x(a) + x(b)) / 2} y={i * 34 + 21}>{a} to {b}</text>
+              : <text className="small beside" x={x(b) + 9} y={i * 34 + 21}>{a} to {b}</text>}
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 const GridView = ({ v }: { v: Of<'grid'> }) => (
   <div className="v-grid">
     <Label text={v.label} />
@@ -239,6 +278,7 @@ export function Views({ views }: { views: Frame['views'] }) {
     : v.k === 'map' ? <MapView key={i} v={v} />
     : v.k === 'list' ? <ListView key={i} v={v} />
     : v.k === 'tree' ? <TreeView key={i} v={v} />
+    : v.k === 'spans' ? <SpansView key={i} v={v} />
     : v.k === 'graph' ? <GraphView key={i} v={v} />
     : <GridView key={i} v={v} />,
   );

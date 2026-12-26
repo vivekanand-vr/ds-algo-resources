@@ -147,20 +147,20 @@ This equals `ub(x) - 1`. Starting `lowb` at `-1` makes "no floor exists" return 
 int highb = -1;
 while (low <= high) {
     int mid = low + (high - low) / 2;
-    if (arr[mid] <= x) low = mid + 1;
-    else               { highb = mid; high = mid - 1; } // qualifies; a smaller one may be left of it
+    if (arr[mid] < x) low = mid + 1;
+    else              { highb = mid; high = mid - 1; } // qualifies; a smaller one may be left of it
 }
 return highb;
 ```
 
-**Watch the convention.** The branch is `arr[mid] <= x`, so an element *equal* to `x` is sent to the floor side and the search returns the **strict** ceil — the smallest element `> x` (that is `ub(x)`). The statement "smallest element `>= x`" is the more common definition; with it, `x` itself is its own ceil when present.
+**Watch the convention.** The branch is `arr[mid] < x`, so an element *equal* to `x` lands on the ceil side and is recorded: when `x` is present it is its own ceil. This is the usual definition, "smallest element `>= x`", and the result is `lb(x)`. Writing `arr[mid] <= x` instead gives the **strict** ceil, the smallest element `> x`, which is `ub(x)`.
 
 | Convention | Equal elements | Branch condition | Equals |
 | --- | --- | --- | --- |
-| ceil `>= x` (usual) | belong to the ceil side | `arr[mid] < x` → go right | `lb(x)` |
-| strict ceil `> x` (this file) | belong to the floor side | `arr[mid] <= x` → go right | `ub(x)` |
+| ceil `>= x` (usual, this file) | belong to the ceil side | `arr[mid] < x` → go right | `lb(x)` |
+| strict ceil `> x` | belong to the floor side | `arr[mid] <= x` → go right | `ub(x)` |
 
-For `x = 5` in `{1,2,8,10,11,12,19}` both give index `2`. They differ only when `x` is **present**: `x = 8` → `lb` gives index `2` (value 8), the strict version gives index `3` (value 10). Switch to the `>=` convention by changing one comparison to `arr[mid] < x`; read the problem statement to see which one is wanted.
+For `x = 5` in `{1,2,8,10,11,12,19}` both give index `2`. They differ only when `x` is **present**: `x = 8` → `lb` gives index `2` (value 8), the strict version gives index `3` (value 10). The two differ by one comparison, so read the problem statement to see which one is wanted.
 
 → [06-find_ceil.cpp](../01-BS%20on%201D%20Arrays/06-find_ceil.cpp)
 
@@ -234,7 +234,7 @@ Why `-1` as the unset marker fails: on `{-1, -3}` with `x = 5`, the floor is `-1
 | [03 Search insert position](../01-BS%20on%201D%20Arrays/03-search_insert_position.cpp) | `lb(x)` |
 | [04 Floor and ceil (unsorted)](../01-BS%20on%201D%20Arrays/04-find_floor_and_ceil_unsorted.cpp) | linear scan |
 | [05 Floor and ceil (sorted)](../01-BS%20on%201D%20Arrays/05-find_floor_and_ceil.cpp) | one search, two candidates |
-| [06 Find ceil](../01-BS%20on%201D%20Arrays/06-find_ceil.cpp) | strict ceil = `ub(x)` |
+| [06 Find ceil](../01-BS%20on%201D%20Arrays/06-find_ceil.cpp) | ceil `>= x` = `lb(x)`, recorded-candidate form |
 | [07 First and last position](../01-BS%20on%201D%20Arrays/07-first_last_position_in_sorted.cpp) | `lb(x)` and `lb(x + 1) - 1` |
 | [08 Count occurrences](../01-BS%20on%201D%20Arrays/08-count_occurences_in_sorted_array.cpp) | `lb(x + 1) - lb(x)` |
 

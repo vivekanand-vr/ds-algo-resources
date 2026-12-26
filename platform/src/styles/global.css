@@ -153,6 +153,20 @@ th { border-bottom: 1.5px solid var(--ink); font-weight: 650; }
 .inputs input { width: 100%; height: 40px; padding: 0 10px; font: 16px var(--mono); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; }
 .inputs input[aria-invalid='true'] { border-color: #d23b30; }
 .error { flex-basis: 100%; margin: 0; font-weight: 600; color: light-dark(#b3261e, #ff9d94); }
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 18px 14px; background: var(--panel); }
+.examples span { font-size: 14px; color: var(--soft); margin-right: 4px; }
+.examples button { min-height: 34px; padding: 0 12px; font-size: 14.5px; border-color: var(--line); background: var(--bg); }
+.examples button[aria-pressed='true'] { border-color: var(--ink); background: var(--hi-soft); font-weight: 600; }
+.trace { border-top: 1px solid var(--line); }
+.trace summary { cursor: pointer; padding: 11px 18px; font-size: 15px; color: var(--pen); font-weight: 600; }
+.trace-in { max-height: 440px; overflow: auto; border-top: 1px solid var(--line); }
+.trace table { width: 100%; }
+.trace :is(th, td) { padding: 7px 14px; }
+.trace th { position: sticky; top: 0; z-index: 1; background: var(--panel); white-space: nowrap; }
+.trace td:last-child { min-width: 280px; }
+.trace .val { font: 13.5px/1.7 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trace button { min-height: 28px; min-width: 34px; padding: 0 6px; font-size: 13.5px; border-color: var(--line); }
+.trace tr.on td { background: var(--hi-soft); }
 .controls { display: flex; align-items: center; gap: 8px; padding: 14px 18px 0; }
 .controls .play { min-width: 84px; }
 .controls input { flex: 1; appearance: none; height: 40px; background: linear-gradient(90deg, var(--ink) var(--p), var(--line) var(--p)) center / 100% 6px no-repeat; cursor: pointer; }
@@ -192,6 +206,8 @@ th { border-bottom: 1.5px solid var(--ink); font-weight: 650; }
 .cell, .idx, .range, .ptrs > span { position: absolute; left: calc(var(--i) * 100% / var(--n)); width: calc(100% / var(--n)); }
 .cell { top: 0; height: 42px; padding: 0 2px; transition: left 0.35s ease; }
 .box { display: grid; place-items: center; height: 100%; border: 1.5px solid var(--tb, var(--ink)); border-radius: 6px; background: var(--t, var(--bg)); color: var(--ti, var(--ink)); font: 600 15px var(--mono); font-variant-numeric: tabular-nums; transition: background 0.2s; overflow: hidden; }
+.flow { display: flex; flex-wrap: wrap; gap: 4px; }
+.flow .box { min-width: 42px; height: 38px; padding: 0 8px; }
 .hole .box { border-style: dashed; border-color: var(--soft); background: none; color: var(--soft); }
 .idx { top: 44px; text-align: center; font: 12px/18px var(--mono); color: var(--soft); }
 .range { top: -5px; height: 52px; width: calc(var(--len) * 100% / var(--n)); border-radius: 9px; border: 2px solid var(--ptr); transition: left 0.3s, width 0.3s; }
@@ -220,15 +236,18 @@ th { border-bottom: 1.5px solid var(--ink); font-weight: 650; }
 .v-svg text.ptr { fill: var(--ptr); font-size: 13px; }
 .v-svg text.null { fill: var(--soft); font-size: 13px; }
 .v-svg text.weight { font-size: 14px; }
+.v-svg text.beside { text-anchor: start; fill: var(--ink); }
+.v-svg text.tick { font-size: 12px; fill: var(--soft); font-weight: 400; }
 .v-svg text.badge { font-size: 13.5px; fill: var(--ptr); }
 .node :is(rect, circle) { fill: var(--t, var(--bg)); stroke: var(--tb, var(--ink)); stroke-width: 1.5; transition: fill 0.2s; }
-.node text:not(.ptr, .badge) { fill: var(--ti, var(--ink)); }
+.node text:not(.ptr, .badge, .beside) { fill: var(--ti, var(--ink)); }
 .moves { transition: transform 0.35s ease; }
 .link { stroke: var(--soft); stroke-width: 1.5; fill: none; }
 .link.active { stroke: var(--hi); stroke-width: 5; }
 .link.change { stroke: light-dark(#d23b30, #ff8c81); stroke-width: 2.5; }
 .link.done { stroke: var(--ink); stroke-width: 3.5; }
 .link.dim { stroke: var(--line); }
+.link.back { stroke-dasharray: 5 3; }
 marker path { fill: context-stroke; }
 .v-grid { max-width: 100%; }
 .v-grid table { font-family: var(--mono); font-size: 14px; }
@@ -379,4 +398,4 @@ dialog.search input { width: 100%; height: 58px; padding: 0 18px; font-size: 18p
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* labels stay readable where an edge runs behind them */
-.v-svg text:is(.badge, .weight) { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.v-svg text:is(.badge, .weight, .ptr, .beside) { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }

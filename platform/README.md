@@ -39,7 +39,16 @@ A visualization is a function that turns inputs into a list of frames. Add one t
 - `fns` says which functions to show, by how their first line starts.
 - In `r.add(at, note, views, vars)`, `at` is a piece of the C++ line being run. `npm test` fails if no line matches, so an animation cannot drift from the code unnoticed.
 
-Views available: `array` (cells or bars), `stack`, `queue`, `map`, `list`, `tree`, `graph`, `grid`.
+- `examples` names more inputs to dry run, each as a `label` and the inputs it changes. They become buttons above the player.
+- `check` returns a message when the inputs do not fit together, such as an unsorted array for a binary search.
+
+Input kinds: `int`, `ints`, `text`, `tree` (level by level, with `null` for gaps) and `rows` (a matrix or a list of pairs, rows separated by `;`).
+
+Views available: `array` (cells or bars), `stack`, `queue`, `map`, `list`, `tree`, `graph`, `grid`, `spans` (intervals on a number line). `row`, `out` and `binary` in `core.ts` build the common array views.
+
+Every run can also be read as a table under the player, one row per frame, so write each `note` as a full sentence.
+
+The arrays, binary search, strings, linked list, recursion, stacks and queues, sliding window and two pointers, greedy, bit manipulation, binary trees and BST modules are complete: `npm test` fails if a problem there has no visualization or fewer than four dry runs. For a new one, add a line to `scripts/viz-modules.test.ts` that works out the answer another way. The last frame must carry the result in `vars.ans`.
 
 ## Layout
 

@@ -1,86 +1,6 @@
 import { type Args, cells, Rec, span, type Tones, type Val, type View, type Viz } from './core.ts';
 
-const L = 'Module 06-Linked List/03-Medium Linked List/';
 const S = 'Module 09-Stacks & Queues/';
-type Ptr = Record<string, number | null>;
-
-const reverse = ({ vals }: Args) => {
-  const r = new Rec();
-  const n = vals.length;
-  const next: (number | null)[] = vals.map((_: number, i: number) => (i + 1 < n ? i + 1 : null));
-  const view = (ptr: Ptr, tones: Tones = {}): View[] => [{ k: 'list', vals, next: [...next], ptr, tones }];
-  if (n < 2) {
-    r.add('if (!head || !head->next)', 'One node reversed is the same node. Return it.', view({ head: 0 }, { 0: 'done' }));
-    return r.frames;
-  }
-  let curr: number | null = 0;
-  let prev: number | null = null;
-  let nx: number | null = null;
-  const name = (i: number | null) => (i === null ? 'nullptr' : vals[i]);
-  const done = () => Object.fromEntries(vals.map((_: number, i: number) => [i, 'done']).slice(0, curr ?? n)) as Tones;
-  r.add('ListNode* prev = nullptr', 'prev trails behind curr. Nothing is reversed yet, so prev is nullptr.', view({ curr, prev }), {});
-  while (curr !== null) {
-    nx = next[curr];
-    r.add('nextOne = curr->next', `Save the rest of the list first: nextOne = ${name(nx)}.`, view({ prev, curr, nextOne: nx }, { ...done(), [curr]: 'active' }));
-    next[curr] = prev;
-    r.add('curr->next = prev', `Flip the arrow: ${name(curr)} now points to ${name(prev)}.`, view({ prev, curr, nextOne: nx }, { ...done(), [curr]: 'change' }));
-    prev = curr;
-    curr = nx;
-    r.add('curr = nextOne', `Step forward: prev = ${name(prev)}, curr = ${name(curr)}.`, view({ prev, curr }, { ...done(), ...(curr !== null ? { [curr]: 'active' } : {}) }));
-  }
-  r.add('return prev', `curr ran off the end. prev is the old tail, ${name(prev)}, and the new head.`, view({ prev }, span(0, n - 1, 'done')));
-  return r.frames;
-};
-
-const middle = ({ vals }: Args) => {
-  const r = new Rec();
-  const n = vals.length;
-  const next = vals.map((_: number, i: number) => (i + 1 < n ? i + 1 : null));
-  const view = (slow: number, fast: number, tones: Tones = {}): View[] => [{ k: 'list', vals, next, ptr: { slow, fast }, tones: { [fast]: 'compare', [slow]: 'active', ...tones } }];
-  if (n < 2) {
-    r.add('if (!head || head->next == nullptr)', 'One node is its own middle.', view(0, 0, { 0: 'done' }));
-    return r.frames;
-  }
-  let s = 0;
-  let f = 0;
-  r.add('ListNode* slow = head', 'fast moves two nodes for every one that slow moves.', view(s, f));
-  while (f + 2 < n) {
-    f += 2;
-    r.add('fast = fast->next->next', `fast jumps two nodes, to ${vals[f]}.`, view(s, f));
-    s++;
-    r.add('slow = slow->next', `slow moves one node, to ${vals[s]}.`, view(s, f));
-  }
-  if (f + 1 < n) r.add('return slow->next', `fast stopped one node before the end, so the length is even. The second middle is ${vals[s + 1]}.`, view(s, f, { [s + 1]: 'done' }));
-  else r.add('return slow;', `fast is on the last node, so slow is exactly in the middle: ${vals[s]}.`, view(s, f, { [s]: 'done' }));
-  return r.frames;
-};
-
-const cycle = ({ vals, pos }: Args) => {
-  const r = new Rec();
-  const n = vals.length;
-  const next: (number | null)[] = vals.map((_: number, i: number) => (i + 1 < n ? i + 1 : pos >= 0 ? pos : null));
-  const view = (slow: number, fast: number, tones: Tones = {}): View[] => [{ k: 'list', vals, next, ptr: { slow, fast }, tones: { [fast]: 'compare', [slow]: 'active', ...tones } }];
-  const step = (i: number | null) => (i === null ? null : next[i]);
-  if (next[0] === null) {
-    r.add('if (!head || !head->next)', 'A lone node with no link cannot form a loop.', view(0, 0));
-    return r.frames;
-  }
-  let s = 0;
-  let f = 0;
-  r.add('ListNode* slow = head', 'Both pointers start at the head. If there is a loop, fast will lap slow.', view(s, f));
-  while (step(step(f)) !== null) {
-    f = step(step(f))!;
-    r.add('fast = fast->next->next', `fast jumps two links, to ${vals[f]}.`, view(s, f));
-    s = next[s]!;
-    r.add('slow = slow->next', `slow follows one link, to ${vals[s]}.`, view(s, f));
-    if (s === f) {
-      r.add('return true', `Both pointers are on ${vals[s]}. They can only meet inside a loop: true.`, view(s, f, { [s]: 'done' }));
-      return r.frames;
-    }
-  }
-  r.add('return false', 'fast reached the end of the list, so there is no loop: false.', view(s, f));
-  return r.frames;
-};
 
 const stackArray = ({ vals }: Args) => {
   const r = new Rec();
@@ -101,12 +21,14 @@ const stackArray = ({ vals }: Args) => {
     r.add('arr[++top] = x', `push(${x}): move top to ${top}, then write there.`, view({ [top]: 'change' }), { top, capacity: cap });
   }
   r.add('return arr[top]', `peek() reads arr[${top}] = ${a[top]} and changes nothing.`, view({ [top]: 'active' }), { top, capacity: cap });
+  const popped: Val[] = [];
   while (top >= 0) {
     const old = a[top];
+    popped.push(old);
     top--;
     r.add('top--;', `pop(): ${old} leaves first because it came last. The value stays in memory but top no longer covers it.`, view({ [top + 1]: 'change' }), { top, capacity: cap });
   }
-  r.add('if (!isEmpty())', 'top is -1, so another pop() would do nothing.', view(), { top, capacity: cap });
+  r.add('if (!isEmpty())', `top is -1, so another pop() would do nothing. The values left in the order ${popped.join(', ')}: last in, first out.`, view(), { top, capacity: cap, ans: popped.join(', ') });
   return r.frames;
 };
 
@@ -127,6 +49,7 @@ const queueArray = ({ vals }: Args) => {
     ];
   };
   const vars = () => ({ front, rear, size, capacity: cap });
+  const left: Val[] = [];
   const enq = (x: number) => {
     if (size === cap) return r.add('if (isFull()) return', `enqueue(${x}): all ${cap} slots are taken, so the call is ignored.`, view(), vars());
     const wrap = rear === cap - 1;
@@ -138,6 +61,7 @@ const queueArray = ({ vals }: Args) => {
   const deq = () => {
     if (!size) return r.add('if (isEmpty()) return;', 'dequeue(): the queue is empty, so nothing happens.', view(), vars());
     const old = front;
+    left.push(a[old]);
     front = (front + 1) % cap;
     size--;
     r.add('front = (front + 1) % capacity', `dequeue(): ${a[old]} leaves first because it came first. front moves to slot ${front}.`, view({ [old]: 'change' }), vars());
@@ -149,7 +73,7 @@ const queueArray = ({ vals }: Args) => {
   deq();
   xs.slice(3).forEach(enq);
   while (size) deq();
-  deq();
+  if (!size) r.add('if (isEmpty()) return;', `dequeue(): the queue is empty, so nothing happens. The values left in the order ${left.join(', ')}: first in, first out.`, view(), { ...vars(), ans: left.join(', ') });
   return r.frames;
 };
 
@@ -168,18 +92,18 @@ const brackets = ({ s }: Args) => {
       continue;
     }
     if (!st.length) {
-      r.add('if (stk.empty()) return false', `'${x}' closes, but nothing is open: false.`, view(i, 'change'));
+      r.add('if (stk.empty()) return false', `'${x}' closes, but nothing is open: false.`, view(i, 'change'), { ans: false });
       return r.frames;
     }
     const top = st.at(-1)!;
     if (top !== pair[x]) {
-      r.add('return false;  // wrong type', `'${x}' closes, but '${top}' is the bracket on top. They do not match: false.`, view(i, 'change'));
+      r.add('return false;  // wrong type', `'${x}' closes, but '${top}' is the bracket on top. They do not match: false.`, view(i, 'change'), { ans: false });
       return r.frames;
     }
     st.pop();
     r.add('stk.pop()', `'${x}' closes the '${top}' on top. Pop it.`, view(i, 'done'));
   }
-  r.add('return stk.empty()', st.length ? `${st.length} bracket${st.length > 1 ? 's were' : ' was'} never closed: false.` : 'The stack is empty, so every bracket found its partner: true.', view(c.length));
+  r.add('return stk.empty()', st.length ? `${st.length} bracket${st.length > 1 ? 's were' : ' was'} never closed: false.` : 'The stack is empty, so every bracket found its partner: true.', view(c.length), { ans: !st.length });
   return r.frames;
 };
 
@@ -204,7 +128,7 @@ const nextGreater = ({ arr }: Args) => {
     st.push(x);
     r.add('stk.push(arr2[i])', `Push ${x}. It may be the answer for values further left.`, view(i));
   }
-  r.add('for (int x : arr1)', 'Every value has its next greater element. Queries are now simple lookups.', [{ k: 'array', label: 'arr2', cells: cells(arr) }, { k: 'array', label: 'nextGreater', cells: cells(ans), tones: span(0, arr.length - 1, 'done'), index: false }]);
+  r.add('for (int x : arr1)', 'Every value has its next greater element. Queries are now simple lookups.', [{ k: 'array', label: 'arr2', cells: cells(arr) }, { k: 'array', label: 'nextGreater', cells: cells(ans), tones: span(0, arr.length - 1, 'done'), index: false }], { ans: ans.join(', ') });
   return r.frames;
 };
 
@@ -234,7 +158,7 @@ const windowMax = ({ arr, k }: Args) => {
       r.add('windowMaxes.push_back', `The window ${i - k + 1}..${i} is full. Its maximum is at the front: ${arr[dq[0]]}.`, view(i, { [dq[0]]: 'done' }), { i, k });
     }
   }
-  r.add('return windowMaxes', `Every index entered and left the deque at most once: O(n) in total.`, [{ k: 'array', label: 'windowMaxes', cells: cells(out), tones: span(0, out.length - 1, 'done'), index: false }]);
+  r.add('return windowMaxes', `Every index entered and left the deque at most once: O(n) in total.`, [{ k: 'array', label: 'windowMaxes', cells: cells(out), tones: span(0, out.length - 1, 'done'), index: false }], { ans: out.join(', ') });
   return r.frames;
 };
 
@@ -260,15 +184,11 @@ const setBits = ({ n }: Args) => {
   return r.frames;
 };
 
-const oneTo9 = { min: 1, max: 7 };
 export default [
-  { id: 'reverse-list', title: 'Reverse a linked list', group: 'Linked lists', blurb: 'Flip one arrow at a time', file: L + '02-reverse_a_linked_list.cpp', fns: ['ListNode* reverseList'], build: reverse, inputs: [{ key: 'vals', label: 'List', kind: 'ints', value: '1, 2, 3, 4, 5', ...oneTo9 }] },
-  { id: 'middle-of-list', title: 'Middle of a list', group: 'Linked lists', blurb: 'Slow and fast pointers', file: L + '01-middle_of_linked_list.cpp', fns: ['ListNode* middleNode'], build: middle, inputs: [{ key: 'vals', label: 'List', kind: 'ints', value: '1, 2, 3, 4, 5, 6', ...oneTo9 }] },
-  { id: 'cycle-detection', title: 'Detect a cycle', group: 'Linked lists', blurb: 'The fast pointer laps the slow one', file: L + '03-detect_cycle_in_linked_list.cpp', fns: ['bool hasCycle'], build: cycle, check: ({ vals, pos }) => (pos < vals.length ? null : 'Tail links to index: must be smaller than the list length, or -1.'), inputs: [{ key: 'vals', label: 'List', kind: 'ints', value: '3, 2, 0, 4, 7, 9', ...oneTo9 }, { key: 'pos', label: 'Tail links to index (-1: none)', kind: 'int', value: '2', min: -1, max: 6 }] },
-  { id: 'array-stack', title: 'Stack on an array', group: 'Stacks and queues', blurb: 'Last in, first out', file: S + '01-Learning/01-implement_stack_using_array.cpp', fns: ['class myStack'], build: stackArray, inputs: [{ key: 'vals', label: 'Values to push', kind: 'ints', value: '7, 3, 9, 4', min: 1, max: 7 }] },
-  { id: 'circular-queue', title: 'Circular queue', group: 'Stacks and queues', blurb: 'First in, first out, on a ring', file: S + '01-Learning/02-implement_queue_using_array.cpp', fns: ['class myQueue'], build: queueArray, inputs: [{ key: 'vals', label: 'Values to enqueue', kind: 'ints', value: '5, 8, 2, 6, 1, 9', min: 1, max: 8 }] },
-  { id: 'balanced-brackets', title: 'Balanced brackets', group: 'Stacks and queues', blurb: 'Match each close with the latest open', file: S + '01-Learning/07-balanced_parenthesis.cpp', fns: ['bool isValid'], build: brackets, inputs: [{ key: 's', label: 'Brackets', kind: 'text', value: '{[()]}[]', max: 14, pattern: /^[()[\]{}]+$/, hint: 'only ( ) [ ] { } are allowed' }] },
-  { id: 'next-greater', title: 'Monotonic stack', group: 'Stacks and queues', blurb: 'Next greater element in one pass', file: S + '03-Monotonic Stack & Queue/01-next_greater_element.cpp', fns: ['vector<int> nextGreaterElement'], build: nextGreater, inputs: [{ key: 'arr', label: 'arr2', kind: 'ints', value: '4, 1, 3, 2, 6, 5', min: 1, max: 10 }] },
-  { id: 'window-max', title: 'Monotonic deque', group: 'Stacks and queues', blurb: 'Maximum of every window', file: S + '04-Hard/01-sliding_window_maximum.cpp', fns: ['vector<int> maxSlidingWindow'], build: windowMax, check: ({ arr, k }) => (k <= arr.length ? null : 'Window size: must not be larger than the array.'), inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '1, 3, -1, -3, 5, 3, 6, 7', min: 1, max: 12 }, { key: 'k', label: 'Window size', kind: 'int', value: '3', min: 1, max: 12 }] },
-  { id: 'set-bits', title: 'Count set bits', group: 'Bits and numbers', blurb: 'Clear the lowest one, again and again', file: 'Module 08-Bit Manipulation/01-Easy/04-count_set_bits.cpp', fns: ['int countSetBits'], build: setBits, inputs: [{ key: 'n', label: 'n', kind: 'int', value: '44', min: 0, max: 1023 }] },
+  { id: 'array-stack', title: 'Stack on an array', group: 'Stacks and queues', blurb: 'Last in, first out', file: S + '01-Learning/01-implement_stack_using_array.cpp', fns: ['class myStack'], build: stackArray, inputs: [{ key: 'vals', label: 'Values to push', kind: 'ints', value: '7, 3, 9, 4', min: 1, max: 7 }], examples: [['One value', '5'], ['Full array', '1, 2, 3, 4, 5'], ['More than fit', '1, 2, 3, 4, 5, 6, 7']].map(([label, vals]) => ({ label, set: { vals } })) },
+  { id: 'circular-queue', title: 'Circular queue', group: 'Stacks and queues', blurb: 'First in, first out, on a ring', file: S + '01-Learning/02-implement_queue_using_array.cpp', fns: ['class myQueue'], build: queueArray, inputs: [{ key: 'vals', label: 'Values to enqueue', kind: 'ints', value: '5, 8, 2, 6, 1, 9', min: 1, max: 8 }], examples: [['Three values', '1, 2, 3'], ['Wraps and fills', '1, 2, 3, 4, 5, 6'], ['More than fit', '1, 2, 3, 4, 5, 6, 7, 8']].map(([label, vals]) => ({ label, set: { vals } })) },
+  { id: 'balanced-brackets', title: 'Balanced brackets', group: 'Stacks and queues', blurb: 'Match each close with the latest open', file: S + '01-Learning/07-balanced_parenthesis.cpp', fns: ['bool isValid'], build: brackets, inputs: [{ key: 's', label: 'Brackets', kind: 'text', value: '{[()]}[]', max: 14, pattern: /^[()[\]{}]+$/, hint: 'only ( ) [ ] { } are allowed' }], examples: [['Wrong order', '([)]'], ['Close first', ')('], ['Left open', '(()'], ['Side by side', '()[]{}']].map(([label, s]) => ({ label, set: { s } })) },
+  { id: 'next-greater', title: 'Monotonic stack', group: 'Stacks and queues', blurb: 'Next greater element in one pass', file: S + '03-Monotonic Stack & Queue/01-next_greater_element.cpp', fns: ['vector<int> nextGreaterElement'], build: nextGreater, inputs: [{ key: 'arr', label: 'arr2', kind: 'ints', value: '4, 1, 3, 2, 6, 5', min: 1, max: 10 }], examples: [['Decreasing', '9, 7, 5, 3'], ['Increasing', '1, 2, 3, 4'], ['One value', '8'], ['Repeats', '2, 2, 1, 2']].map(([label, arr]) => ({ label, set: { arr } })) },
+  { id: 'window-max', title: 'Monotonic deque', group: 'Stacks and queues', blurb: 'Maximum of every window', file: S + '04-Hard/01-sliding_window_maximum.cpp', fns: ['vector<int> maxSlidingWindow'], build: windowMax, check: ({ arr, k }) => (k <= arr.length ? null : 'Window size: must not be larger than the array.'), inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '1, 3, -1, -3, 5, 3, 6, 7', min: 1, max: 12 }, { key: 'k', label: 'Window size', kind: 'int', value: '3', min: 1, max: 12 }], examples: [['Window of 1', '4, 2, 7', '1'], ['Whole array', '4, 2, 7, 1', '4'], ['Decreasing', '9, 8, 7, 6, 5', '2'], ['Increasing', '1, 2, 3, 4, 5', '3']].map(([label, arr, k]) => ({ label, set: { arr, k } })) },
+  { id: 'set-bits', title: 'Count set bits', group: 'Bits and numbers', blurb: 'Clear the lowest one, again and again', file: 'Module 08-Bit Manipulation/01-Easy/04-count_set_bits.cpp', fns: ['int countSetBits'], build: setBits, inputs: [{ key: 'n', label: 'n', kind: 'int', value: '44', min: 0, max: 1023 }], examples: [['Zero', '0'], ['One set bit', '64'], ['All ones', '31'], ['Alternating bits', '170'], ['Bits far apart', '513'], ['Most rounds', '1023']].map(([label, n]) => ({ label, set: { n } })) },
 ] satisfies Viz[];

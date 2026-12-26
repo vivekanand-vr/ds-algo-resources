@@ -1,10 +1,9 @@
-import { type Args, type BinNode, cells, Rec, treeFrom, type TreeNode, type Tones, type Val, type View, type Viz } from './core.ts';
+import { type Args, type BinNode, cells, type Example, out, Rec, treeFrom, type TreeNode, type Tones, type Val, type View, type Viz } from './core.ts';
 
 const T = 'Module 13-Binary Trees/01-Traversals/';
 const B = 'Module 14-Binary Search Trees/';
 const treeInput = { key: 'level', label: 'Tree, level by level', kind: 'tree' as const, value: '1, 2, 3, 4, 5, null, 6, null, null, 7', min: 1, max: 20 };
-const bstInput = { key: 'level', label: 'BST, level by level', kind: 'tree' as const, value: '50, 30, 70, 20, 40, 60, 80', min: 1, max: 20 };
-const out = (label: string, v: Val[]): View => ({ k: 'array', label, cells: cells(v), index: false, empty: 'empty' });
+export const bstInput = { key: 'level', label: 'BST, level by level', kind: 'tree' as const, value: '50, 30, 70, 20, 40, 60, 80', min: 1, max: 20 };
 
 const dfs = (kind: 'pre' | 'in' | 'post') => ({ level }: Args) => {
   const r = new Rec();
@@ -41,7 +40,7 @@ const dfs = (kind: 'pre' | 'in' | 'post') => ({ level }: Args) => {
     path.pop();
   };
   go(root);
-  r.add('void collect', `The first call returns. Result: ${result.join(', ')}.`, view());
+  r.add('void collect', `The first call returns. Result: ${result.join(', ')}.`, view(), { ans: result.join(', ') });
   return r.frames;
 };
 
@@ -76,7 +75,7 @@ const levelOrder = ({ level }: Args) => {
     res.push(`[${cur.join(', ')}]`);
     r.add('result.push_back(level)', `Level ${res.length} is complete.`, view());
   }
-  r.add('return result', 'The queue is empty: every level has been read from left to right.', view());
+  r.add('return result', 'The queue is empty: every level has been read from left to right.', view(), { ans: res.join(' ') });
   return r.frames;
 };
 
@@ -202,7 +201,7 @@ const subsetSums = ({ arr }: Args) => {
     done[id] = 'mark';
   };
   go(0, 0, null);
-  r.add('void solve', `All ${res.length} leaves are recorded: one sum for every subset.`, view());
+  r.add('void solve', `All ${res.length} leaves are recorded: one sum for every subset.`, view(), { ans: res.join(', ') });
   return r.frames;
 };
 
@@ -232,23 +231,25 @@ const parens = ({ n }: Args) => {
     done[id] = 'mark';
   };
   go(0, 0, '', null);
-  r.add('void solve', `Every branch is explored: ${ans.length} valid string${ans.length > 1 ? 's' : ''}. No invalid one was ever built.`, view());
+  r.add('void solve', `Every branch is explored: ${ans.length} valid string${ans.length > 1 ? 's' : ''}. No invalid one was ever built.`, view(), { ans: ans.join(', ') });
   return r.frames;
 };
 
-const isBst = ({ level }: Args) => {
+export const isBst = ({ level }: Args) => {
   const ok = (n: BinNode | null, lo: number, hi: number): boolean => !n || (n.v >= lo && n.v < hi && ok(n.l, lo, n.v) && ok(n.r, n.v, hi));
   return ok(treeFrom(level).root, -Infinity, Infinity) ? null : 'BST: smaller values must be on the left of each node and larger ones on the right.';
 };
 
+const bstEg = (...list: string[][]): Example[] => list.map(([label, val, level]) => ({ label, set: { val, ...(level && { level }) } as Record<string, string> }));
+
 export default [
-  { id: 'preorder', title: 'Preorder traversal', group: 'Trees', blurb: 'Node, left, right', file: T + '02-preorder_traversal.cpp', fns: ['void collect'], build: dfs('pre'), inputs: [treeInput] },
-  { id: 'inorder', title: 'Inorder traversal', group: 'Trees', blurb: 'Left, node, right', file: T + '03-inorder_traversal.cpp', fns: ['void collect'], build: dfs('in'), inputs: [treeInput] },
-  { id: 'postorder', title: 'Postorder traversal', group: 'Trees', blurb: 'Left, right, node', file: T + '04-postorder_traversal.cpp', fns: ['void collect'], build: dfs('post'), inputs: [treeInput] },
-  { id: 'level-order', title: 'Level order traversal', group: 'Trees', blurb: 'One level at a time with a queue', file: T + '08-level_order_traversal.cpp', fns: ['vector<vector<int>> levelOrder'], build: levelOrder, inputs: [treeInput] },
-  { id: 'bst-search', title: 'Search a BST', group: 'Trees', blurb: 'Drop one subtree per step', file: B + '01-Concepts/01-search_in_a_bst.cpp', fns: ['TreeNode* searchBST'], build: bstSearch, check: isBst, inputs: [bstInput, { key: 'val', label: 'Value to find', kind: 'int', value: '60', min: -99, max: 99 }] },
-  { id: 'bst-insert', title: 'Insert into a BST', group: 'Trees', blurb: 'Walk down to the empty spot', file: B + '02-Medium/03-insert_into_bst.cpp', fns: ['TreeNode* insertIntoBST'], build: bstInsert, check: isBst, inputs: [bstInput, { key: 'val', label: 'Value to insert', kind: 'int', value: '65', min: -99, max: 99 }] },
+  { id: 'preorder', title: 'Preorder traversal', group: 'Trees', blurb: 'Node, left, right', file: T + '02-preorder_traversal.cpp', fns: ['void collect'], build: dfs('pre'), inputs: [treeInput], examples: [{ label: 'Full tree', set: { level: '1, 2, 3, 4, 5, 6, 7' } }, { label: 'Only left children', set: { level: '1, 2, null, 3, null, 4' } }, { label: 'One node', set: { level: '7' } }] },
+  { id: 'inorder', title: 'Inorder traversal', group: 'Trees', blurb: 'Left, node, right', file: T + '03-inorder_traversal.cpp', fns: ['void collect'], build: dfs('in'), inputs: [treeInput], examples: [{ label: 'Full tree', set: { level: '1, 2, 3, 4, 5, 6, 7' } }, { label: 'Only left children', set: { level: '1, 2, null, 3, null, 4' } }, { label: 'One node', set: { level: '7' } }] },
+  { id: 'postorder', title: 'Postorder traversal', group: 'Trees', blurb: 'Left, right, node', file: T + '04-postorder_traversal.cpp', fns: ['void collect'], build: dfs('post'), inputs: [treeInput], examples: [{ label: 'Full tree', set: { level: '1, 2, 3, 4, 5, 6, 7' } }, { label: 'Only left children', set: { level: '1, 2, null, 3, null, 4' } }, { label: 'One node', set: { level: '7' } }] },
+  { id: 'level-order', title: 'Level order traversal', group: 'Trees', blurb: 'One level at a time with a queue', file: T + '08-level_order_traversal.cpp', fns: ['vector<vector<int>> levelOrder'], build: levelOrder, inputs: [treeInput], examples: [{ label: 'Full tree', set: { level: '1, 2, 3, 4, 5, 6, 7' } }, { label: 'Only left children', set: { level: '1, 2, null, 3, null, 4' } }, { label: 'One node', set: { level: '7' } }] },
+  { id: 'bst-search', title: 'Search a BST', group: 'Binary search trees', blurb: 'Drop one subtree per step', file: B + '01-Concepts/01-search_in_a_bst.cpp', fns: ['TreeNode* searchBST'], build: bstSearch, check: isBst, inputs: [bstInput, { key: 'val', label: 'Value to find', kind: 'int', value: '60', min: -99, max: 99 }], examples: bstEg(['Not in the tree', '65'], ['The root', '50'], ['A leaf on the left', '20'], ['Smaller than everything', '5'], ['One long path', '4', '1, null, 2, null, 3, null, 4, null, 5']) },
+  { id: 'bst-insert', title: 'Insert into a BST', group: 'Binary search trees', blurb: 'Walk down to the empty spot', file: B + '02-Medium/03-insert_into_bst.cpp', fns: ['TreeNode* insertIntoBST'], build: bstInsert, check: isBst, inputs: [bstInput, { key: 'val', label: 'Value to insert', kind: 'int', value: '65', min: -99, max: 99 }], examples: bstEg(['New smallest', '5'], ['New largest', '95'], ['Equal value goes right', '40'], ['Into the middle', '45'], ['One long path', '6', '1, null, 2, null, 3, null, 4, null, 5'], ['Next to a single node', '3', '8']) },
   { id: 'heap', title: 'Heap of the K largest', group: 'Heaps', blurb: 'Push, sift up, pop, sink down', file: 'Module 11-Heaps/02-Medium/01-kth_largest_number_in_array.cpp', fns: ['int findKthLargest'], build: heap, check: ({ arr, k }) => (k <= arr.length ? null : 'k: must not be larger than the array.'), inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '3, 9, 1, 7, 5, 8, 2, 6', min: 1, max: 12 }, { key: 'k', label: 'k', kind: 'int', value: '4', min: 1, max: 12 }] },
-  { id: 'subset-sums', title: 'Take or skip', group: 'Recursion', blurb: 'The recursion tree of all subset sums', file: 'Module 07-Recursion/02-Subsequences Pattern/07-subset_sum.cpp', fns: ['void solve'], build: subsetSums, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '5, 2, 1', min: 1, max: 4 }] },
-  { id: 'parentheses', title: 'Generate parentheses', group: 'Recursion', blurb: 'Only ever build valid prefixes', file: 'Module 07-Recursion/02-Subsequences Pattern/02-generate_all_valid_parenthesis.cpp', fns: ['void solve'], build: parens, inputs: [{ key: 'n', label: 'Pairs', kind: 'int', value: '3', min: 1, max: 3 }] },
+  { id: 'subset-sums', title: 'Take or skip', group: 'Recursion', blurb: 'The recursion tree of all subset sums', file: 'Module 07-Recursion/02-Subsequences Pattern/07-subset_sum.cpp', fns: ['void solve'], build: subsetSums, inputs: [{ key: 'arr', label: 'Array', kind: 'ints', value: '5, 2, 1', min: 1, max: 4 }], examples: [{ label: 'Two values', set: { arr: '3, 4' } }, { label: 'Repeats', set: { arr: '1, 1, 2' } }, { label: 'One value', set: { arr: '9' } }] },
+  { id: 'parentheses', title: 'Generate parentheses', group: 'Recursion', blurb: 'Only ever build valid prefixes', file: 'Module 07-Recursion/02-Subsequences Pattern/02-generate_all_valid_parenthesis.cpp', fns: ['void solve'], build: parens, inputs: [{ key: 'n', label: 'Pairs', kind: 'int', value: '3', min: 1, max: 4 }], examples: [{ label: 'One pair', set: { n: '1' } }, { label: 'Two pairs', set: { n: '2' } }, { label: 'Four pairs', set: { n: '4' } }] },
 ] satisfies Viz[];

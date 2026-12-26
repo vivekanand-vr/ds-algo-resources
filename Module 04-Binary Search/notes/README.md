@@ -87,7 +87,7 @@ Before coding any problem, write down the **monotone yes/no predicate** — see 
 | [03 Search insert position](../01-BS%20on%201D%20Arrays/03-search_insert_position.cpp) | Lower bound — [Bounds](02-Bounds-Floor-and-Ceil.md) §5 |
 | [04 Floor and ceil (unsorted)](../01-BS%20on%201D%20Arrays/04-find_floor_and_ceil_unsorted.cpp) | Linear scan with flags — [Bounds](02-Bounds-Floor-and-Ceil.md) §7 |
 | [05 Floor and ceil (sorted)](../01-BS%20on%201D%20Arrays/05-find_floor_and_ceil.cpp) | One search, two candidates — [Bounds](02-Bounds-Floor-and-Ceil.md) §7 |
-| [06 Find ceil](../01-BS%20on%201D%20Arrays/06-find_ceil.cpp) | Record the candidate, move left; strict ceil — [Bounds](02-Bounds-Floor-and-Ceil.md) §6 |
+| [06 Find ceil](../01-BS%20on%201D%20Arrays/06-find_ceil.cpp) | Record the candidate, move left; ceil `>= x` — [Bounds](02-Bounds-Floor-and-Ceil.md) §6 |
 | [07 First and last position](../01-BS%20on%201D%20Arrays/07-first_last_position_in_sorted.cpp) | `lb(x)` and `lb(x + 1) − 1` — [Bounds](02-Bounds-Floor-and-Ceil.md) §3 |
 | [08 Count occurrences](../01-BS%20on%201D%20Arrays/08-count_occurences_in_sorted_array.cpp) | `lb(x + 1) − lb(x)` — [Bounds](02-Bounds-Floor-and-Ceil.md) §4 |
 | [09 Search in rotated sorted array](../01-BS%20on%201D%20Arrays/09-search_in_rotated_sorted.cpp) | Sorted-half test — [Rotated](03-Rotated-Sorted-Arrays.md) §3 |

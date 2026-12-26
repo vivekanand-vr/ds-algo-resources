@@ -198,8 +198,7 @@ for (const [id, circle] of [['house-robber', false], ['house-robber-circle', tru
   });
 }
 test('n-queens and sieve reach the known answers', () => {
-  for (const n of [1, 4, 5, 6]) assert.equal(last(vizById('n-queens').build({ n })).vars!.found, 1);
-  for (const n of [2, 3]) assert.equal(last(vizById('n-queens').build({ n })).vars!.found, 0);
+  for (const [n, c] of [[1, 1], [2, 0], [3, 0], [4, 2], [5, 10], [6, 4]]) assert.equal(last(vizById('n-queens').build({ n })).vars!.found, c);
   for (const [n, c] of [[10, 4], [50, 15], [100, 25]]) assert.equal(last(vizById('sieve').build({ n })).vars!.count, c);
 });
 test('traversals produce the known orders', () => {
